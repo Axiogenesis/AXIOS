@@ -9618,7 +9618,176 @@ return setmetatable(LimbExtender, {
 		return LimbExtender.new(userSettings)
 	end,
 })
-end function __DARKLUA_BUNDLE_MODULES.f():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.f if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.f=v end return v.c end end end
+end function __DARKLUA_BUNDLE_MODULES.f():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.f if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.f=v end return v.c end end do local function __modImpl()
+local http = __DARKLUA_BUNDLE_MODULES.b()
+
+local getCustomAssetFn = (function()
+	if type(getcustomasset) == "function" then return getcustomasset end
+	if type(getsynasset) == "function" then return getsynasset end
+	return nil
+end)()
+
+local writeFileFn  = type(writefile)  == "function" and writefile  or nil
+local isFileFn     = type(isfile)     == "function" and isfile     or nil
+local isFolderFn   = type(isfolder)   == "function" and isfolder   or nil
+local makeFolderFn = type(makefolder) == "function" and makefolder or nil
+local listFilesFn  = type(listfiles)  == "function" and listfiles  or nil
+local delFileFn    = type(delfile)    == "function" and delfile    or nil
+
+local PNG_SIGNATURE           = "\137PNG\r\n\026\n"
+local CACHE_ROOT              = "AXIOS"
+local CACHE_DIR               = "AXIOS/icons"
+local CACHE_VERSION           = "v1"
+local DEFAULT_BASE_URL        = "https://raw.githubusercontent.com/Axiogenesis/AXIOS/main/assets/icons/"
+local DEFAULT_PRELOAD_TIMEOUT = 2.5
+
+local Icons = {}
+
+local baseUrl        = DEFAULT_BASE_URL
+local assetCache     = {}
+local cacheDirReady  = false
+local stalePruned    = false
+
+local function isSupported()
+	return getCustomAssetFn ~= nil and writeFileFn ~= nil and isFileFn ~= nil
+end
+
+local function ensureCacheDir()
+	if cacheDirReady then return true end
+	if isFolderFn and makeFolderFn then
+		local okRoot, hasRoot = pcall(isFolderFn, CACHE_ROOT)
+		if okRoot and not hasRoot then
+			pcall(makeFolderFn, CACHE_ROOT)
+		end
+		local okDir, hasDir = pcall(isFolderFn, CACHE_DIR)
+		if okDir and not hasDir then
+			pcall(makeFolderFn, CACHE_DIR)
+		end
+	end
+	cacheDirReady = true
+	return true
+end
+
+local function pruneStaleCache()
+	if stalePruned or not (listFilesFn and delFileFn) then return end
+	stalePruned = true
+	local okList, files = pcall(listFilesFn, CACHE_DIR)
+	if not (okList and type(files) == "table") then return end
+	local currentPrefix = CACHE_VERSION .. "_"
+	for i = 1, #files do
+		local fullPath = files[i]
+		if type(fullPath) == "string" then
+			local fileName = fullPath:match("[^/\\]+$")
+			if fileName and fileName:sub(-4) == ".png" and fileName:sub(1, #currentPrefix) ~= currentPrefix then
+				pcall(delFileFn, fullPath)
+			end
+		end
+	end
+end
+
+local function getCachePath(name)
+	return CACHE_DIR .. "/" .. CACHE_VERSION .. "_" .. name .. ".png"
+end
+
+local function isValidPng(bytes)
+	return type(bytes) == "string" and #bytes > 24 and bytes:sub(1, 8) == PNG_SIGNATURE
+end
+
+function Icons.IsSupported()
+	return isSupported()
+end
+
+function Icons.SetBaseUrl(url)
+	if type(url) == "string" and url ~= "" then
+		baseUrl = url:sub(-1) == "/" and url or (url .. "/")
+	end
+end
+
+function Icons.Get(name)
+	if type(name) ~= "string" or name == "" then return nil end
+	local cached = assetCache[name]
+	if cached ~= nil then
+		return cached or nil
+	end
+	if not isSupported() then
+		return nil
+	end
+
+	ensureCacheDir()
+	pruneStaleCache()
+
+	local path = getCachePath(name)
+	local okExists, exists = pcall(isFileFn, path)
+	if not (okExists and exists) then
+		local bytes = http.Get(baseUrl .. name .. ".png")
+		if not isValidPng(bytes) then
+			return nil
+		end
+		local okWrite = pcall(writeFileFn, path, bytes)
+		if not okWrite then
+			return nil
+		end
+	end
+
+	local okAsset, assetId = pcall(getCustomAssetFn, path)
+	if okAsset and type(assetId) == "string" and assetId ~= "" then
+		assetCache[name] = assetId
+		return assetId
+	end
+	return nil
+end
+
+function Icons.Preload(names, timeout)
+	local result = {}
+	if type(names) ~= "table" or not isSupported() then
+		return result
+	end
+
+	ensureCacheDir()
+	pruneStaleCache()
+
+	local pending = 0
+	for i = 1, #names do
+		local name = names[i]
+		if type(name) == "string" and name ~= "" then
+			local cached = assetCache[name]
+			if cached then
+				result[name] = cached
+			else
+				local path = getCachePath(name)
+				local okExists, exists = pcall(isFileFn, path)
+				if okExists and exists then
+					local okAsset, assetId = pcall(getCustomAssetFn, path)
+					if okAsset and type(assetId) == "string" and assetId ~= "" then
+						assetCache[name] = assetId
+						result[name] = assetId
+					end
+				else
+					pending = pending + 1
+					task.spawn(function()
+						local assetId = Icons.Get(name)
+						if assetId then
+							result[name] = assetId
+						end
+						pending = pending - 1
+					end)
+				end
+			end
+		end
+	end
+
+	if pending > 0 then
+		local deadline = os.clock() + (type(timeout) == "number" and timeout or DEFAULT_PRELOAD_TIMEOUT)
+		while pending > 0 and os.clock() < deadline do
+			task.wait(0.05)
+		end
+	end
+
+	return result
+end
+
+return Icons
+end function __DARKLUA_BUNDLE_MODULES.g():typeof(__modImpl())local v=__DARKLUA_BUNDLE_MODULES.cache.g if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.g=v end return v.c end end end
 local cloneref  = type(cloneref) == "function" and cloneref or function(obj) return obj end
 local globalEnv = type(getgenv) == "function" and getgenv() or _G
 
@@ -9669,14 +9838,31 @@ local okBoot, bootErr = pcall(function()
 	-- Modules
 	local LimbExtender = __DARKLUA_BUNDLE_MODULES.f()
 	local http         = __DARKLUA_BUNDLE_MODULES.b()
+	local icons        = __DARKLUA_BUNDLE_MODULES.g()
 
 	-- Constants / Config
 	local RAYFIELD_URL           = "https://sirius.menu/gen2"
 	local NO_TEAMS_PLACEHOLDER   = "(no teams found)"
 	local NO_PLAYERS_PLACEHOLDER = "(no players online)"
 	local NO_DIRS_PLACEHOLDER    = "(workspace fallback)"
+	local UI_ICON_NAMES          = {
+		"axios",
+		"limb-extender",
+		"players",
+		"npcs",
+		"chams",
+		"esp",
+		"settings",
+	}
 
-	uiLE.limbExtender     = LimbExtender
+	uiLE.limbExtender = LimbExtender
+	local uiIcons     = {}
+	task.spawn(function()
+		local preloaded = icons.Preload(UI_ICON_NAMES)
+		for k, v in pairs(preloaded) do
+			uiIcons[k] = v
+		end
+	end)
 	local prefetchedLibFn = http.FetchFn(RAYFIELD_URL)
 
 	if not uiLE.limbExtender then return end
@@ -10118,9 +10304,9 @@ local okBoot, bootErr = pcall(function()
 		local w      = active and active.Window
 		if not w or w.unloaded then return end
 		if useToast and type(w.Toast) == "function" then
-			pcall(w.Toast, w, { title = title, subtitle = content, duration = duration or 3.5 })
+			pcall(w.Toast, w, { title = title, subtitle = content, icon = uiIcons.axios, duration = duration or 3.5 })
 		elseif type(w.Notify) == "function" then
-			pcall(w.Notify, w, { title = title, content = content, duration = duration or 4 })
+			pcall(w.Notify, w, { title = title, content = content, icon = uiIcons.axios, duration = duration or 4 })
 		end
 	end
 
@@ -10157,9 +10343,17 @@ local okBoot, bootErr = pcall(function()
 		end
 		uiLE.uiLibrary = Rayfield
 
+		local preloaded = icons.Preload(UI_ICON_NAMES)
+		for k, v in pairs(preloaded) do
+			uiIcons[k] = v
+		end
+
 		local Window = Rayfield:CreateWindow({
 			name          = "AXIOS",
 			subtitle      = LOADING_SUBTITLES[math.random(#LOADING_SUBTITLES)],
+			icon          = uiIcons.axios,
+			showName      = "AXIOS",
+			showIcon      = uiIcons.axios,
 			theme         = "default",
 			sidebarLayout = true,
 			configuration = {
@@ -10340,9 +10534,9 @@ local okBoot, bootErr = pcall(function()
 
 		-- Extender
 		Window:CreateSection({ name = "Extender" })
-		Tabs.Hitbox  = Window:CreateTab({ name = "Hitbox" })
-		Tabs.Players = Window:CreateTab({ name = "Players" })
-		Tabs.NPCs    = Window:CreateTab({ name = "NPCs" })
+		Tabs.Hitbox  = Window:CreateTab({ name = "Hitbox",  icon = uiIcons["limb-extender"] })
+		Tabs.Players = Window:CreateTab({ name = "Players", icon = uiIcons.players })
+		Tabs.NPCs    = Window:CreateTab({ name = "NPCs",    icon = uiIcons.npcs })
 
 		-- Hitbox tab
 		Tabs.Hitbox:CreateSection({ name = "Control" })
@@ -10692,7 +10886,7 @@ local okBoot, bootErr = pcall(function()
 
 		-- Visuals
 		Window:CreateSection({ name = "Visuals" })
-		Tabs.Chams = Window:CreateTab({ name = "Chams" })
+		Tabs.Chams = Window:CreateTab({ name = "Chams", icon = uiIcons.chams })
 
 		Tabs.Chams:CreateSection({ name = "Highlight" })
 		createToggleRow(Tabs.Chams, {
@@ -10719,7 +10913,7 @@ local okBoot, bootErr = pcall(function()
 		createChamsColorPicker("Outline Color", "CHAMS_OUTLINE_COLOR", "CHAMS_OUTLINE_TRANSPARENCY", Color3.fromRGB(255, 255, 255), "Highlight outline tint and opacity")
 
 		if isPC then
-			Tabs.ESP = Window:CreateTab({ name = "ESP" })
+			Tabs.ESP = Window:CreateTab({ name = "ESP", icon = uiIcons.esp })
 
 			Tabs.ESP:CreateSection({ name = "General" })
 			createToggle(Tabs.ESP, "Enabled", "ESP", true)
@@ -10872,7 +11066,7 @@ local okBoot, bootErr = pcall(function()
 
 		-- System
 		Window:CreateSection({ name = "System" })
-		Tabs.Settings = Window:CreateTab({ name = "Settings" })
+		Tabs.Settings = Window:CreateTab({ name = "Settings", icon = uiIcons.settings })
 
 		Tabs.Settings:CreateSection({ name = "Interface" })
 		createDropdown(Tabs.Settings, "Current Theme", "CurrentTheme", THEMES_V2, "default", false, function(selected)
