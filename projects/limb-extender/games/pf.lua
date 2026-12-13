@@ -67,25 +67,16 @@ local ACTOR_SOURCE = [[
 	local recvCh = get_comm_channel(recvId)
 	local cmdCh  = get_comm_channel(cmdId)
 
-	local mods = type(getloadedmodules) == "function" and getloadedmodules() or {}
-	local repMod, hbMod = nil, nil
-	for i = 1, #mods do
-		local m = mods[i]
-		local name = m.Name
-		if name == "ReplicationInterface" then
-			repMod = m
-		elseif name == "HitBoxConfig" then
-			hbMod = m
-		end
-		if repMod and hbMod then break end
-	end
-	if not (repMod and hbMod) then
+	local renv = type(getrenv) == "function" and getrenv() or nil
+	local sharedTbl = type(renv) == "table" and renv.shared or nil
+	local sharedRequire = type(sharedTbl) == "table" and type(sharedTbl.require) == "function" and sharedTbl.require or nil
+	if not sharedRequire then
 		return
 	end
 
-	local okRep, ReplicationInterface = pcall(require, repMod)
-	local okHB, HitBoxConfig           = pcall(require, hbMod)
-	if not (okRep and okHB and ReplicationInterface and HitBoxConfig) then
+	local okRep, ReplicationInterface = pcall(sharedRequire, "ReplicationInterface")
+	local okHB, HitBoxConfig           = pcall(sharedRequire, "HitBoxConfig")
+	if not (okRep and okHB and type(ReplicationInterface) == "table" and type(HitBoxConfig) == "table") then
 		return
 	end
 

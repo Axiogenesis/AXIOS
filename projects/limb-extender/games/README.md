@@ -21,7 +21,7 @@ Per-game adapter scripts automatically fetched and executed by [`core.lua`](../c
 | Game | `game.GameId` | Adapter | Key Executor Requirements |
 |---|---|---|---|
 | **Blackhawk Rescue Mission 5 (BRM5)** | `1054526971` | [`brm5.lua`](brm5.lua) | `getnilinstances` (plus `getthreadidentity` / `setthreadidentity`) |
-| **Phantom Forces (PF)** | `113491250` | [`pf.lua`](pf.lua) | `getactorstates`, `create_comm_channel` (optional `on_actor_state_created`, `getluastate`) |
+| **Phantom Forces (PF)** | `113491250` | [`pf.lua`](pf.lua) | `getactorstates`, `create_comm_channel`, `getrenv` (optional `on_actor_state_created`, `getluastate`) |
 
 ---
 
@@ -42,7 +42,7 @@ Adapts Limb Extender for BRM5's custom actor replication and squad system.
 Adapts Limb Extender for Phantom Forces' parallel Luau actor architecture and custom rig system.
 
 ### How It Works
-- **Parallel actor bridge:** Creates two comm channels (`recvId`, `cmdId`) via `create_comm_channel()`, executes an actor-side bridge script across existing `getactorstates()` (and newly spawned actors via `on_actor_state_created`), and streams character/health/hitbox state back to the main state.
+- **Parallel actor bridge:** Creates two comm channels (`recvId`, `cmdId`) via `create_comm_channel()`, executes an actor-side bridge script across existing `getactorstates()` (and newly spawned actors via `on_actor_state_created`), resolves `ReplicationInterface` and `HitBoxConfig` via `getrenv().shared.require`, and streams character/health/hitbox state back to the main state.
 - **Custom hitbox mode (`_customHitboxMode = true`):** Bypasses `core.lua`'s default `BasePart` resizing and delegates hitbox sizing to `_customHitboxSync` (`syncHitboxConfig`), clamping axes to `PF_MAX_HITBOX_AXIS = 12` and mapping standard limb names through `MAIN_LIMB_ALIASES` (e.g. `HumanoidRootPart` / `UpperTorso` → `Torso`).
 - **Custom resolvers & sample rig:** Generates a synthetic sample rig (`SetSampleCharacter`) for UI limb selection, tracks the local rig under `Workspace.Ignore`, enables `CUSTOM_DEATH_EVENTS = true`, and registers custom resolvers for team (`BrickColor` Phantoms/Ghosts), health, skeleton, bounding box, root part, and limb bounds.
 - **Clean lifecycle:** Tears down actor comm channels, disconnects all connections, destroys the sample rig, resets `_customHitboxMode` / `_customHitboxSync`, and restores all saved extender settings in `_customCleanup` / `_customDestroy`.
