@@ -48,14 +48,31 @@ local okBoot, bootErr = pcall(function()
 	-- Modules
 	local LimbExtender = require("./core")
 	local http         = require("../../lib/http")
+	local icons        = require("../../lib/icons")
 
 	-- Constants / Config
 	local RAYFIELD_URL           = "https://sirius.menu/gen2"
 	local NO_TEAMS_PLACEHOLDER   = "(no teams found)"
 	local NO_PLAYERS_PLACEHOLDER = "(no players online)"
 	local NO_DIRS_PLACEHOLDER    = "(workspace fallback)"
+	local UI_ICON_NAMES          = {
+		"axios",
+		"limb-extender",
+		"players",
+		"npcs",
+		"chams",
+		"esp",
+		"settings",
+	}
 
-	uiLE.limbExtender     = LimbExtender
+	uiLE.limbExtender = LimbExtender
+	local uiIcons     = {}
+	task.spawn(function()
+		local preloaded = icons.Preload(UI_ICON_NAMES)
+		for k, v in pairs(preloaded) do
+			uiIcons[k] = v
+		end
+	end)
 	local prefetchedLibFn = http.FetchFn(RAYFIELD_URL)
 
 	if not uiLE.limbExtender then return end
@@ -497,9 +514,9 @@ local okBoot, bootErr = pcall(function()
 		local w      = active and active.Window
 		if not w or w.unloaded then return end
 		if useToast and type(w.Toast) == "function" then
-			pcall(w.Toast, w, { title = title, subtitle = content, duration = duration or 3.5 })
+			pcall(w.Toast, w, { title = title, subtitle = content, icon = uiIcons.axios, duration = duration or 3.5 })
 		elseif type(w.Notify) == "function" then
-			pcall(w.Notify, w, { title = title, content = content, duration = duration or 4 })
+			pcall(w.Notify, w, { title = title, content = content, icon = uiIcons.axios, duration = duration or 4 })
 		end
 	end
 
@@ -536,9 +553,17 @@ local okBoot, bootErr = pcall(function()
 		end
 		uiLE.uiLibrary = Rayfield
 
+		local preloaded = icons.Preload(UI_ICON_NAMES)
+		for k, v in pairs(preloaded) do
+			uiIcons[k] = v
+		end
+
 		local Window = Rayfield:CreateWindow({
 			name          = "AXIOS",
 			subtitle      = LOADING_SUBTITLES[math.random(#LOADING_SUBTITLES)],
+			icon          = uiIcons.axios,
+			showName      = "AXIOS",
+			showIcon      = uiIcons.axios,
 			theme         = "default",
 			sidebarLayout = true,
 			configuration = {
@@ -719,9 +744,9 @@ local okBoot, bootErr = pcall(function()
 
 		-- Extender
 		Window:CreateSection({ name = "Extender" })
-		Tabs.Hitbox  = Window:CreateTab({ name = "Hitbox" })
-		Tabs.Players = Window:CreateTab({ name = "Players" })
-		Tabs.NPCs    = Window:CreateTab({ name = "NPCs" })
+		Tabs.Hitbox  = Window:CreateTab({ name = "Hitbox",  icon = uiIcons["limb-extender"] })
+		Tabs.Players = Window:CreateTab({ name = "Players", icon = uiIcons.players })
+		Tabs.NPCs    = Window:CreateTab({ name = "NPCs",    icon = uiIcons.npcs })
 
 		-- Hitbox tab
 		Tabs.Hitbox:CreateSection({ name = "Control" })
@@ -1071,7 +1096,7 @@ local okBoot, bootErr = pcall(function()
 
 		-- Visuals
 		Window:CreateSection({ name = "Visuals" })
-		Tabs.Chams = Window:CreateTab({ name = "Chams" })
+		Tabs.Chams = Window:CreateTab({ name = "Chams", icon = uiIcons.chams })
 
 		Tabs.Chams:CreateSection({ name = "Highlight" })
 		createToggleRow(Tabs.Chams, {
@@ -1098,7 +1123,7 @@ local okBoot, bootErr = pcall(function()
 		createChamsColorPicker("Outline Color", "CHAMS_OUTLINE_COLOR", "CHAMS_OUTLINE_TRANSPARENCY", Color3.fromRGB(255, 255, 255), "Highlight outline tint and opacity")
 
 		if isPC then
-			Tabs.ESP = Window:CreateTab({ name = "ESP" })
+			Tabs.ESP = Window:CreateTab({ name = "ESP", icon = uiIcons.esp })
 
 			Tabs.ESP:CreateSection({ name = "General" })
 			createToggle(Tabs.ESP, "Enabled", "ESP", true)
@@ -1251,7 +1276,7 @@ local okBoot, bootErr = pcall(function()
 
 		-- System
 		Window:CreateSection({ name = "System" })
-		Tabs.Settings = Window:CreateTab({ name = "Settings" })
+		Tabs.Settings = Window:CreateTab({ name = "Settings", icon = uiIcons.settings })
 
 		Tabs.Settings:CreateSection({ name = "Interface" })
 		createDropdown(Tabs.Settings, "Current Theme", "CurrentTheme", THEMES_V2, "default", false, function(selected)

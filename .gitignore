@@ -1,0 +1,33 @@
+# AI & agent instructions / local state
+GEMINI.md
+CLAUDE.md
+AGENTS.md
+.gemini/
+.claude/
+.cursor/
+.codex/
+.agents/
+
+# Maintainer asset tooling & local previews (exported PNGs in assets/icons/ stay tracked)
+assets/logos/preview.html
+assets/icons/svg/
+scripts/sync-brand-preview.ps1
+scripts/export-icons.ps1
+
+# Scratch & deprecated files
+**/deprecated.lua
+*.local.*
+*.bak
+*.tmp
+*.log
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
