@@ -130,6 +130,9 @@ local function compilePaced(src)
 	return (ok and type(fn) == "function") and fn or nil
 end
 
+local MAX_HTTP_RETRIES         = 3
+local MAX_PREFETCH_CONCURRENCY = 2
+
 local modules     = {}
 local loading     = {}
 local rawCache    = {}
@@ -137,24 +140,63 @@ local rawFetching = {}
 
 local function fetchRaw(id, meta)
 	local cached = rawCache[id]
-	if cached ~= nil then
-		return cached or nil
+	if type(cached) == "string" and cached ~= "" then
+		return cached
 	end
 	if rawFetching[id] then
 		while rawFetching[id] do
 			task.wait()
 		end
-		return rawCache[id] or nil
+		local after = rawCache[id]
+		if type(after) == "string" and after ~= "" then
+			return after
+		end
 	end
 	rawFetching[id] = true
-	local src = httpGet(baseUrl .. meta.p)
-	rawCache[id] = src or false
+	local url = baseUrl .. meta.p
+	local src = nil
+	for attempt = 1, MAX_HTTP_RETRIES do
+		src = httpGet(url)
+		if type(src) == "string" and src ~= "" then
+			break
+		end
+		if attempt < MAX_HTTP_RETRIES then
+			task.wait(0.25 * attempt)
+		end
+	end
+	if type(src) == "string" and src ~= "" then
+		rawCache[id] = src
+	end
 	rawFetching[id] = nil
 	return src
 end
 
+local function loadStaleDiskFn(id, skipName)
+	if not (hasFs and listFilesFn) then return nil end
+	local okList, files = pcall(listFilesFn, CACHE_DIR)
+	if not (okList and type(files) == "table") then return nil end
+	local prefix = id .. "_"
+	for i = #files, 1, -1 do
+		local full = files[i]
+		if type(full) == "string" then
+			local name = full:match("[^/\\]+$")
+			if name and name ~= skipName and name:sub(1, #prefix) == prefix and name:sub(-4) == ".lua" then
+				local okRd, diskSrc = pcall(readFileFn, full)
+				if okRd and type(diskSrc) == "string" and diskSrc ~= "" then
+					local fn = compilePaced(diskSrc)
+					if fn then
+						return fn
+					end
+				end
+			end
+		end
+	end
+	return nil
+end
+
 local function loadChunkFn(id, meta)
-	local cPath = hasFs and cacheFilePath(id, meta.h) or nil
+	local keepName = cacheFileName(id, meta.h)
+	local cPath    = hasFs and (CACHE_DIR .. "/" .. keepName) or nil
 	if cPath then
 		local okEx, exists = pcall(isFileFn, cPath)
 		if okEx and exists then
@@ -172,20 +214,21 @@ local function loadChunkFn(id, meta)
 	end
 
 	local netSrc = fetchRaw(id, meta)
-	if not netSrc then
-		return nil
-	end
-	local fn = compilePaced(netSrc)
-	if not fn then
-		return nil
-	end
-	if cPath then
-		ensureCacheDir()
-		if pcall(writeFileFn, cPath, netSrc) then
-			pruneOldChunk(id, cacheFileName(id, meta.h))
+	if netSrc then
+		local fn = compilePaced(netSrc)
+		if fn then
+			if cPath then
+				ensureCacheDir()
+				if pcall(writeFileFn, cPath, netSrc) then
+					pruneOldChunk(id, keepName)
+				end
+			end
+			return fn
 		end
+		rawCache[id] = nil
 	end
-	return fn
+
+	return loadStaleDiskFn(id, keepName)
 end
 
 local function requireChunk(id)
@@ -221,6 +264,7 @@ local function requireChunk(id)
 end
 
 if type(PREFETCH) == "table" then
+	local queue = {}
 	for i = 1, #PREFETCH do
 		local id   = PREFETCH[i]
 		local meta = CHUNKS[id]
@@ -231,8 +275,22 @@ if type(PREFETCH) == "table" then
 				onDisk = okEx and exists == true
 			end
 			if not onDisk then
-				task.spawn(fetchRaw, id, meta)
+				queue[#queue + 1] = id
 			end
+		end
+	end
+	if #queue > 0 then
+		local cursor  = 0
+		local workers = math.min(MAX_PREFETCH_CONCURRENCY, #queue)
+		for _ = 1, workers do
+			task.spawn(function()
+				while true do
+					cursor = cursor + 1
+					local id = queue[cursor]
+					if not id then break end
+					fetchRaw(id, CHUNKS[id])
+				end
+			end)
 		end
 	end
 end
