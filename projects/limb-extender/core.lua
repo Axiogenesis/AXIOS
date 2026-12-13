@@ -2316,7 +2316,7 @@ function LimbExtender:_buildChamsConfig()
 		OutlineColor        = s.CHAMS_OUTLINE_COLOR,
 		FillTransparency    = s.CHAMS_FILL_TRANSPARENCY,
 		OutlineTransparency = s.CHAMS_OUTLINE_TRANSPARENCY,
-		DepthMode           = s.CHAMS_ALWAYS_ON_TOP and "AlwaysOnTop" or "Occluded",
+		DepthMode           = s.CHAMS_ALWAYS_ON_TOP and Enum.HighlightDepthMode.AlwaysOnTop or Enum.HighlightDepthMode.Occluded,
 	}
 end
 

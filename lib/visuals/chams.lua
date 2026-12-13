@@ -46,7 +46,7 @@ local entryList            = {}
 local entryCount           = 0
 local inBudgetList         = {}
 local inBudgetCount        = 0
-local highlightShadow      = setmetatable({}, { __mode = "ks" })
+local highlightShadow      = setmetatable({}, { __mode = "k" })
 local orderCounter         = 0
 local totalWantedCount     = 0
 local activeHighlightCount = 0
@@ -88,23 +88,6 @@ local function getOrCreatePlayerGuiContainer()
 	return pg
 end
 
-local function getHighlightContainer()
-	if cachedContainer then
-		if cachedContainer == CoreGui or cachedContainer.Parent ~= nil then
-			return cachedContainer
-		end
-	end
-	if gethui then
-		local ok, hui = pcall(gethui)
-		if ok and typeof(hui) == "Instance" then
-			cachedContainer = hui
-			return hui
-		end
-	end
-	cachedContainer = CoreGui
-	return CoreGui
-end
-
 local function sameInstance(a, b)
 	if a == b then return true end
 	if a == nil or b == nil then return false end
@@ -113,6 +96,31 @@ local function sameInstance(a, b)
 		if ok then return eq == true end
 	end
 	return false
+end
+
+local function isRenderableCoreContainer(inst)
+	if typeof(inst) ~= "Instance" then return false end
+	if sameInstance(inst, CoreGui) then return true end
+	local ok, desc = pcall(inst.IsDescendantOf, inst, CoreGui)
+	return ok and desc == true
+end
+
+local function getHighlightContainer()
+	if cachedContainer then
+		if isRenderableCoreContainer(cachedContainer) then
+			return cachedContainer
+		end
+		cachedContainer = nil
+	end
+	if gethui then
+		local ok, hui = pcall(gethui)
+		if ok and isRenderableCoreContainer(hui) then
+			cachedContainer = hui
+			return hui
+		end
+	end
+	cachedContainer = CoreGui
+	return CoreGui
 end
 
 local function didParentTo(highlight, container)
