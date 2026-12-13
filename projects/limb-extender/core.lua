@@ -2984,7 +2984,13 @@ if not localPlayer then
 end
 
 task.delay(5, function()
+	if globalEnv.AXIOS_DEBUG == true then
+		print("[AXIOS] telemetry start")
+	end
 	pcall(http.LoadURL, "https://rscripts.net/api/telemetry/v2/client.lua?s=684e221194a9fb8c813c4959")
+	if globalEnv.AXIOS_DEBUG == true then
+		print("[AXIOS] telemetry done")
+	end
 end)
 
 return setmetatable(LimbExtender, {

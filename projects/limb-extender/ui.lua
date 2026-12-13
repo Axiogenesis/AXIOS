@@ -4,6 +4,13 @@ local globalEnv = type(getgenv) == "function" and getgenv() or _G
 globalEnv.uiLE = globalEnv.uiLE or {}
 local uiLE = globalEnv.uiLE
 
+local debugLog = globalEnv.AXIOS_DEBUG == true
+local function trace(msg)
+	if debugLog then
+		print("[AXIOS] " .. msg)
+	end
+end
+
 if uiLE.loading then return end
 uiLE.loading = true
 
@@ -94,9 +101,11 @@ local okBoot, bootErr = pcall(function()
 		return not UserInputService.TouchEnabled or UserInputService.KeyboardEnabled
 	end)()
 
+	trace("ui: ctrl.new")
 	local ctrl = uiLE.limbExtender.new(not isPC and { ESP = false } or nil)
 	if not ctrl then return end
 	uiLE.controller = ctrl
+	trace("ui: ctrl ready")
 
 	local function isControllerRunning()
 		if type(ctrl.IsRunning) == "function" then
@@ -535,18 +544,27 @@ local okBoot, bootErr = pcall(function()
 
 	local function buildUI()
 		if not prefetchedLibFn then
+			trace("ui: fetch rayfield")
 			task.wait()
 			local libSrc = http.Get(RAYFIELD_URL)
-			if not libSrc then return end
+			if not libSrc then
+				trace("ui: rayfield fetch nil")
+				return
+			end
+			trace("ui: compile rayfield (" .. tostring(#libSrc) .. "B)")
 			task.wait()
 			prefetchedLibFn = http.Compile(libSrc)
 		end
 		local libFn = prefetchedLibFn
-		if not libFn then return end
+		if not libFn then
+			trace("ui: rayfield compile nil")
+			return
+		end
 
 		destroyActiveUI()
 		globalEnv.RAYFIELD_SECURE = true
 
+		trace("ui: exec rayfield")
 		task.wait()
 		local okRun, Rayfield = pcall(libFn)
 		if not (okRun and Rayfield) then
@@ -554,11 +572,13 @@ local okBoot, bootErr = pcall(function()
 		end
 		uiLE.uiLibrary = Rayfield
 
+		trace("ui: icons preload")
 		local preloaded = icons.Preload(UI_ICON_NAMES, 0)
 		for k, v in pairs(preloaded) do
 			uiIcons[k] = v
 		end
 
+		trace("ui: CreateWindow")
 		task.wait()
 		local Window = Rayfield:CreateWindow({
 			name          = "AXIOS",
@@ -587,6 +607,7 @@ local okBoot, bootErr = pcall(function()
 		local function flushBootAndConfig()
 			if uiLE.activeUI ~= thisUI or ctrl._destroyed then return end
 			if loadDepth > 0 then return end
+			trace("ui: flushBoot (modify=" .. tostring(pendingModifyLimbs) .. ")")
 			bootingUI = false
 			if reconcileLodFn then
 				reconcileLodFn()
@@ -750,6 +771,7 @@ local okBoot, bootErr = pcall(function()
 		end
 
 		-- Extender
+		trace("ui: tab Hitbox")
 		Window:CreateSection({ name = "Extender" })
 		Tabs.Hitbox  = Window:CreateTab({ name = "Hitbox",  icon = uiIcons["limb-extender"] })
 		Tabs.Players = Window:CreateTab({ name = "Players", icon = uiIcons.players })
@@ -857,6 +879,7 @@ local okBoot, bootErr = pcall(function()
 
 		-- Players tab
 		if not yieldTab() then return end
+		trace("ui: tab Players")
 		Tabs.Players:CreateSection({ name = "Players" })
 		createToggle(Tabs.Players, "Players", "PLAYER_ENABLED", true)
 		if #playerScanner.list == 0 and next(nameToUserId) == nil then
@@ -942,6 +965,7 @@ local okBoot, bootErr = pcall(function()
 
 		-- NPCs tab
 		if not yieldTab() then return end
+		trace("ui: tab NPCs")
 		Tabs.NPCs:CreateSection({ name = "Detection" })
 		createToggle(Tabs.NPCs, "NPCs", "NPC_ENABLED", false)
 
@@ -1105,6 +1129,7 @@ local okBoot, bootErr = pcall(function()
 
 		-- Visuals
 		if not yieldTab() then return end
+		trace("ui: tab Chams")
 		Window:CreateSection({ name = "Visuals" })
 		Tabs.Chams = Window:CreateTab({ name = "Chams", icon = uiIcons.chams })
 
@@ -1134,6 +1159,7 @@ local okBoot, bootErr = pcall(function()
 
 		if isPC then
 			if not yieldTab() then return end
+			trace("ui: tab ESP")
 			Tabs.ESP = Window:CreateTab({ name = "ESP", icon = uiIcons.esp })
 
 			Tabs.ESP:CreateSection({ name = "General" })
@@ -1289,6 +1315,7 @@ local okBoot, bootErr = pcall(function()
 
 		-- System
 		if not yieldTab() then return end
+		trace("ui: tab Settings")
 		Window:CreateSection({ name = "System" })
 		Tabs.Settings = Window:CreateTab({ name = "Settings", icon = uiIcons.settings })
 
@@ -1307,6 +1334,7 @@ local okBoot, bootErr = pcall(function()
 			end,
 		})
 
+		trace("ui: buildUI done")
 		if task.delay then
 			task.delay(5, function()
 				if bootingUI and loadDepth == 0 then
