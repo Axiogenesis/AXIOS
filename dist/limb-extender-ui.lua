@@ -39,22 +39,32 @@ match('[^/\\]+$')if B and B~=v and B:sub(1,#y)==y and B:sub(-4)=='.lua'then
 pcall(p,A)end end end end local u=0 local function compilePaced(v)if not f or
 type(v)~='string'or v==''then return nil end local w=os.clock()if u>0 and(w-u)<
 0.008 then task.wait()end u=os.clock()local x,y=pcall(loadstring,v)return(x and
-type(y)=='function')and y or nil end local v={}local w={}local x={}local y={}
-local function fetchRaw(z,A)local B=x[z]if B~=nil then return B or nil end if y[
-z]then while y[z]do task.wait()end return x[z]or nil end y[z]=true local C=
-httpGet(e..A.p)x[z]=C or false y[z]=nil return C end local function loadChunkFn(
-z,A)local B=q and cacheFilePath(z,A.h)or nil if B then local C,D=pcall(l,B)if C
-and D then local E,F=pcall(j,B)if E and type(F)=='string'and F~=''then local G=
-compilePaced(F)if G then return G end if p then pcall(p,B)end end end end local
-C=fetchRaw(z,A)if not C then return nil end local D=compilePaced(C)if not D then
-return nil end if B then ensureCacheDir()if pcall(k,B,C)then pruneOldChunk(z,
-cacheFileName(z,A.h))end end return D end local function requireChunk(z)local A=
-v[z]if A then return A.v end local B=c[z]if not B then error(
-'[AXIOS] unknown chunk: '..tostring(z))end if w[z]then while w[z]do task.wait()
-end local C=v[z]if C then return C.v end end w[z]=true local C=loadChunkFn(z,B)
-if not C then w[z]=nil error('[AXIOS] failed to load chunk: '..tostring(z))end
-local D,E=pcall(C,requireChunk)w[z]=nil if not D then error(E)end v[z]={v=E}
-return E end if type(b)=='table'then for z=1,#b do local A=b[z]local B=c[A]if B
-then local C=false if q then local D,E=pcall(l,cacheFilePath(A,B.h))C=D and E==
-true end if not C then task.spawn(fetchRaw,A,B)end end end end return
-requireChunk(a)
+type(y)=='function')and y or nil end local v=3 local w=2 local x={}local y={}
+local z={}local A={}local function fetchRaw(B,C)local D=z[B]if type(D)=='string'
+and D~=''then return D end if A[B]then while A[B]do task.wait()end local E=z[B]
+if type(E)=='string'and E~=''then return E end end A[B]=true local E=e..C.p
+local F for G=1,v do F=httpGet(E)if type(F)=='string'and F~=''then break end if
+G<v then task.wait(0.25*G)end end if type(F)=='string'and F~=''then z[B]=F end A
+[B]=nil return F end local function loadStaleDiskFn(B,C)if not(q and o)then
+return nil end local D,E=pcall(o,s)if not(D and type(E)=='table')then return nil
+end local F=B..'_'for G=#E,1,-1 do local H=E[G]if type(H)=='string'then local I=
+H:match('[^/\\]+$')if I and I~=C and I:sub(1,#F)==F and I:sub(-4)=='.lua'then
+local J,K=pcall(j,H)if J and type(K)=='string'and K~=''then local L=
+compilePaced(K)if L then return L end end end end end return nil end
+local function loadChunkFn(B,C)local D=cacheFileName(B,C.h)local E=q and(s..'/'
+..D)or nil if E then local F,G=pcall(l,E)if F and G then local H,I=pcall(j,E)if
+H and type(I)=='string'and I~=''then local J=compilePaced(I)if J then return J
+end if p then pcall(p,E)end end end end local F=fetchRaw(B,C)if F then local G=
+compilePaced(F)if G then if E then ensureCacheDir()if pcall(k,E,F)then
+pruneOldChunk(B,D)end end return G end z[B]=nil end return loadStaleDiskFn(B,D)
+end local function requireChunk(B)local C=x[B]if C then return C.v end local D=c
+[B]if not D then error('[AXIOS] unknown chunk: '..tostring(B))end if y[B]then
+while y[B]do task.wait()end local E=x[B]if E then return E.v end end y[B]=true
+local E=loadChunkFn(B,D)if not E then y[B]=nil error(
+'[AXIOS] failed to load chunk: '..tostring(B))end local F,G=pcall(E,requireChunk
+)y[B]=nil if not F then error(G)end x[B]={v=G}return G end if type(b)=='table'
+then local B={}for C=1,#b do local D=b[C]local E=c[D]if E then local F=false if
+q then local G,H=pcall(l,cacheFilePath(D,E.h))F=G and H==true end if not F then
+B[#B+1]=D end end end if#B>0 then local C=0 local D=math.min(w,#B)for E=1,D do
+task.spawn(function()while true do C=C+1 local F=B[C]if not F then break end
+fetchRaw(F,c[F])end end)end end end return requireChunk(a)
