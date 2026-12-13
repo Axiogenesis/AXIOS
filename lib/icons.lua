@@ -26,6 +26,9 @@ local baseUrl        = DEFAULT_BASE_URL
 local assetCache     = {}
 local cacheDirReady  = false
 local stalePruned    = false
+local downloadQueue  = {}
+local queuedSet      = {}
+local workerRunning  = false
 
 local function isSupported()
 	return getCustomAssetFn ~= nil and writeFileFn ~= nil and isFileFn ~= nil
@@ -116,6 +119,22 @@ function Icons.Get(name)
 	return nil
 end
 
+local function startDownloadWorker()
+	if workerRunning then return end
+	workerRunning = true
+	task.spawn(function()
+		while #downloadQueue > 0 do
+			local name = table.remove(downloadQueue, 1)
+			queuedSet[name] = nil
+			if not assetCache[name] then
+				task.wait()
+				Icons.Get(name)
+			end
+		end
+		workerRunning = false
+	end)
+end
+
 function Icons.Preload(names, timeout)
 	local result = {}
 	if type(names) ~= "table" or not isSupported() then
@@ -125,7 +144,7 @@ function Icons.Preload(names, timeout)
 	ensureCacheDir()
 	pruneStaleCache()
 
-	local pending = 0
+	local missing = {}
 	for i = 1, #names do
 		local name = names[i]
 		if type(name) == "string" and name ~= "" then
@@ -142,23 +161,34 @@ function Icons.Preload(names, timeout)
 						result[name] = assetId
 					end
 				else
-					pending = pending + 1
-					task.spawn(function()
-						local assetId = Icons.Get(name)
-						if assetId then
-							result[name] = assetId
-						end
-						pending = pending - 1
-					end)
+					missing[#missing + 1] = name
+					if not queuedSet[name] then
+						queuedSet[name] = true
+						downloadQueue[#downloadQueue + 1] = name
+					end
 				end
 			end
 		end
 	end
 
+	if #missing > 0 then
+		startDownloadWorker()
+	end
+
 	local waitTimeout = type(timeout) == "number" and timeout or DEFAULT_PRELOAD_TIMEOUT
-	if pending > 0 and waitTimeout > 0 then
+	if #missing > 0 and waitTimeout > 0 then
 		local deadline = os.clock() + waitTimeout
-		while pending > 0 and os.clock() < deadline do
+		while os.clock() < deadline do
+			local remaining = 0
+			for i = 1, #missing do
+				local name = missing[i]
+				if assetCache[name] then
+					result[name] = assetCache[name]
+				else
+					remaining = remaining + 1
+				end
+			end
+			if remaining == 0 then break end
 			task.wait(0.05)
 		end
 	end

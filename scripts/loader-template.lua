@@ -1,9 +1,15 @@
-local ENTRY    = __AXIOS_ENTRY__
-local PREFETCH = __AXIOS_PREFETCH__
-local CHUNKS   = __AXIOS_CHUNKS__
+local ENTRY  = __AXIOS_ENTRY__
+local CHUNKS = __AXIOS_CHUNKS__
 
 local globalEnv = type(getgenv) == "function" and getgenv() or _G
-local baseUrl   = (type(globalEnv.AXIOS_BASE_URL) == "string" and globalEnv.AXIOS_BASE_URL ~= "")
+local debugLog  = globalEnv.AXIOS_DEBUG == true
+local function trace(msg)
+	if debugLog then
+		print("[AXIOS] " .. msg)
+	end
+end
+
+local baseUrl = (type(globalEnv.AXIOS_BASE_URL) == "string" and globalEnv.AXIOS_BASE_URL ~= "")
 	and globalEnv.AXIOS_BASE_URL
 	or "https://raw.githubusercontent.com/Axiogenesis/AXIOS/refs/heads/main/"
 if baseUrl:sub(-1) ~= "/" then
@@ -53,6 +59,7 @@ local function tryHttpMode(mode, url)
 end
 
 local function httpGet(url)
+	task.wait()
 	if cachedHttpMode then
 		local res = tryHttpMode(cachedHttpMode, url)
 		if res then return res end
@@ -96,10 +103,6 @@ local function cacheFileName(id, hash)
 	return id .. "_" .. hash .. ".lua"
 end
 
-local function cacheFilePath(id, hash)
-	return CACHE_DIR .. "/" .. cacheFileName(id, hash)
-end
-
 local function pruneOldChunk(id, keepName)
 	if not (listFilesFn and delFileFn) then return end
 	local okList, files = pcall(listFilesFn, CACHE_DIR)
@@ -116,59 +119,35 @@ local function pruneOldChunk(id, keepName)
 	end
 end
 
-local lastCompileAt = 0
-local function compilePaced(src)
+local function compilePaced(id, src)
 	if not hasLoadstring or type(src) ~= "string" or src == "" then
 		return nil
 	end
-	local now = os.clock()
-	if lastCompileAt > 0 and (now - lastCompileAt) < 0.008 then
-		task.wait()
-	end
-	lastCompileAt = os.clock()
+	trace("compile " .. id .. " (" .. tostring(#src) .. "B)")
+	task.wait()
 	local ok, fn = pcall(loadstring, src)
 	return (ok and type(fn) == "function") and fn or nil
 end
 
-local MAX_HTTP_RETRIES         = 3
-local MAX_PREFETCH_CONCURRENCY = 2
+local MAX_HTTP_RETRIES = 3
 
-local modules     = {}
-local loading     = {}
-local rawCache    = {}
-local rawFetching = {}
+local modules = {}
+local loading = {}
 
 local function fetchRaw(id, meta)
-	local cached = rawCache[id]
-	if type(cached) == "string" and cached ~= "" then
-		return cached
-	end
-	if rawFetching[id] then
-		while rawFetching[id] do
-			task.wait()
-		end
-		local after = rawCache[id]
-		if type(after) == "string" and after ~= "" then
-			return after
-		end
-	end
-	rawFetching[id] = true
 	local url = baseUrl .. meta.p
 	local src = nil
 	for attempt = 1, MAX_HTTP_RETRIES do
+		trace("http-get " .. id .. " #" .. tostring(attempt))
 		src = httpGet(url)
 		if type(src) == "string" and src ~= "" then
-			break
+			return src
 		end
 		if attempt < MAX_HTTP_RETRIES then
 			task.wait(0.25 * attempt)
 		end
 	end
-	if type(src) == "string" and src ~= "" then
-		rawCache[id] = src
-	end
-	rawFetching[id] = nil
-	return src
+	return nil
 end
 
 local function loadStaleDiskFn(id, skipName)
@@ -183,7 +162,8 @@ local function loadStaleDiskFn(id, skipName)
 			if name and name ~= skipName and name:sub(1, #prefix) == prefix and name:sub(-4) == ".lua" then
 				local okRd, diskSrc = pcall(readFileFn, full)
 				if okRd and type(diskSrc) == "string" and diskSrc ~= "" then
-					local fn = compilePaced(diskSrc)
+					trace("stale-cache " .. id)
+					local fn = compilePaced(id, diskSrc)
 					if fn then
 						return fn
 					end
@@ -202,7 +182,8 @@ local function loadChunkFn(id, meta)
 		if okEx and exists then
 			local okRd, diskSrc = pcall(readFileFn, cPath)
 			if okRd and type(diskSrc) == "string" and diskSrc ~= "" then
-				local fn = compilePaced(diskSrc)
+				trace("cache-hit " .. id)
+				local fn = compilePaced(id, diskSrc)
 				if fn then
 					return fn
 				end
@@ -215,17 +196,17 @@ local function loadChunkFn(id, meta)
 
 	local netSrc = fetchRaw(id, meta)
 	if netSrc then
-		local fn = compilePaced(netSrc)
+		local fn = compilePaced(id, netSrc)
 		if fn then
 			if cPath then
+				task.wait()
 				ensureCacheDir()
 				if pcall(writeFileFn, cPath, netSrc) then
-					pruneOldChunk(id, keepName)
+					task.defer(pruneOldChunk, id, keepName)
 				end
 			end
 			return fn
 		end
-		rawCache[id] = nil
 	end
 
 	return loadStaleDiskFn(id, keepName)
@@ -254,45 +235,15 @@ local function requireChunk(id)
 		loading[id] = nil
 		error("[AXIOS] failed to load chunk: " .. tostring(id))
 	end
+	trace("exec " .. id)
 	local ok, result = pcall(fn, requireChunk)
 	loading[id] = nil
 	if not ok then
 		error(result)
 	end
+	trace("done " .. id)
 	modules[id] = { v = result }
 	return result
-end
-
-if type(PREFETCH) == "table" then
-	local queue = {}
-	for i = 1, #PREFETCH do
-		local id   = PREFETCH[i]
-		local meta = CHUNKS[id]
-		if meta then
-			local onDisk = false
-			if hasFs then
-				local okEx, exists = pcall(isFileFn, cacheFilePath(id, meta.h))
-				onDisk = okEx and exists == true
-			end
-			if not onDisk then
-				queue[#queue + 1] = id
-			end
-		end
-	end
-	if #queue > 0 then
-		local cursor  = 0
-		local workers = math.min(MAX_PREFETCH_CONCURRENCY, #queue)
-		for _ = 1, workers do
-			task.spawn(function()
-				while true do
-					cursor = cursor + 1
-					local id = queue[cursor]
-					if not id then break end
-					fetchRaw(id, CHUNKS[id])
-				end
-			end)
-		end
-	end
 end
 
 return requireChunk(ENTRY)

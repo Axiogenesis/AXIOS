@@ -65,21 +65,9 @@ local okBoot, bootErr = pcall(function()
 		"settings",
 	}
 
-	uiLE.limbExtender = LimbExtender
-	local uiIcons     = {}
-	task.spawn(function()
-		local preloaded = icons.Preload(UI_ICON_NAMES)
-		for k, v in pairs(preloaded) do
-			uiIcons[k] = v
-		end
-	end)
-	local prefetchedLibSrc  = nil
-	local prefetchedLibDone = false
-	local prefetchedLibFn   = nil
-	task.spawn(function()
-		prefetchedLibSrc  = http.Get(RAYFIELD_URL)
-		prefetchedLibDone = true
-	end)
+	uiLE.limbExtender     = LimbExtender
+	local uiIcons         = {}
+	local prefetchedLibFn = nil
 
 	if not uiLE.limbExtender then return end
 
@@ -547,12 +535,11 @@ local okBoot, bootErr = pcall(function()
 
 	local function buildUI()
 		if not prefetchedLibFn then
-			while not prefetchedLibDone do
-				task.wait()
-			end
 			task.wait()
-			prefetchedLibFn = prefetchedLibSrc and http.Compile(prefetchedLibSrc) or http.FetchFn(RAYFIELD_URL)
-			prefetchedLibSrc = nil
+			local libSrc = http.Get(RAYFIELD_URL)
+			if not libSrc then return end
+			task.wait()
+			prefetchedLibFn = http.Compile(libSrc)
 		end
 		local libFn = prefetchedLibFn
 		if not libFn then return end
@@ -1203,6 +1190,7 @@ local okBoot, bootErr = pcall(function()
 			end)
 			syncTracerLock(ctrl:Get("ESP_TRACER") ~= false)
 
+			if not yieldTab() then return end
 			Tabs.ESP:CreateSection({ name = "Styling" })
 			createColorPicker(Tabs.ESP, "Box / Tracer", "ESP_COLOR")
 			createColorPicker(Tabs.ESP, "3D Box", "ESP_BOX3D_COLOR")
@@ -1282,6 +1270,7 @@ local okBoot, bootErr = pcall(function()
 			end)
 			syncOffscreenLock(ctrl:Get("ESP_OFFSCREEN_POINT") ~= false)
 
+			if not yieldTab() then return end
 			Tabs.ESP:CreateDivider({ text = "LOD Tiers" })
 			createLodMatrix(Tabs.ESP)
 

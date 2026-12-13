@@ -54,7 +54,7 @@ local hasHookmetamethod           = type(hookmetamethod) == "function"
 local hasGetrawmetatable          = type(getrawmetatable) == "function"
 local hasSetreadonly              = type(setreadonly) == "function"
 
-local hideStackFn          = util.HideStackFn
+local hideStackFn          = (hasHookmetamethod or hasGetrawmetatable) and util.HideStackFn or function(fn) return fn end
 local cloneDeep            = util.CloneDeep
 local isEmptyList          = util.IsEmptyList
 local disconnectList       = util.DisconnectList
@@ -65,16 +65,20 @@ if hasGetPropSig and not limbData._origGetPropSig then
 	limbData._origGetPropSig = rawGetPropChangedSig
 end
 
-local getIdentityFn = type(getthreadidentity) == "function" and getthreadidentity or nil
-local setIdentityFn = type(setthreadidentity) == "function" and setthreadidentity or nil
+local getIdentityFn     = type(getthreadidentity) == "function" and getthreadidentity or nil
+local setIdentityFn     = type(setthreadidentity) == "function" and setthreadidentity or nil
 local hasThreadIdentity = getIdentityFn ~= nil and setIdentityFn ~= nil
+local identityProbed    = false
 local executorIdentity  = nil
 local fastIdentity      = false
-if hasThreadIdentity then
+
+local function probeIdentity()
+	identityProbed = true
+	if not hasThreadIdentity then return end
 	local okId, curId = pcall(getIdentityFn)
 	if okId and type(curId) == "number" then
 		executorIdentity = curId >= 6 and curId or 8
-		if pcall(setIdentityFn, executorIdentity) then
+		if curId < executorIdentity and pcall(setIdentityFn, executorIdentity) then
 			pcall(setIdentityFn, curId)
 			fastIdentity = true
 		end
@@ -85,6 +89,9 @@ end
 
 local function beginElevated()
 	if not hasThreadIdentity then return nil end
+	if not identityProbed then
+		probeIdentity()
+	end
 	if fastIdentity then
 		local curId = getIdentityFn()
 		if type(curId) == "number" and curId < executorIdentity then

@@ -33,14 +33,12 @@ $chunkSpecs = @(
 
 $loaderSpecs = @(
 	@{
-		Name     = 'limb-extender.lua'
-		Entry    = 'core'
-		Prefetch = @('util', 'http', 'manager', 'core')
+		Name  = 'limb-extender.lua'
+		Entry = 'core'
 	}
 	@{
-		Name     = 'limb-extender-ui.lua'
-		Entry    = 'ui'
-		Prefetch = @('util', 'http', 'icons', 'manager', 'core', 'ui')
+		Name  = 'limb-extender-ui.lua'
+		Entry = 'ui'
 	}
 )
 
@@ -93,11 +91,9 @@ try {
 	$templateSrc  = [System.IO.File]::ReadAllText($templatePath, $utf8NoBom)
 
 	foreach ($loader in $loaderSpecs) {
-		$prefetchLua = "{" + (($loader.Prefetch | ForEach-Object { "`"$_`"" }) -join ",") + "}"
-		$rendered    = $templateSrc
-		$rendered    = $rendered.Replace('__AXIOS_ENTRY__', "`"$($loader.Entry)`"")
-		$rendered    = $rendered.Replace('__AXIOS_PREFETCH__', $prefetchLua)
-		$rendered    = $rendered.Replace('__AXIOS_CHUNKS__', $chunksLua)
+		$rendered = $templateSrc
+		$rendered = $rendered.Replace('__AXIOS_ENTRY__', "`"$($loader.Entry)`"")
+		$rendered = $rendered.Replace('__AXIOS_CHUNKS__', $chunksLua)
 
 		$stageLoader = Join-Path $tempDir "$($loader.Name).stage.lua"
 		$outLoader   = Join-Path $repoRoot "dist/$($loader.Name)"
