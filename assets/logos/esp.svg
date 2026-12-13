@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <!-- AXIOS ESP (Locked): Immutable Shell + Exact 90-deg Horizontal 34x26 Diamond at (64,66) + Dot -->
+  <path d="M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z" fill="#F2F4F8"/>
+  <path d="M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z" fill="#F2F4F8"/>
+  <path fill-rule="evenodd" d="M47 66 L64 53 L81 66 L64 79 Z M55 66 L64 59 L73 66 L64 73 Z" fill="#22D3EE"/>
+  <circle cx="64" cy="66" r="4" fill="#22D3EE"/>
+</svg>

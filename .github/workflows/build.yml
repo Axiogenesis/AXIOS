@@ -1,0 +1,48 @@
+name: Build Bundles
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "lib/**"
+      - "projects/**"
+      - ".darklua.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        run: |
+          git clone --depth 1 --branch main "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" .
+
+      - name: Install Darklua
+        run: |
+          DARKLUA_VERSION="0.17.3"
+          mkdir -p "$HOME/.local/bin"
+          curl -sSL "https://github.com/seaofvoices/darklua/releases/download/v${DARKLUA_VERSION}/darklua-linux-x86_64.zip" -o darklua.zip
+          unzip -q darklua.zip -d "$HOME/.local/bin"
+          chmod +x "$HOME/.local/bin/darklua"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          rm -f darklua.zip
+
+      - name: Bundle projects into dist/
+        run: |
+          mkdir -p dist
+          darklua process projects/limb-extender/core.lua dist/limb-extender.lua
+          darklua process projects/limb-extender/ui.lua dist/limb-extender-ui.lua
+
+      - name: Commit updated bundles
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/
+          if ! git diff --cached --quiet; then
+            git commit -m "build: update dist bundles [skip ci]"
+            git push
+          fi

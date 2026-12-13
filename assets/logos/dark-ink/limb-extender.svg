@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <!-- AXIOS Limb Extender (Dark Ink — Light Surface) -->
+  <path d="M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z" fill="#0F172A"/>
+  <path d="M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z" fill="#0F172A"/>
+  <path d="M57 49 L64 38 L71 49 M57 83 L64 94 L71 83 M52 57 L46 66 L52 75 M76 57 L82 66 L76 75" stroke="#E11D48" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" fill="none"/>
+  <path fill-rule="evenodd" d="M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z" fill="#475569"/>
+</svg>

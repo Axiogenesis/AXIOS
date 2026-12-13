@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AXIOS — Brand Specimen</title>
+  <style>
+    :root {
+      --bg: #05070C;
+      --bg-elev: #090D16;
+      --bg-bar: rgba(5, 7, 12, 0.9);
+      --line: #1A2232;
+      --line-strong: #2B364D;
+      --text: #F2F4F8;
+      --text-dim: #94A3B8;
+      --text-mute: #64748B;
+      --rose: #F43F5E;
+      --cyan: #22D3EE;
+      --violet: #A855F7;
+      --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+      --sans: "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Sticky Top Rail ─────────────────────────────────────────────── */
+    .rail {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 48px;
+      padding: 8px 24px;
+      background: var(--bg-bar);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    .rail-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .rail-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .rail-brand img { width: 18px; height: 18px; display: block; }
+
+    .rail-nav {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .rail-nav a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 9px;
+      border: 1px solid transparent;
+      transition: color 0.12s, border-color 0.12s;
+    }
+    .rail-nav a:hover {
+      color: var(--text);
+      border-color: var(--line);
+    }
+
+    .rail-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    .ctrl-label, .ctrl-btn { white-space: nowrap; }
+    .ctrl-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-mute);
+      padding: 0 9px;
+      border-right: 1px solid var(--line);
+      user-select: none;
+    }
+    .ctrl-btn {
+      appearance: none;
+      background: transparent;
+      color: var(--text-dim);
+      border: 0;
+      border-right: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 9px;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+    .ctrl-btn:last-child { border-right: 0; }
+    .ctrl-btn:hover { color: var(--text); background: rgba(242, 244, 248, 0.04); }
+    .ctrl-btn.active {
+      background: var(--text);
+      color: var(--bg);
+      font-weight: 700;
+    }
+
+    /* ── Hero Specimen Band ──────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      border-bottom: 1px solid var(--line);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 65% 80% at 50% 45%, rgba(34, 211, 238, 0.08), transparent 70%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+      padding: 56px 24px 44px;
+    }
+    .hero-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 28px;
+    }
+    .hero-lockup {
+      display: block;
+      height: 78px;
+      width: auto;
+      max-width: 100%;
+    }
+    .hero-tagline {
+      margin-top: 18px;
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .hero-sub {
+      margin-top: 8px;
+      color: var(--text-dim);
+      font-size: 13px;
+      max-width: 580px;
+    }
+    .hero-accent {
+      margin-top: 20px;
+      width: 240px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--rose), var(--cyan), var(--violet), transparent);
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(92px, auto));
+      border: 1px solid var(--line);
+      background: rgba(9, 13, 22, 0.85);
+    }
+    .stat-cell {
+      padding: 12px 16px;
+      border-right: 1px solid var(--line);
+    }
+    .stat-cell:last-child { border-right: 0; }
+    .stat-val {
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.1;
+    }
+    .stat-key {
+      margin-top: 4px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-mute);
+    }
+
+    /* ── Main Container & Section Anatomy ────────────────────────────── */
+    main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    .sheet-section {
+      padding-top: 48px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line-strong);
+      margin-bottom: 20px;
+    }
+    .sec-kicker {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-mute);
+      margin-bottom: 4px;
+    }
+    .sec-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* ── Surface Classes ─────────────────────────────────────────────── */
+    .surface {
+      background: var(--stage-bg, #090D16);
+      color: var(--stage-fg, #94A3B8);
+      transition: background 0.15s;
+    }
+    .surface.is-checker {
+      background-color: #141923;
+      background-image:
+        linear-gradient(45deg, #1E2534 25%, transparent 25%),
+        linear-gradient(-45deg, #1E2534 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1E2534 75%),
+        linear-gradient(-45deg, transparent 75%, #1E2534 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+
+    /* ── Colorway Block ──────────────────────────────────────────────── */
+    .colorway-block {
+      border: 1px solid var(--line);
+      margin-bottom: 24px;
+      background: var(--bg-elev);
+    }
+    .colorway-block:last-child { margin-bottom: 0; }
+
+    .colorway-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #070A11;
+    }
+    .colorway-name {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .colorway-path {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-mute);
+    }
+
+    /* Lockup Row */
+    .lockup-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .lockup-stage {
+      padding: 26px 24px;
+      display: flex;
+      align-items: center;
+      min-height: 112px;
+    }
+    .lockup-stage img {
+      height: 58px;
+      width: auto;
+      max-width: 100%;
+      display: block;
+    }
+    .lockup-rail {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-left: 1px solid var(--line);
+      background: var(--bg-elev);
+      height: 100%;
+    }
+
+    /* 4-Column Emblem Matrix (Hairline Grid, Zero Nested Cards) */
+    .emblem-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .emblem-cell {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--line);
+    }
+    .emblem-cell:last-child { border-right: 0; }
+
+    .emblem-stage {
+      padding: 28px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      border-bottom: 1px solid var(--line);
+      flex: 1;
+    }
+    .emblem-hero {
+      width: 112px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .emblem-hero img { width: 112px; height: 112px; display: block; }
+
+    .emblem-scales {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .scale-sample {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-mute);
+    }
+    .avatar-ring {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px;
+    }
+    .avatar-ring img { width: 24px; height: 24px; display: block; }
+    .icon-frame {
+      width: 26px;
+      height: 26px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-frame img { width: 16px; height: 16px; display: block; }
+
+    .emblem-foot {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-elev);
+    }
+    .emblem-id {
+      min-width: 0;
+    }
+    .emblem-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .swatch-dot {
+      width: 7px;
+      height: 7px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .emblem-spec {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-mute);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Action Buttons */
+    .act-group {
+      display: inline-flex;
+      border: 1px solid var(--line-strong);
+      flex-shrink: 0;
+    }
+    .act-btn {
+      appearance: none;
+      background: #0C111C;
+      color: var(--text-dim);
+      border: 0;
+      border-right: 1px solid var(--line-strong);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 9px;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+    .act-btn:last-child { border-right: 0; }
+    .act-btn:hover { background: var(--text); color: var(--bg); }
+
+    /* ── README Banners Table ────────────────────────────────────────── */
+    .banner-list {
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+    }
+    .banner-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .banner-row:last-child { border-bottom: 0; }
+    .banner-stage {
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .banner-stage img {
+      height: 52px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .banner-rail {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      border-left: 1px solid var(--line);
+      background: var(--bg-elev);
+      height: 100%;
+    }
+    .banner-meta {
+      text-align: right;
+    }
+    .banner-name {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text);
+    }
+    .banner-dims {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-mute);
+      margin-top: 2px;
+    }
+
+    /* ── Social Banners (YouTube + GitHub + Safe-Zone Overlays) ──────── */
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .social-block {
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+    }
+    .social-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #070A11;
+    }
+    .social-head-left {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .social-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .social-spec {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-mute);
+    }
+    .social-head-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .toggle-btn {
+      appearance: none;
+      background: #0C111C;
+      color: var(--text-dim);
+      border: 1px solid var(--line-strong);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+    }
+    .toggle-btn:hover { color: var(--text); border-color: var(--text-dim); }
+    .toggle-btn.active {
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--cyan);
+      border-color: var(--cyan);
+    }
+
+    .social-viewport {
+      position: relative;
+      width: 100%;
+      background: #05070C;
+      overflow: hidden;
+    }
+    .social-viewport img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Overlay Guides */
+    .guide-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.16s ease;
+    }
+    .social-viewport.show-guides .guide-layer { opacity: 1; }
+
+    /* YouTube 2560x1440 exact percentages:
+       Desktop strip: 2560x423 -> top 35.3125%, height 29.375%
+       Mobile safe:   1546x423 -> left 19.8047%, width 60.3906%, top 35.3125%, height 29.375% */
+    .yt-desktop-band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 35.3125%;
+      height: 29.375%;
+      border-top: 1px dashed rgba(244, 63, 94, 0.85);
+      border-bottom: 1px dashed rgba(244, 63, 94, 0.85);
+      background: rgba(244, 63, 94, 0.05);
+    }
+    .yt-mobile-safe {
+      position: absolute;
+      left: 19.8047%;
+      width: 60.3906%;
+      top: 35.3125%;
+      height: 29.375%;
+      border: 1.5px solid rgba(34, 211, 238, 0.95);
+      background: rgba(34, 211, 238, 0.07);
+    }
+    .gh-safe-margin {
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      top: 8.4375%;
+      bottom: 8.4375%;
+      border: 1.5px dashed rgba(34, 211, 238, 0.9);
+      background: rgba(34, 211, 238, 0.04);
+    }
+    .guide-tag {
+      position: absolute;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      background: rgba(5, 7, 12, 0.88);
+    }
+    .guide-tag.cyan { color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.6); }
+    .guide-tag.rose { color: var(--rose); border: 1px solid rgba(244, 63, 94, 0.6); }
+
+    /* ── Color Palette Tokens ────────────────────────────────────────── */
+    .token-group {
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      margin-bottom: 18px;
+    }
+    .token-group:last-child { margin-bottom: 0; }
+    .token-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+    .token-cell {
+      appearance: none;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-right: 1px solid var(--line);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.12s;
+    }
+    .token-cell:last-child { border-right: 0; }
+    .token-cell:hover { background: rgba(242, 244, 248, 0.04); }
+    .token-chip {
+      height: 52px;
+      width: 100%;
+      border-bottom: 1px solid var(--line);
+    }
+    .token-info {
+      padding: 10px 12px;
+    }
+    .token-hex {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .token-role {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-mute);
+      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── Toast ───────────────────────────────────────────────────────── */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: #0B101B;
+      color: var(--text);
+      border: 1px solid var(--cyan);
+      padding: 9px 14px;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.14s, transform 0.14s;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Responsive ──────────────────────────────────────────────────── */
+    @media (max-width: 1020px) {
+      .emblem-grid { grid-template-columns: repeat(2, 1fr); }
+      .emblem-cell:nth-child(2n) { border-right: 0; }
+      .emblem-cell:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-stats { width: fit-content; }
+    }
+    @media (max-width: 680px) {
+      .rail { padding: 8px 14px; }
+      .rail-nav { flex-wrap: wrap; }
+      .ctrl-btn { padding: 5px 7px; font-size: 10px; }
+      .hero { padding: 36px 14px 32px; }
+      .hero-lockup { height: 54px; }
+      main { padding: 0 14px 64px; }
+      .lockup-row, .banner-row { grid-template-columns: 1fr; }
+      .lockup-rail, .banner-rail {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .banner-meta { text-align: left; }
+      .emblem-grid { grid-template-columns: 1fr; }
+      .emblem-cell { border-right: 0; border-bottom: 1px solid var(--line); }
+      .emblem-cell:last-child { border-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Rail -->
+  <header class="rail">
+    <div class="rail-left">
+      <a class="rail-brand" href="#top">
+        <img src="axios.svg" alt="AXIOS" />
+        <span>AXIOS // SPECIMEN</span>
+      </a>
+      <nav class="rail-nav" aria-label="Sections">
+        <a href="#emblems">Emblems</a>
+        <a href="#banners">Banners</a>
+        <a href="#social">Social</a>
+        <a href="#tokens">Tokens</a>
+      </nav>
+    </div>
+
+    <div class="rail-controls">
+      <div class="ctrl-group" id="surfaceControls" role="group" aria-label="Surface preview">
+        <span class="ctrl-label">Surface</span>
+        <button class="ctrl-btn active" data-surface="auto">Auto</button>
+        <button class="ctrl-btn" data-surface="#05070C">Obsidian</button>
+        <button class="ctrl-btn" data-surface="#313338">Discord</button>
+        <button class="ctrl-btn" data-surface="#F1F5F9">Light</button>
+        <button class="ctrl-btn" data-surface="checker">Checker</button>
+      </div>
+
+      <div class="ctrl-group" id="scaleControls" role="group" aria-label="PNG export scale">
+        <span class="ctrl-label">PNG</span>
+        <button class="ctrl-btn" data-scale="1">1x · 512</button>
+        <button class="ctrl-btn active" data-scale="2">2x · 1024</button>
+        <button class="ctrl-btn" data-scale="4">4x · 2048</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Specimen Band -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div>
+        <img class="hero-lockup" src="axios-lockup.svg" alt="AXIOS" />
+        <div class="hero-tagline">Overengineered on purpose.</div>
+        <p class="hero-sub">
+          Vector identity kit for AXIOS — immutable geometric shell, Syncopate Bold (700) outlines,
+          four surface colorways, README hero banners, and platform channel art.
+        </p>
+        <div class="hero-accent"></div>
+      </div>
+
+      <div class="hero-stats" id="heroStats">
+        <div class="stat-cell">
+          <div class="stat-val" id="statSvgCount">32</div>
+          <div class="stat-key">Vector SVGs</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-val">4</div>
+          <div class="stat-key">Colorways</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-val">2</div>
+          <div class="stat-key">Social Art</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- Section 01: Emblems & Lockups -->
+    <section class="sheet-section" id="emblems">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">01 // Identity Marks</div>
+          <h2 class="sec-title">Colorways &amp; Emblems</h2>
+        </div>
+        <div class="ctrl-group" id="colorwayTabs" role="tablist" aria-label="Colorway filter">
+          <button class="ctrl-btn active" data-cw="white-accent">01 White+Accent</button>
+          <button class="ctrl-btn" data-cw="dark-accent">02 Dark Ink</button>
+          <button class="ctrl-btn" data-cw="mono-white">03 Mono White</button>
+          <button class="ctrl-btn" data-cw="mono-dark">04 Mono Dark</button>
+          <button class="ctrl-btn" data-cw="all">All</button>
+        </div>
+      </div>
+      <div id="colorwayMount"></div>
+    </section>
+
+    <!-- Section 02: README Hero Banners -->
+    <section class="sheet-section" id="banners">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">02 // Syncopate Bold (700) Headers</div>
+          <h2 class="sec-title">README Banners</h2>
+        </div>
+        <div class="ctrl-group" id="bannerTabs" role="tablist" aria-label="Banner polarity">
+          <button class="ctrl-btn active" data-bmode="dark">Dark Surface</button>
+          <button class="ctrl-btn" data-bmode="light">Light Surface</button>
+          <button class="ctrl-btn" data-bmode="both">Both</button>
+        </div>
+      </div>
+      <div id="bannerMount"></div>
+    </section>
+
+    <!-- Section 03: Social & Channel Banners -->
+    <section class="sheet-section" id="social">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">03 // Platform Art</div>
+          <h2 class="sec-title">Social &amp; Channel Banners</h2>
+        </div>
+      </div>
+
+      <div class="social-grid">
+        <!-- YouTube Channel Banner -->
+        <article class="social-block">
+          <div class="social-head">
+            <div class="social-head-left">
+              <span class="social-title">YouTube Channel Banner</span>
+              <span class="social-spec">2560 × 1440 · Safe Zone 1546 × 423 · banners/youtube-banner.svg</span>
+            </div>
+            <div class="social-head-right">
+              <button class="toggle-btn" data-toggle-guides="ytViewport">Safe-Zone Guides</button>
+              <div class="act-group">
+                <button class="act-btn" data-copy="banners/youtube-banner.svg">SVG</button>
+                <button class="act-btn" data-png="banners/youtube-banner.svg" data-native="1" data-name="axios-youtube-banner-2560x1440.png">PNG 2560×1440</button>
+              </div>
+            </div>
+          </div>
+          <div class="social-viewport" id="ytViewport">
+            <img src="banners/youtube-banner.svg" alt="AXIOS YouTube Channel Banner" />
+            <div class="guide-layer" aria-hidden="true">
+              <div class="yt-desktop-band">
+                <span class="guide-tag rose" style="left:10px; top:8px;">Desktop Strip · 2560×423</span>
+              </div>
+              <div class="yt-mobile-safe">
+                <span class="guide-tag cyan" style="left:8px; bottom:8px;">All-Device Safe · 1546×423</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- GitHub Social Preview -->
+        <article class="social-block">
+          <div class="social-head">
+            <div class="social-head-left">
+              <span class="social-title">GitHub Repository Social Preview</span>
+              <span class="social-spec">1280 × 640 (2:1) · banners/github-social-preview.svg</span>
+            </div>
+            <div class="social-head-right">
+              <button class="toggle-btn" data-toggle-guides="ghViewport">Safe-Margin Guide</button>
+              <div class="act-group">
+                <button class="act-btn" data-copy="banners/github-social-preview.svg">SVG</button>
+                <button class="act-btn" data-png="banners/github-social-preview.svg" data-native="1" data-name="axios-github-social-preview-1280x640.png">PNG 1280×640</button>
+              </div>
+            </div>
+          </div>
+          <div class="social-viewport" id="ghViewport">
+            <img src="banners/github-social-preview.svg" alt="AXIOS GitHub Social Preview" />
+            <div class="guide-layer" aria-hidden="true">
+              <div class="gh-safe-margin">
+                <span class="guide-tag cyan" style="left:8px; top:8px;">GitHub Safe Perimeter · 64px / 54px</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 04: Color Palette Tokens -->
+    <section class="sheet-section" id="tokens">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">04 // Click Any Swatch To Copy Hex</div>
+          <h2 class="sec-title">Color Palette Tokens</h2>
+        </div>
+      </div>
+      <div id="tokenMount"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* __AXIOS_SVG_MAP_START__ */
+    window.__AXIOS_SVG_MAP__ = {"axios.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" fill=\"none\"\u003e\r\n  \u003c!-- AXIOS (Locked Main): Immutable Iteration C Shell + Aligned 26x34 Hollow Diamond at (64,66) --\u003e\r\n  \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#F2F4F8\"/\u003e\r\n  \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#F2F4F8\"/\u003e\r\n  \u003cpath fill-rule=\"evenodd\" d=\"M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z\" fill=\"#CBD5E1\"/\u003e\r\n\u003c/svg\u003e","axios-lockup.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 436 128\" fill=\"none\"\u003e\r\n  \u003c!-- AXIOS Horizontal Wordmark Lockup — White Shell + Accent · Syncopate Bold (700) Vector Outlines --\u003e\r\n  \u003cg transform=\"translate(8, 6) scale(0.9)\"\u003e\r\n    \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#F2F4F8\"/\u003e\r\n    \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#F2F4F8\"/\u003e\r\n    \u003cpath fill-rule=\"evenodd\" d=\"M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z\" fill=\"#CBD5E1\"/\u003e\r\n  \u003c/g\u003e\r\n  \u003cg fill=\"#F2F4F8\" fill-rule=\"evenodd\"\u003e\r\n    \u003c!-- A --\u003e\r\n    \u003cpath d=\"M176.4 76.4 L154.1 76.4 L150.3 84.0 L138.3 84.0 L159.2 44.0 L171.3 44.0 L192.2 84.0 L180.2 84.0 Z M158.0 68.6 L172.6 68.6 L165.3 53.9 Z\"/\u003e\r\n    \u003c!-- X --\u003e\r\n    \u003cpath d=\"M234.2 63.5 L253.2 84.0 L240.2 84.0 L227.7 70.5 L215.3 84.0 L202.3 84.0 L221.3 63.5 L203.3 44.0 L216.2 44.0 L227.7 56.5 L239.3 44.0 L252.2 44.0 Z\"/\u003e\r\n    \u003c!-- I --\u003e\r\n    \u003cpath d=\"M269.3 84.0 L269.3 44.0 L280.1 44.0 L280.1 84.0 Z\"/\u003e\r\n    \u003c!-- O --\u003e\r\n    \u003cpath d=\"M353.4 64.0 Q353.4 69.2 351.5 73.1 Q349.6 77.1 346.0 79.7 Q342.5 82.4 337.5 83.7 Q332.5 85.1 326.2 85.1 Q320.0 85.1 314.9 83.7 Q309.9 82.4 306.3 79.7 Q302.8 77.1 300.8 73.1 Q298.9 69.2 298.9 64.0 Q298.9 58.9 300.8 54.9 Q302.8 51.0 306.3 48.3 Q309.9 45.7 314.9 44.3 Q320.0 43.0 326.2 43.0 Q332.5 43.0 337.5 44.3 Q342.5 45.7 346.0 48.3 Q349.6 51.0 351.5 54.9 Q353.4 58.9 353.4 64.0 Z M342.4 64.0 Q342.4 61.8 341.7 59.6 Q341.0 57.3 339.2 55.6 Q337.4 53.8 334.2 52.7 Q331.1 51.6 326.2 51.6 Q323.0 51.6 320.5 52.1 Q318.0 52.6 316.2 53.5 Q314.4 54.4 313.2 55.6 Q312.0 56.8 311.2 58.2 Q310.5 59.6 310.2 61.1 Q309.9 62.6 309.9 64.0 Q309.9 65.5 310.2 67.0 Q310.5 68.5 311.2 69.9 Q312.0 71.3 313.2 72.5 Q314.4 73.7 316.2 74.6 Q318.0 75.5 320.5 76.0 Q323.0 76.5 326.2 76.5 Q331.1 76.5 334.2 75.4 Q337.4 74.3 339.2 72.5 Q341.0 70.7 341.7 68.5 Q342.4 66.3 342.4 64.0 Z\"/\u003e\r\n    \u003c!-- S --\u003e\r\n    \u003cpath d=\"M409.1 55.3 Q407.9 54.7 406.1 54.0 Q404.2 53.3 401.8 52.7 Q399.5 52.1 396.7 51.6 Q393.9 51.2 391.0 51.2 Q388.7 51.2 387.1 51.4 Q385.4 51.5 384.3 51.7 Q383.2 52.0 382.5 52.3 Q381.9 52.6 381.5 52.9 Q381.2 53.2 381.1 53.5 Q381.0 53.9 381.0 54.1 Q381.0 55.0 381.8 55.7 Q382.7 56.3 384.2 56.8 Q385.7 57.3 387.7 57.8 Q389.7 58.2 392.0 58.7 Q394.3 59.2 396.7 59.8 Q399.1 60.3 401.3 61.1 Q403.6 61.8 405.6 62.9 Q407.6 63.9 409.1 65.2 Q410.6 66.5 411.5 68.3 Q412.4 70.0 412.4 72.3 Q412.4 75.1 411.4 77.2 Q410.3 79.3 408.6 80.7 Q406.9 82.1 404.7 83.0 Q402.4 83.9 400.0 84.3 Q397.5 84.8 395.0 84.9 Q392.5 85.1 390.2 85.1 Q384.3 85.1 379.2 84.1 Q374.2 83.1 370.3 81.7 L370.3 72.1 Q374.3 74.3 379.4 75.6 Q384.5 76.8 390.3 76.8 Q393.8 76.8 395.9 76.5 Q398.1 76.1 399.3 75.5 Q400.6 75.0 401.0 74.3 Q401.4 73.6 401.4 73.0 Q401.4 72.1 400.6 71.4 Q399.7 70.6 398.2 70.1 Q396.6 69.6 394.6 69.1 Q392.6 68.7 390.4 68.2 Q388.1 67.8 385.7 67.2 Q383.3 66.7 381.1 66.0 Q378.8 65.3 376.8 64.3 Q374.8 63.4 373.3 62.1 Q371.8 60.8 370.9 59.1 Q370.0 57.4 370.0 55.1 Q370.0 52.5 371.0 50.6 Q371.9 48.7 373.5 47.3 Q375.1 46.0 377.2 45.1 Q379.2 44.3 381.5 43.8 Q383.8 43.3 386.2 43.2 Q388.6 43.0 390.7 43.0 Q393.0 43.0 395.5 43.2 Q397.9 43.4 400.3 43.9 Q402.7 44.3 404.9 44.8 Q407.2 45.4 409.1 46.0 Z\"/\u003e\r\n  \u003c/g\u003e\r\n\u003c/svg\u003e","banners/game-adapters-banner.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 899 128\" fill=\"none\"\u003e\n  \u003c!-- AXIOS Banner: GAME ADAPTERS (Dark Surface) · Syncopate Bold (700) Vector Outlines --\u003e\n  \u003cg transform=\"translate(8, 6) scale(0.9)\"\u003e\n    \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#F2F4F8\"/\u003e\n    \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#F2F4F8\"/\u003e\n    \u003cpath d=\"M57 49 L64 38 L71 49 M57 83 L64 94 L71 83 M52 57 L46 66 L52 75 M76 57 L82 66 L76 75\" stroke=\"#F43F5E\" stroke-width=\"4\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" fill=\"none\"/\u003e\n    \u003cpath fill-rule=\"evenodd\" d=\"M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z\" fill=\"#CBD5E1\"/\u003e\n  \u003c/g\u003e\n  \u003cg fill=\"#F2F4F8\" fill-rule=\"evenodd\"\u003e\n    \u003cpath d=\"M168.4 44.0 Q174.0 44.0 178.8 45.0 Q183.6 45.9 187.6 47.4 L187.6 56.7 Q186.0 55.8 184.1 55.0 Q182.1 54.2 179.8 53.5 Q177.4 52.9 174.8 52.5 Q172.1 52.1 169.2 52.1 Q165.5 52.1 162.8 52.7 Q160.1 53.2 158.2 54.1 Q156.3 55.0 155.0 56.1 Q153.8 57.3 153.0 58.6 Q152.3 60.0 152.0 61.3 Q151.8 62.7 151.8 64.0 Q151.8 65.2 152.0 66.5 Q152.2 67.8 152.9 69.1 Q153.5 70.5 154.7 71.7 Q155.9 72.9 157.7 73.8 Q159.6 74.8 162.2 75.4 Q164.9 75.9 168.5 75.9 Q170.3 75.9 171.7 75.8 Q173.0 75.7 174.1 75.5 Q175.3 75.3 176.2 75.0 Q177.2 74.8 178.3 74.5 L178.3 69.9 L166.8 69.9 L166.8 61.5 L188.5 61.5 L188.5 81.0 Q186.5 81.6 184.0 82.2 Q181.4 82.8 178.7 83.2 Q176.0 83.6 173.3 83.8 Q170.6 84.0 168.2 84.0 Q164.5 84.0 161.0 83.5 Q157.6 83.0 154.6 82.0 Q151.7 81.0 149.2 79.3 Q146.8 77.7 145.0 75.5 Q143.3 73.3 142.4 70.5 Q141.4 67.6 141.4 64.0 Q141.4 60.5 142.4 57.6 Q143.4 54.7 145.2 52.5 Q147.0 50.3 149.5 48.7 Q152.0 47.1 155.0 46.1 Q158.0 45.0 161.4 44.5 Q164.8 44.0 168.4 44.0 Z\"/\u003e\n    \u003cpath d=\"M237.6 75.8 L216.4 75.8 L212.8 83.0 L201.4 83.0 L221.3 45.0 L232.7 45.0 L252.6 83.0 L241.2 83.0 Z M220.1 68.4 L234.0 68.4 L227.1 54.4 Z\"/\u003e\n    \u003cpath d=\"M314.7 83.0 L314.7 56.3 L300.5 83.0 L290.7 83.0 L276.6 56.3 L276.6 83.0 L266.3 83.0 L266.3 45.0 L280.3 45.0 L295.6 73.8 L311.0 45.0 L324.9 45.0 L324.9 83.0 Z\"/\u003e\n    \u003cpath d=\"M344.2 83.0 L344.2 45.0 L382.7 45.0 L382.7 53.1 L354.8 53.1 L354.8 59.4 L381.3 59.4 L381.3 67.5 L354.8 67.5 L354.8 74.9 L383.1 74.9 L383.1 83.0 Z\"/\u003e\n    \u003cpath d=\"M457.0 75.8 L435.9 75.8 L432.3 83.0 L420.8 83.0 L440.7 45.0 L452.2 45.0 L472.1 83.0 L460.6 83.0 Z M439.5 68.4 L453.4 68.4 L446.5 54.4 Z\"/\u003e\n    \u003cpath d=\"M532.3 64.0 Q532.3 67.6 531.5 70.5 Q530.7 73.3 529.3 75.4 Q527.8 77.5 525.8 79.0 Q523.8 80.4 521.3 81.3 Q518.8 82.2 515.9 82.6 Q513.0 83.0 509.9 83.0 L485.8 83.0 L485.8 45.0 L509.8 45.0 Q513.0 45.0 515.8 45.4 Q518.7 45.8 521.2 46.7 Q523.7 47.6 525.8 49.0 Q527.8 50.5 529.3 52.6 Q530.7 54.7 531.5 57.5 Q532.3 60.3 532.3 64.0 Z M522.0 64.0 Q522.0 61.2 521.3 59.2 Q520.6 57.2 519.0 55.9 Q517.4 54.6 514.9 53.9 Q512.4 53.3 508.8 53.3 L496.0 53.3 L496.0 74.7 L508.8 74.7 Q512.4 74.7 514.9 74.1 Q517.4 73.4 519.0 72.1 Q520.6 70.7 521.3 68.7 Q522.0 66.7 522.0 64.0 Z\"/\u003e\n    \u003cpath d=\"M579.7 75.8 L558.5 75.8 L555.0 83.0 L543.5 83.0 L563.4 45.0 L574.8 45.0 L594.7 83.0 L583.3 83.0 Z M562.2 68.4 L576.1 68.4 L569.2 54.4 Z\"/\u003e\n    \u003cpath d=\"M651.1 58.0 Q651.1 60.8 650.3 63.2 Q649.5 65.6 647.7 67.3 Q645.8 69.1 642.9 70.0 Q639.9 71.0 635.7 71.0 L618.7 71.0 L618.7 83.0 L608.4 83.0 L608.4 45.0 L635.7 45.0 Q639.9 45.0 642.9 46.0 Q645.8 46.9 647.7 48.6 Q649.5 50.4 650.3 52.7 Q651.1 55.1 651.1 58.0 Z M640.8 58.1 Q640.8 56.8 640.4 55.9 Q640.0 54.9 639.2 54.3 Q638.3 53.7 636.9 53.4 Q635.6 53.1 633.5 53.1 L618.7 53.1 L618.7 62.9 L633.5 62.9 Q635.6 62.9 636.9 62.7 Q638.3 62.4 639.2 61.9 Q640.0 61.3 640.4 60.4 Q640.8 59.5 640.8 58.1 Z\"/\u003e\n    \u003cpath d=\"M688.4 53.3 L688.4 83.0 L678.2 83.0 L678.2 53.3 L662.1 53.3 L662.1 45.0 L704.6 45.0 L704.6 53.3 Z\"/\u003e\n    \u003cpath d=\"M718.9 83.0 L718.9 45.0 L757.3 45.0 L757.3 53.1 L729.4 53.1 L729.4 59.4 L755.9 59.4 L755.9 67.5 L729.4 67.5 L729.4 74.9 L757.7 74.9 L757.7 83.0 Z\"/\u003e\n    \u003cpath d=\"M785.4 83.0 L775.1 83.0 L775.1 45.0 L800.8 45.0 Q805.0 45.0 807.9 45.9 Q810.8 46.7 812.6 48.3 Q814.4 49.9 815.2 52.1 Q816.0 54.3 816.0 57.1 Q816.0 59.5 815.3 61.3 Q814.7 63.1 813.5 64.3 Q812.4 65.6 810.9 66.5 Q809.3 67.4 807.6 68.0 L820.1 83.0 L808.1 83.0 L796.6 69.0 L785.4 69.0 Z M805.7 57.0 Q805.7 55.9 805.4 55.1 Q805.1 54.3 804.4 53.9 Q803.6 53.4 802.4 53.2 Q801.2 52.9 799.4 52.9 L785.4 52.9 L785.4 61.1 L799.4 61.1 Q801.2 61.1 802.4 60.8 Q803.6 60.6 804.4 60.1 Q805.1 59.7 805.4 58.9 Q805.7 58.1 805.7 57.0 Z\"/\u003e\n    \u003cpath d=\"M870.0 55.7 Q868.9 55.2 867.1 54.5 Q865.3 53.9 863.1 53.3 Q860.9 52.7 858.2 52.3 Q855.6 51.9 852.8 51.9 Q850.6 51.9 849.1 52.0 Q847.5 52.1 846.4 52.4 Q845.4 52.6 844.8 52.9 Q844.1 53.2 843.8 53.5 Q843.5 53.8 843.4 54.1 Q843.3 54.4 843.3 54.6 Q843.3 55.5 844.1 56.1 Q844.9 56.7 846.4 57.2 Q847.8 57.7 849.7 58.1 Q851.6 58.5 853.8 59.0 Q855.9 59.4 858.2 60.0 Q860.5 60.5 862.6 61.2 Q864.8 62.0 866.7 62.9 Q868.6 63.9 870.0 65.1 Q871.5 66.4 872.3 68.1 Q873.1 69.7 873.1 71.9 Q873.1 74.6 872.1 76.6 Q871.2 78.5 869.6 79.9 Q867.9 81.2 865.8 82.0 Q863.7 82.9 861.3 83.3 Q859.0 83.7 856.6 83.9 Q854.2 84.0 852.1 84.0 Q846.4 84.0 841.6 83.1 Q836.8 82.2 833.1 80.8 L833.1 71.7 Q836.9 73.8 841.8 75.0 Q846.6 76.2 852.2 76.2 Q855.4 76.2 857.5 75.9 Q859.6 75.5 860.7 75.0 Q861.9 74.4 862.3 73.8 Q862.7 73.2 862.7 72.6 Q862.7 71.7 861.9 71.0 Q861.1 70.3 859.6 69.8 Q858.2 69.3 856.3 68.9 Q854.4 68.4 852.2 68.0 Q850.1 67.6 847.8 67.1 Q845.5 66.6 843.4 65.9 Q841.3 65.2 839.3 64.3 Q837.4 63.4 836.0 62.2 Q834.6 61.0 833.7 59.3 Q832.9 57.7 832.9 55.6 Q832.9 53.1 833.8 51.3 Q834.7 49.4 836.2 48.1 Q837.7 46.9 839.7 46.1 Q841.6 45.2 843.8 44.8 Q846.0 44.4 848.2 44.2 Q850.5 44.0 852.5 44.0 Q854.7 44.0 857.1 44.3 Q859.4 44.5 861.7 44.9 Q863.9 45.3 866.0 45.8 Q868.2 46.3 870.0 46.9 Z\"/\u003e\n  \u003c/g\u003e\n\u003c/svg\u003e","banners/github-social-preview.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"1280\" height=\"640\" viewBox=\"0 0 1280 640\" fill=\"none\"\u003e\n  \u003cdefs\u003e\n    \u003c!-- Base obsidian radial vignette --\u003e\n    \u003cradialGradient id=\"bgGrad\" cx=\"50%\" cy=\"46%\" r=\"72%\" fx=\"50%\" fy=\"44%\"\u003e\n      \u003cstop offset=\"0%\" stop-color=\"#111726\"/\u003e\n      \u003cstop offset=\"52%\" stop-color=\"#0A0E17\"/\u003e\n      \u003cstop offset=\"100%\" stop-color=\"#05070C\"/\u003e\n    \u003c/radialGradient\u003e\n\n    \u003c!-- Ambient brand glows (Rose / Cyan / Violet) --\u003e\n    \u003cradialGradient id=\"glowRose\" cx=\"50%\" cy=\"50%\" r=\"50%\"\u003e\n      \u003cstop offset=\"0%\" stop-color=\"#F43F5E\" stop-opacity=\"0.16\"/\u003e\n      \u003cstop offset=\"55%\" stop-color=\"#F43F5E\" stop-opacity=\"0.04\"/\u003e\n      \u003cstop offset=\"100%\" stop-color=\"#F43F5E\" stop-opacity=\"0\"/\u003e\n    \u003c/radialGradient\u003e\n    \u003cradialGradient id=\"glowCyan\" cx=\"50%\" cy=\"50%\" r=\"50%\"\u003e\n      \u003cstop offset=\"0%\" stop-color=\"#22D3EE\" stop-opacity=\"0.17\"/\u003e\n      \u003cstop offset=\"55%\" stop-color=\"#22D3EE\" stop-opacity=\"0.04\"/\u003e\n      \u003cstop offset=\"100%\" stop-color=\"#22D3EE\" stop-opacity=\"0\"/\u003e\n    \u003c/radialGradient\u003e\n    \u003cradialGradient id=\"glowViolet\" cx=\"50%\" cy=\"50%\" r=\"50%\"\u003e\n      \u003cstop offset=\"0%\" stop-color=\"#A855F7\" stop-opacity=\"0.16\"/\u003e\n      \u003cstop offset=\"55%\" stop-color=\"#A855F7\" stop-opacity=\"0.04\"/\u003e\n      \u003cstop offset=\"100%\" stop-color=\"#A855F7\" stop-opacity=\"0\"/\u003e\n    \u003c/radialGradient\u003e\n\n    \u003c!-- Center lockup drop glow --\u003e\n    \u003cfilter id=\"logoGlow\" x=\"-20%\" y=\"-30%\" width=\"140%\" height=\"160%\"\u003e\n      \u003cfeGaussianBlur stdDeviation=\"10\" result=\"blur\"/\u003e\n      \u003cfeColorMatrix in=\"blur\" type=\"matrix\" values=\"0 0 0 0 0.85  0 0 0 0 0.92  0 0 0 0 1  0 0 0 0.22 0\" result=\"coloredBlur\"/\u003e\n      \u003cfeMerge\u003e\n        \u003cfeMergeNode in=\"coloredBlur\"/\u003e\n        \u003cfeMergeNode in=\"SourceGraphic\"/\u003e\n      \u003c/feMerge\u003e\n    \u003c/filter\u003e\n\n    \u003c!-- Tri-accent divider gradient --\u003e\n    \u003clinearGradient id=\"ruleGrad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\"\u003e\n      \u003cstop offset=\"0%\" stop-color=\"#F2F4F8\" stop-opacity=\"0\"/\u003e\n      \u003cstop offset=\"16%\" stop-color=\"#F43F5E\" stop-opacity=\"0.9\"/\u003e\n      \u003cstop offset=\"50%\" stop-color=\"#22D3EE\" stop-opacity=\"0.95\"/\u003e\n      \u003cstop offset=\"84%\" stop-color=\"#A855F7\" stop-opacity=\"0.9\"/\u003e\n      \u003cstop offset=\"100%\" stop-color=\"#F2F4F8\" stop-opacity=\"0\"/\u003e\n    \u003c/linearGradient\u003e\n\n    \u003c!-- Precision grid pattern --\u003e\n    \u003cpattern id=\"gridMinor\" width=\"32\" height=\"32\" patternUnits=\"userSpaceOnUse\"\u003e\n      \u003cpath d=\"M 32 0 L 0 0 0 32\" fill=\"none\" stroke=\"#94A3B8\" stroke-opacity=\"0.045\" stroke-width=\"1\"/\u003e\n    \u003c/pattern\u003e\n    \u003cpattern id=\"gridMajor\" width=\"160\" height=\"160\" patternUnits=\"userSpaceOnUse\"\u003e\n      \u003crect width=\"160\" height=\"160\" fill=\"url(#gridMinor)\"/\u003e\n      \u003cpath d=\"M 160 0 L 0 0 0 160\" fill=\"none\" stroke=\"#94A3B8\" stroke-opacity=\"0.09\" stroke-width=\"1\"/\u003e\n    \u003c/pattern\u003e\n\n    \u003cradialGradient id=\"gridFade\" cx=\"50%\" cy=\"50%\" r=\"60%\"\u003e\n      \u003cstop offset=\"0%\" stop-color=\"#FFFFFF\" stop-opacity=\"1\"/\u003e\n      \u003cstop offset=\"68%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.5\"/\u003e\n      \u003cstop offset=\"100%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.06\"/\u003e\n    \u003c/radialGradient\u003e\n    \u003cmask id=\"gridMask\"\u003e\n      \u003crect width=\"1280\" height=\"640\" fill=\"url(#gridFade)\"/\u003e\n    \u003c/mask\u003e\n  \u003c/defs\u003e\n\n  \u003c!-- 1. Background --\u003e\n  \u003crect width=\"1280\" height=\"640\" fill=\"url(#bgGrad)\"/\u003e\n\n  \u003c!-- 2. Ambient color washes --\u003e\n  \u003cellipse cx=\"360\" cy=\"310\" rx=\"360\" ry=\"210\" fill=\"url(#glowRose)\"/\u003e\n  \u003cellipse cx=\"640\" cy=\"270\" rx=\"420\" ry=\"220\" fill=\"url(#glowCyan)\"/\u003e\n  \u003cellipse cx=\"930\" cy=\"320\" rx=\"360\" ry=\"210\" fill=\"url(#glowViolet)\"/\u003e\n\n  \u003c!-- 3. Masked precision grid --\u003e\n  \u003crect width=\"1280\" height=\"640\" fill=\"url(#gridMajor)\" mask=\"url(#gridMask)\"/\u003e\n\n  \u003c!-- 4. Diagonal shell facet lines --\u003e\n  \u003cg stroke=\"#CBD5E1\" stroke-opacity=\"0.06\" stroke-width=\"1.25\"\u003e\n    \u003cline x1=\"90\" y1=\"0\" x2=\"310\" y2=\"640\"/\u003e\n    \u003cline x1=\"185\" y1=\"0\" x2=\"405\" y2=\"640\"/\u003e\n    \u003cline x1=\"1190\" y1=\"0\" x2=\"970\" y2=\"640\"/\u003e\n    \u003cline x1=\"1095\" y1=\"0\" x2=\"875\" y2=\"640\"/\u003e\n  \u003c/g\u003e\n\n  \u003c!-- 5. Low-opacity background emblem watermark --\u003e\n  \u003cg transform=\"translate(365, 22) scale(4.3)\" opacity=\"0.03\"\u003e\n    \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#F2F4F8\"/\u003e\n    \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#F2F4F8\"/\u003e\n    \u003cpath fill-rule=\"evenodd\" d=\"M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z\" fill=\"#CBD5E1\"/\u003e\n  \u003c/g\u003e\n\n  \u003c!-- 6. Safe-margin HUD corner brackets (margin: 64px X, 54px Y) --\u003e\n  \u003cg stroke=\"#CBD5E1\" stroke-opacity=\"0.28\" stroke-width=\"2\" fill=\"none\"\u003e\n    \u003cpath d=\"M 64 82 L 64 54 L 92 54\"/\u003e\n    \u003cpath d=\"M 1216 82 L 1216 54 L 1188 54\"/\u003e\n    \u003cpath d=\"M 64 558 L 64 586 L 92 586\"/\u003e\n    \u003cpath d=\"M 1216 558 L 1216 586 L 1188 586\"/\u003e\n  \u003c/g\u003e\n\n  \u003c!-- 7. Top repository metadata bar --\u003e\n  \u003cg font-family=\"\u0027Segoe UI\u0027, \u0027Consolas\u0027, monospace\" font-size=\"13\" font-weight=\"600\" letter-spacing=\"3.2\"\u003e\n    \u003ctext x=\"108\" y=\"76\" fill=\"#94A3B8\" fill-opacity=\"0.72\"\u003eAXIOGENESIS / AXIOS\u003c/text\u003e\n    \u003ctext x=\"1172\" y=\"76\" text-anchor=\"end\" fill=\"#94A3B8\" fill-opacity=\"0.65\"\u003eMODULAR LUAU TOOLKIT\u003c/text\u003e\n  \u003c/g\u003e\n\n  \u003c!-- 8. HERO: Exact AXIOS Vector Lockup (Syncopate Bold 700 Outlines) --\u003e\n  \u003cg transform=\"translate(217.8, 110) scale(1.95)\" filter=\"url(#logoGlow)\"\u003e\n    \u003cg transform=\"translate(8, 6) scale(0.9)\"\u003e\n      \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#F2F4F8\"/\u003e\n      \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#F2F4F8\"/\u003e\n      \u003cpath fill-rule=\"evenodd\" d=\"M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z\" fill=\"#CBD5E1\"/\u003e\n    \u003c/g\u003e\n    \u003cg fill=\"#F2F4F8\" fill-rule=\"evenodd\"\u003e\n      \u003c!-- A --\u003e\n      \u003cpath d=\"M176.4 76.4 L154.1 76.4 L150.3 84.0 L138.3 84.0 L159.2 44.0 L171.3 44.0 L192.2 84.0 L180.2 84.0 Z M158.0 68.6 L172.6 68.6 L165.3 53.9 Z\"/\u003e\n      \u003c!-- X --\u003e\n      \u003cpath d=\"M234.2 63.5 L253.2 84.0 L240.2 84.0 L227.7 70.5 L215.3 84.0 L202.3 84.0 L221.3 63.5 L203.3 44.0 L216.2 44.0 L227.7 56.5 L239.3 44.0 L252.2 44.0 Z\"/\u003e\n      \u003c!-- I --\u003e\n      \u003cpath d=\"M269.3 84.0 L269.3 44.0 L280.1 44.0 L280.1 84.0 Z\"/\u003e\n      \u003c!-- O --\u003e\n      \u003cpath d=\"M353.4 64.0 Q353.4 69.2 351.5 73.1 Q349.6 77.1 346.0 79.7 Q342.5 82.4 337.5 83.7 Q332.5 85.1 326.2 85.1 Q320.0 85.1 314.9 83.7 Q309.9 82.4 306.3 79.7 Q302.8 77.1 300.8 73.1 Q298.9 69.2 298.9 64.0 Q298.9 58.9 300.8 54.9 Q302.8 51.0 306.3 48.3 Q309.9 45.7 314.9 44.3 Q320.0 43.0 326.2 43.0 Q332.5 43.0 337.5 44.3 Q342.5 45.7 346.0 48.3 Q349.6 51.0 351.5 54.9 Q353.4 58.9 353.4 64.0 Z M342.4 64.0 Q342.4 61.8 341.7 59.6 Q341.0 57.3 339.2 55.6 Q337.4 53.8 334.2 52.7 Q331.1 51.6 326.2 51.6 Q323.0 51.6 320.5 52.1 Q318.0 52.6 316.2 53.5 Q314.4 54.4 313.2 55.6 Q312.0 56.8 311.2 58.2 Q310.5 59.6 310.2 61.1 Q309.9 62.6 309.9 64.0 Q309.9 65.5 310.2 67.0 Q310.5 68.5 311.2 69.9 Q312.0 71.3 313.2 72.5 Q314.4 73.7 316.2 74.6 Q318.0 75.5 320.5 76.0 Q323.0 76.5 326.2 76.5 Q331.1 76.5 334.2 75.4 Q337.4 74.3 339.2 72.5 Q341.0 70.7 341.7 68.5 Q342.4 66.3 342.4 64.0 Z\"/\u003e\n      \u003c!-- S --\u003e\n      \u003cpath d=\"M409.1 55.3 Q407.9 54.7 406.1 54.0 Q404.2 53.3 401.8 52.7 Q399.5 52.1 396.7 51.6 Q393.9 51.2 391.0 51.2 Q388.7 51.2 387.1 51.4 Q385.4 51.5 384.3 51.7 Q383.2 52.0 382.5 52.3 Q381.9 52.6 381.5 52.9 Q381.2 53.2 381.1 53.5 Q381.0 53.9 381.0 54.1 Q381.0 55.0 381.8 55.7 Q382.7 56.3 384.2 56.8 Q385.7 57.3 387.7 57.8 Q389.7 58.2 392.0 58.7 Q394.3 59.2 396.7 59.8 Q399.1 60.3 401.3 61.1 Q403.6 61.8 405.6 62.9 Q407.6 63.9 409.1 65.2 Q410.6 66.5 411.5 68.3 Q412.4 70.0 412.4 72.3 Q412.4 75.1 411.4 77.2 Q410.3 79.3 408.6 80.7 Q406.9 82.1 404.7 83.0 Q402.4 83.9 400.0 84.3 Q397.5 84.8 395.0 84.9 Q392.5 85.1 390.2 85.1 Q384.3 85.1 379.2 84.1 Q374.2 83.1 370.3 81.7 L370.3 72.1 Q374.3 74.3 379.4 75.6 Q384.5 76.8 390.3 76.8 Q393.8 76.8 395.9 76.5 Q398.1 76.1 399.3 75.5 Q400.6 75.0 401.0 74.3 Q401.4 73.6 401.4 73.0 Q401.4 72.1 400.6 71.4 Q399.7 70.6 398.2 70.1 Q396.6 69.6 394.6 69.1 Q392.6 68.7 390.4 68.2 Q388.1 67.8 385.7 67.2 Q383.3 66.7 381.1 66.0 Q378.8 65.3 376.8 64.3 Q374.8 63.4 373.3 62.1 Q371.8 60.8 370.9 59.1 Q370.0 57.4 370.0 55.1 Q370.0 52.5 371.0 50.6 Q371.9 48.7 373.5 47.3 Q375.1 46.0 377.2 45.1 Q379.2 44.3 381.5 43.8 Q383.8 43.3 386.2 43.2 Q388.6 43.0 390.7 43.0 Q393.0 43.0 395.5 43.2 Q397.9 43.4 400.3 43.9 Q402.7 44.3 404.9 44.8 Q407.2 45.4 409.1 46.0 Z\"/\u003e\n    \u003c/g\u003e\n  \u003c/g\u003e\n\n  \u003c!-- 9. Brand tagline + tri-accent divider hairline --\u003e\n  \u003ctext x=\"640\" y=\"356\" text-anchor=\"middle\" fill=\"#F2F4F8\" fill-opacity=\"0.88\" font-family=\"\u0027Segoe UI\u0027, \u0027Inter\u0027, system-ui, sans-serif\" font-size=\"18\" font-weight=\"600\" letter-spacing=\"8.5\"\u003eOVERENGINEERED ON PURPOSE.\u003c/text\u003e\n  \u003crect x=\"196\" y=\"384\" width=\"888\" height=\"2\" fill=\"url(#ruleGrad)\"/\u003e\n\n  \u003c!-- 10. Three module feature cards (Limb Extender / ESP / Chams) --\u003e\n  \u003c!-- Card 1: LIMB EXTENDER --\u003e\n  \u003cg transform=\"translate(196, 420)\"\u003e\n    \u003crect width=\"280\" height=\"92\" rx=\"10\" fill=\"#0F1523\" fill-opacity=\"0.78\" stroke=\"#F43F5E\" stroke-opacity=\"0.28\" stroke-width=\"1.25\"/\u003e\n    \u003crect x=\"0\" y=\"20\" width=\"3\" height=\"52\" rx=\"1.5\" fill=\"#F43F5E\"/\u003e\n    \u003cg transform=\"translate(18, 22) scale(0.38)\"\u003e\n      \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#F2F4F8\"/\u003e\n      \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#F2F4F8\"/\u003e\n      \u003cpath d=\"M57 49 L64 38 L71 49 M57 83 L64 94 L71 83 M52 57 L46 66 L52 75 M76 57 L82 66 L76 75\" stroke=\"#F43F5E\" stroke-width=\"4\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" fill=\"none\"/\u003e\n      \u003cpath fill-rule=\"evenodd\" d=\"M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z\" fill=\"#CBD5E1\"/\u003e\n    \u003c/g\u003e\n    \u003ctext x=\"80\" y=\"42\" fill=\"#F2F4F8\" font-family=\"\u0027Segoe UI\u0027, \u0027Inter\u0027, system-ui, sans-serif\" font-size=\"14\" font-weight=\"700\" letter-spacing=\"2.2\"\u003eLIMB EXTENDER\u003c/text\u003e\n    \u003ctext x=\"80\" y=\"65\" fill=\"#94A3B8\" font-family=\"\u0027Segoe UI\u0027, \u0027Inter\u0027, system-ui, sans-serif\" font-size=\"12.5\" letter-spacing=\"0.4\"\u003eHitbox \u0026amp; game adapters\u003c/text\u003e\n  \u003c/g\u003e\n\n  \u003c!-- Card 2: ESP --\u003e\n  \u003cg transform=\"translate(500, 420)\"\u003e\n    \u003crect width=\"280\" height=\"92\" rx=\"10\" fill=\"#0F1523\" fill-opacity=\"0.78\" stroke=\"#22D3EE\" stroke-opacity=\"0.28\" stroke-width=\"1.25\"/\u003e\n    \u003crect x=\"0\" y=\"20\" width=\"3\" height=\"52\" rx=\"1.5\" fill=\"#22D3EE\"/\u003e\n    \u003cg transform=\"translate(18, 22) scale(0.38)\"\u003e\n      \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#F2F4F8\"/\u003e\n      \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#F2F4F8\"/\u003e\n      \u003cpath fill-rule=\"evenodd\" d=\"M47 66 L64 53 L81 66 L64 79 Z M55 66 L64 59 L73 66 L64 73 Z\" fill=\"#22D3EE\"/\u003e\n      \u003ccircle cx=\"64\" cy=\"66\" r=\"4\" fill=\"#22D3EE\"/\u003e\n    \u003c/g\u003e\n    \u003ctext x=\"80\" y=\"42\" fill=\"#F2F4F8\" font-family=\"\u0027Segoe UI\u0027, \u0027Inter\u0027, system-ui, sans-serif\" font-size=\"14\" font-weight=\"700\" letter-spacing=\"2.6\"\u003eESP\u003c/text\u003e\n    \u003ctext x=\"80\" y=\"65\" fill=\"#94A3B8\" font-family=\"\u0027Segoe UI\u0027, \u0027Inter\u0027, system-ui, sans-serif\" font-size=\"12.5\" letter-spacing=\"0.4\"\u003e2D/3D overlays, LOD \u0026amp; ray\u003c/text\u003e\n  \u003c/g\u003e\n\n  \u003c!-- Card 3: CHAMS --\u003e\n  \u003cg transform=\"translate(804, 420)\"\u003e\n    \u003crect width=\"280\" height=\"92\" rx=\"10\" fill=\"#0F1523\" fill-opacity=\"0.78\" stroke=\"#A855F7\" stroke-opacity=\"0.28\" stroke-width=\"1.25\"/\u003e\n    \u003crect x=\"0\" y=\"20\" width=\"3\" height=\"52\" rx=\"1.5\" fill=\"#A855F7\"/\u003e\n    \u003cg transform=\"translate(18, 22) scale(0.38)\"\u003e\n      \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#A855F7\" fill-opacity=\"0.18\" stroke=\"#A855F7\" stroke-width=\"5.5\" stroke-linejoin=\"miter\" stroke-miterlimit=\"3\"/\u003e\n      \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#A855F7\" fill-opacity=\"0.18\" stroke=\"#A855F7\" stroke-width=\"5.5\" stroke-linejoin=\"miter\" stroke-miterlimit=\"3\"/\u003e\n      \u003cpath d=\"M64 49 L77 66 L64 83 L51 66 Z\" fill=\"#A855F7\" fill-opacity=\"0.18\" stroke=\"#A855F7\" stroke-width=\"5.5\" stroke-linejoin=\"miter\" stroke-miterlimit=\"3\"/\u003e\n    \u003c/g\u003e\n    \u003ctext x=\"80\" y=\"42\" fill=\"#F2F4F8\" font-family=\"\u0027Segoe UI\u0027, \u0027Inter\u0027, system-ui, sans-serif\" font-size=\"14\" font-weight=\"700\" letter-spacing=\"2.6\"\u003eCHAMS\u003c/text\u003e\n    \u003ctext x=\"80\" y=\"65\" fill=\"#94A3B8\" font-family=\"\u0027Segoe UI\u0027, \u0027Inter\u0027, system-ui, sans-serif\" font-size=\"12.5\" letter-spacing=\"0.4\"\u003ePriority Highlight pool\u003c/text\u003e\n  \u003c/g\u003e\n\u003c/svg\u003e","banners/limb-extender-banner.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 867 128\" fill=\"none\"\u003e\n  \u003c!-- AXIOS Banner: LIMB EXTENDER (Dark Surface) · Syncopate Bold (700) Vector Outlines --\u003e\n  \u003cg transform=\"translate(8, 6) scale(0.9)\"\u003e\n    \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#F2F4F8\"/\u003e\n    \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#F2F4F8\"/\u003e\n    \u003cpath d=\"M57 49 L64 38 L71 49 M57 83 L64 94 L71 83 M52 57 L46 66 L52 75 M76 57 L82 66 L76 75\" stroke=\"#F43F5E\" stroke-width=\"4\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" fill=\"none\"/\u003e\n    \u003cpath fill-rule=\"evenodd\" d=\"M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z\" fill=\"#CBD5E1\"/\u003e\n  \u003c/g\u003e\n  \u003cg fill=\"#F2F4F8\" fill-rule=\"evenodd\"\u003e\n    \u003cpath d=\"M143.9 83.0 L143.9 45.0 L154.2 45.0 L154.2 74.7 L181.9 74.7 L181.9 83.0 Z\"/\u003e\n    \u003cpath d=\"M197.7 83.0 L197.7 45.0 L207.9 45.0 L207.9 83.0 Z\"/\u003e\n    \u003cpath d=\"M275.6 83.0 L275.6 56.3 L261.5 83.0 L251.7 83.0 L237.6 56.3 L237.6 83.0 L227.3 83.0 L227.3 45.0 L241.3 45.0 L256.6 73.8 L272.0 45.0 L285.8 45.0 L285.8 83.0 Z\"/\u003e\n    \u003cpath d=\"M348.6 72.5 Q348.6 74.7 348.0 76.4 Q347.4 78.0 346.4 79.2 Q345.3 80.3 343.9 81.1 Q342.4 81.8 340.7 82.2 Q338.9 82.7 336.9 82.8 Q334.9 83.0 332.8 83.0 L305.2 83.0 L305.2 45.0 L332.3 45.0 Q333.9 45.0 335.6 45.1 Q337.2 45.3 338.7 45.6 Q340.2 46.0 341.5 46.7 Q342.8 47.4 343.7 48.4 Q344.7 49.5 345.2 51.0 Q345.8 52.6 345.8 54.6 Q345.8 58.3 343.9 60.5 Q342.1 62.7 338.2 63.4 Q341.0 63.6 342.9 64.2 Q344.9 64.9 346.2 66.0 Q347.4 67.1 348.0 68.7 Q348.6 70.4 348.6 72.5 Z M335.8 56.3 Q335.8 55.5 335.5 54.9 Q335.3 54.2 334.7 53.7 Q334.2 53.2 333.2 52.9 Q332.2 52.6 330.6 52.6 L315.5 52.6 L315.5 59.8 L330.6 59.8 Q332.2 59.8 333.2 59.5 Q334.2 59.2 334.7 58.7 Q335.3 58.3 335.5 57.6 Q335.8 57.0 335.8 56.3 Z M338.1 71.3 Q338.1 70.0 337.7 69.2 Q337.3 68.5 336.3 68.0 Q335.4 67.6 333.9 67.5 Q332.4 67.3 330.3 67.3 L315.5 67.3 L315.5 75.4 L330.3 75.4 Q332.4 75.4 333.9 75.2 Q335.4 75.1 336.3 74.6 Q337.3 74.2 337.7 73.4 Q338.1 72.6 338.1 71.3 Z\"/\u003e\n    \u003cpath d=\"M391.4 83.0 L391.4 45.0 L429.9 45.0 L429.9 53.1 L401.9 53.1 L401.9 59.4 L428.4 59.4 L428.4 67.5 L401.9 67.5 L401.9 74.9 L430.3 74.9 L430.3 83.0 Z\"/\u003e\n    \u003cpath d=\"M472.8 63.5 L490.8 83.0 L478.5 83.0 L466.6 70.2 L454.8 83.0 L442.5 83.0 L460.5 63.5 L443.4 45.0 L455.7 45.0 L466.6 56.9 L477.6 45.0 L489.9 45.0 Z\"/\u003e\n    \u003cpath d=\"M526.4 53.3 L526.4 83.0 L516.1 83.0 L516.1 53.3 L500.0 53.3 L500.0 45.0 L542.5 45.0 L542.5 53.3 Z\"/\u003e\n    \u003cpath d=\"M556.8 83.0 L556.8 45.0 L595.3 45.0 L595.3 53.1 L567.3 53.1 L567.3 59.4 L593.8 59.4 L593.8 67.5 L567.3 67.5 L567.3 74.9 L595.6 74.9 L595.6 83.0 Z\"/\u003e\n    \u003cpath d=\"M648.9 83.0 L623.3 56.9 L623.3 83.0 L613.0 83.0 L613.0 45.0 L624.2 45.0 L649.9 71.2 L649.9 45.0 L660.1 45.0 L660.1 83.0 Z\"/\u003e\n    \u003cpath d=\"M726.0 64.0 Q726.0 67.6 725.2 70.5 Q724.4 73.3 722.9 75.4 Q721.5 77.5 719.5 79.0 Q717.4 80.4 714.9 81.3 Q712.4 82.2 709.6 82.6 Q706.7 83.0 703.6 83.0 L679.5 83.0 L679.5 45.0 L703.5 45.0 Q706.6 45.0 709.5 45.4 Q712.4 45.8 714.9 46.7 Q717.4 47.6 719.4 49.0 Q721.5 50.5 722.9 52.6 Q724.4 54.7 725.2 57.5 Q726.0 60.3 726.0 64.0 Z M715.7 64.0 Q715.7 61.2 714.9 59.2 Q714.2 57.2 712.7 55.9 Q711.1 54.6 708.6 53.9 Q706.1 53.3 702.5 53.3 L689.7 53.3 L689.7 74.7 L702.5 74.7 Q706.1 74.7 708.6 74.1 Q711.1 73.4 712.7 72.1 Q714.2 70.7 714.9 68.7 Q715.7 66.7 715.7 64.0 Z\"/\u003e\n    \u003cpath d=\"M742.8 83.0 L742.8 45.0 L781.3 45.0 L781.3 53.1 L753.4 53.1 L753.4 59.4 L779.9 59.4 L779.9 67.5 L753.4 67.5 L753.4 74.9 L781.7 74.9 L781.7 83.0 Z\"/\u003e\n    \u003cpath d=\"M809.4 83.0 L799.1 83.0 L799.1 45.0 L824.8 45.0 Q829.0 45.0 831.9 45.9 Q834.8 46.7 836.6 48.3 Q838.4 49.9 839.2 52.1 Q840.0 54.3 840.0 57.1 Q840.0 59.5 839.3 61.3 Q838.7 63.1 837.5 64.3 Q836.4 65.6 834.8 66.5 Q833.3 67.4 831.6 68.0 L844.1 83.0 L832.1 83.0 L820.6 69.0 L809.4 69.0 Z M829.6 57.0 Q829.6 55.9 829.3 55.1 Q829.1 54.3 828.3 53.9 Q827.6 53.4 826.4 53.2 Q825.2 52.9 823.4 52.9 L809.4 52.9 L809.4 61.1 L823.4 61.1 Q825.2 61.1 826.4 60.8 Q827.6 60.6 828.3 60.1 Q829.1 59.7 829.3 58.9 Q829.6 58.1 829.6 57.0 Z\"/\u003e\n  \u003c/g\u003e\n\u003c/svg\u003e","banners/manager-banner.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 595 128\" fill=\"none\"\u003e\n  \u003c!-- AXIOS Banner: MANAGER (Dark Surface) · Syncopate Bold (700) Vector Outlines --\u003e\n  \u003cg transform=\"translate(8, 6) scale(0.9)\"\u003e\n    \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#F2F4F8\"/\u003e\n    \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#F2F4F8\"/\u003e\n    \u003cpath fill-rule=\"evenodd\" d=\"M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z\" fill=\"#CBD5E1\"/\u003e\n  \u003c/g\u003e\n  \u003cg fill=\"#F2F4F8\" fill-rule=\"evenodd\"\u003e\n    \u003cpath d=\"M192.3 83.0 L192.3 56.3 L178.2 83.0 L168.3 83.0 L154.2 56.3 L154.2 83.0 L143.9 83.0 L143.9 45.0 L157.9 45.0 L173.2 73.8 L188.6 45.0 L202.5 45.0 L202.5 83.0 Z\"/\u003e\n    \u003cpath d=\"M252.4 75.8 L231.2 75.8 L227.6 83.0 L216.2 83.0 L236.1 45.0 L247.5 45.0 L267.4 83.0 L256.0 83.0 Z M234.9 68.4 L248.8 68.4 L241.9 54.4 Z\"/\u003e\n    \u003cpath d=\"M317.0 83.0 L291.4 56.9 L291.4 83.0 L281.1 83.0 L281.1 45.0 L292.3 45.0 L317.9 71.2 L317.9 45.0 L328.1 45.0 L328.1 83.0 Z\"/\u003e\n    \u003cpath d=\"M378.1 75.8 L356.9 75.8 L353.3 83.0 L341.9 83.0 L361.8 45.0 L373.2 45.0 L393.1 83.0 L381.6 83.0 Z M360.6 68.4 L374.5 68.4 L367.5 54.4 Z\"/\u003e\n    \u003cpath d=\"M431.3 44.0 Q436.9 44.0 441.7 45.0 Q446.5 45.9 450.5 47.4 L450.5 56.7 Q448.9 55.8 446.9 55.0 Q445.0 54.2 442.6 53.5 Q440.3 52.9 437.7 52.5 Q435.0 52.1 432.1 52.1 Q428.4 52.1 425.7 52.7 Q423.0 53.2 421.1 54.1 Q419.1 55.0 417.9 56.1 Q416.6 57.3 415.9 58.6 Q415.2 60.0 414.9 61.3 Q414.6 62.7 414.6 64.0 Q414.6 65.2 414.9 66.5 Q415.1 67.8 415.8 69.1 Q416.4 70.5 417.6 71.7 Q418.7 72.9 420.6 73.8 Q422.5 74.8 425.1 75.4 Q427.7 75.9 431.3 75.9 Q433.2 75.9 434.5 75.8 Q435.9 75.7 437.0 75.5 Q438.1 75.3 439.1 75.0 Q440.1 74.8 441.1 74.5 L441.1 69.9 L429.6 69.9 L429.6 61.5 L451.4 61.5 L451.4 81.0 Q449.3 81.6 446.8 82.2 Q444.3 82.8 441.6 83.2 Q438.9 83.6 436.2 83.8 Q433.5 84.0 431.1 84.0 Q427.3 84.0 423.9 83.5 Q420.5 83.0 417.5 82.0 Q414.5 81.0 412.1 79.3 Q409.6 77.7 407.9 75.5 Q406.2 73.3 405.2 70.5 Q404.3 67.6 404.3 64.0 Q404.3 60.5 405.3 57.6 Q406.3 54.7 408.0 52.5 Q409.8 50.3 412.3 48.7 Q414.8 47.1 417.8 46.1 Q420.8 45.0 424.3 44.5 Q427.7 44.0 431.3 44.0 Z\"/\u003e\n    \u003cpath d=\"M469.9 83.0 L469.9 45.0 L508.4 45.0 L508.4 53.1 L480.5 53.1 L480.5 59.4 L507.0 59.4 L507.0 67.5 L480.5 67.5 L480.5 74.9 L508.8 74.9 L508.8 83.0 Z\"/\u003e\n    \u003cpath d=\"M536.4 83.0 L526.2 83.0 L526.2 45.0 L551.9 45.0 Q556.1 45.0 558.9 45.9 Q561.8 46.7 563.6 48.3 Q565.5 49.9 566.3 52.1 Q567.1 54.3 567.1 57.1 Q567.1 59.5 566.4 61.3 Q565.7 63.1 564.6 64.3 Q563.4 65.6 561.9 66.5 Q560.4 67.4 558.7 68.0 L571.2 83.0 L559.2 83.0 L547.7 69.0 L536.4 69.0 Z M556.7 57.0 Q556.7 55.9 556.4 55.1 Q556.1 54.3 555.4 53.9 Q554.7 53.4 553.5 53.2 Q552.3 52.9 550.5 52.9 L536.4 52.9 L536.4 61.1 L550.5 61.1 Q552.3 61.1 553.5 60.8 Q554.7 60.6 555.4 60.1 Q556.1 59.7 556.4 58.9 Q556.7 58.1 556.7 57.0 Z\"/\u003e\n  \u003c/g\u003e\n\u003c/svg\u003e","banners/shared-libs-banner.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 738 128\" fill=\"none\"\u003e\n  \u003c!-- AXIOS Banner: SHARED LIBS (Dark Surface) · Syncopate Bold (700) Vector Outlines --\u003e\n  \u003cg transform=\"translate(8, 6) scale(0.9)\"\u003e\n    \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#F2F4F8\"/\u003e\n    \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#F2F4F8\"/\u003e\n    \u003cpath fill-rule=\"evenodd\" d=\"M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z\" fill=\"#CBD5E1\"/\u003e\n  \u003c/g\u003e\n  \u003cg fill=\"#F2F4F8\" fill-rule=\"evenodd\"\u003e\n    \u003cpath d=\"M179.0 55.7 Q177.9 55.2 176.1 54.5 Q174.3 53.9 172.1 53.3 Q169.9 52.7 167.2 52.3 Q164.6 51.9 161.8 51.9 Q159.6 51.9 158.1 52.0 Q156.5 52.1 155.4 52.4 Q154.4 52.6 153.8 52.9 Q153.1 53.2 152.8 53.5 Q152.5 53.8 152.4 54.1 Q152.3 54.4 152.3 54.6 Q152.3 55.5 153.1 56.1 Q153.9 56.7 155.4 57.2 Q156.8 57.7 158.7 58.1 Q160.6 58.5 162.8 59.0 Q164.9 59.4 167.2 60.0 Q169.5 60.5 171.6 61.2 Q173.8 62.0 175.7 62.9 Q177.6 63.9 179.0 65.1 Q180.5 66.4 181.3 68.1 Q182.1 69.7 182.1 71.9 Q182.1 74.6 181.1 76.6 Q180.2 78.5 178.6 79.9 Q176.9 81.2 174.8 82.0 Q172.7 82.9 170.3 83.3 Q168.0 83.7 165.6 83.9 Q163.2 84.0 161.1 84.0 Q155.4 84.0 150.6 83.1 Q145.8 82.2 142.1 80.8 L142.1 71.7 Q145.9 73.8 150.8 75.0 Q155.6 76.2 161.2 76.2 Q164.4 76.2 166.5 75.9 Q168.6 75.5 169.7 75.0 Q170.9 74.4 171.3 73.8 Q171.7 73.2 171.7 72.6 Q171.7 71.7 170.9 71.0 Q170.1 70.3 168.6 69.8 Q167.2 69.3 165.3 68.9 Q163.4 68.4 161.2 68.0 Q159.1 67.6 156.8 67.1 Q154.5 66.6 152.4 65.9 Q150.3 65.2 148.3 64.3 Q146.4 63.4 145.0 62.2 Q143.6 61.0 142.7 59.3 Q141.9 57.7 141.9 55.6 Q141.9 53.1 142.8 51.3 Q143.7 49.4 145.2 48.1 Q146.7 46.9 148.7 46.1 Q150.6 45.2 152.8 44.8 Q155.0 44.4 157.2 44.2 Q159.5 44.0 161.5 44.0 Q163.7 44.0 166.1 44.3 Q168.4 44.5 170.7 44.9 Q172.9 45.3 175.0 45.8 Q177.2 46.3 179.0 46.9 Z\"/\u003e\n    \u003cpath d=\"M235.7 83.0 L235.7 67.2 L209.6 67.2 L209.6 83.0 L199.3 83.0 L199.3 45.0 L209.6 45.0 L209.6 58.8 L235.7 58.8 L235.7 45.0 L245.9 45.0 L245.9 83.0 Z\"/\u003e\n    \u003cpath d=\"M295.9 75.8 L274.7 75.8 L271.1 83.0 L259.7 83.0 L279.6 45.0 L291.0 45.0 L310.9 83.0 L299.4 83.0 Z M278.4 68.4 L292.3 68.4 L285.3 54.4 Z\"/\u003e\n    \u003cpath d=\"M334.9 83.0 L324.6 83.0 L324.6 45.0 L350.3 45.0 Q354.5 45.0 357.4 45.9 Q360.3 46.7 362.1 48.3 Q363.9 49.9 364.7 52.1 Q365.5 54.3 365.5 57.1 Q365.5 59.5 364.8 61.3 Q364.2 63.1 363.0 64.3 Q361.9 65.6 360.3 66.5 Q358.8 67.4 357.1 68.0 L369.6 83.0 L357.6 83.0 L346.1 69.0 L334.9 69.0 Z M355.1 57.0 Q355.1 55.9 354.9 55.1 Q354.6 54.3 353.8 53.9 Q353.1 53.4 351.9 53.2 Q350.7 52.9 348.9 52.9 L334.9 52.9 L334.9 61.1 L348.9 61.1 Q350.7 61.1 351.9 60.8 Q353.1 60.6 353.8 60.1 Q354.6 59.7 354.9 58.9 Q355.1 58.1 355.1 57.0 Z\"/\u003e\n    \u003cpath d=\"M384.4 83.0 L384.4 45.0 L422.9 45.0 L422.9 53.1 L395.0 53.1 L395.0 59.4 L421.5 59.4 L421.5 67.5 L395.0 67.5 L395.0 74.9 L423.3 74.9 L423.3 83.0 Z\"/\u003e\n    \u003cpath d=\"M487.2 64.0 Q487.2 67.6 486.4 70.5 Q485.6 73.3 484.2 75.4 Q482.7 77.5 480.7 79.0 Q478.7 80.4 476.2 81.3 Q473.7 82.2 470.8 82.6 Q467.9 83.0 464.8 83.0 L440.7 83.0 L440.7 45.0 L464.8 45.0 Q467.9 45.0 470.8 45.4 Q473.6 45.8 476.1 46.7 Q478.6 47.6 480.7 49.0 Q482.7 50.5 484.2 52.6 Q485.6 54.7 486.4 57.5 Q487.2 60.3 487.2 64.0 Z M476.9 64.0 Q476.9 61.2 476.2 59.2 Q475.5 57.2 473.9 55.9 Q472.4 54.6 469.8 53.9 Q467.3 53.3 463.7 53.3 L451.0 53.3 L451.0 74.7 L463.7 74.7 Q467.3 74.7 469.8 74.1 Q472.4 73.4 473.9 72.1 Q475.5 70.7 476.2 68.7 Q476.9 66.7 476.9 64.0 Z\"/\u003e\n    \u003cpath d=\"M530.1 83.0 L530.1 45.0 L540.4 45.0 L540.4 74.7 L568.1 74.7 L568.1 83.0 Z\"/\u003e\n    \u003cpath d=\"M583.8 83.0 L583.8 45.0 L594.1 45.0 L594.1 83.0 Z\"/\u003e\n    \u003cpath d=\"M656.8 72.5 Q656.8 74.7 656.2 76.4 Q655.6 78.0 654.6 79.2 Q653.6 80.3 652.1 81.1 Q650.7 81.8 648.9 82.2 Q647.1 82.7 645.2 82.8 Q643.2 83.0 641.0 83.0 L613.5 83.0 L613.5 45.0 L640.5 45.0 Q642.2 45.0 643.8 45.1 Q645.5 45.3 647.0 45.6 Q648.4 46.0 649.7 46.7 Q651.0 47.4 652.0 48.4 Q652.9 49.5 653.5 51.0 Q654.0 52.6 654.0 54.6 Q654.0 58.3 652.2 60.5 Q650.4 62.7 646.4 63.4 Q649.2 63.6 651.2 64.2 Q653.1 64.9 654.4 66.0 Q655.6 67.1 656.2 68.7 Q656.8 70.4 656.8 72.5 Z M644.0 56.3 Q644.0 55.5 643.8 54.9 Q643.5 54.2 643.0 53.7 Q642.4 53.2 641.4 52.9 Q640.4 52.6 638.8 52.6 L623.7 52.6 L623.7 59.8 L638.8 59.8 Q640.4 59.8 641.4 59.5 Q642.4 59.2 643.0 58.7 Q643.5 58.3 643.8 57.6 Q644.0 57.0 644.0 56.3 Z M646.4 71.3 Q646.4 70.0 645.9 69.2 Q645.5 68.5 644.5 68.0 Q643.6 67.6 642.1 67.5 Q640.6 67.3 638.5 67.3 L623.7 67.3 L623.7 75.4 L638.5 75.4 Q640.6 75.4 642.1 75.2 Q643.6 75.1 644.5 74.6 Q645.5 74.2 645.9 73.4 Q646.4 72.6 646.4 71.3 Z\"/\u003e\n    \u003cpath d=\"M708.7 55.7 Q707.6 55.2 705.8 54.5 Q704.0 53.9 701.8 53.3 Q699.6 52.7 696.9 52.3 Q694.3 51.9 691.5 51.9 Q689.3 51.9 687.8 52.0 Q686.2 52.1 685.1 52.4 Q684.1 52.6 683.4 52.9 Q682.8 53.2 682.5 53.5 Q682.2 53.8 682.1 54.1 Q682.0 54.4 682.0 54.6 Q682.0 55.5 682.8 56.1 Q683.6 56.7 685.1 57.2 Q686.5 57.7 688.4 58.1 Q690.3 58.5 692.5 59.0 Q694.6 59.4 696.9 60.0 Q699.2 60.5 701.3 61.2 Q703.5 62.0 705.4 62.9 Q707.3 63.9 708.7 65.1 Q710.2 66.4 711.0 68.1 Q711.8 69.7 711.8 71.9 Q711.8 74.6 710.8 76.6 Q709.9 78.5 708.3 79.9 Q706.6 81.2 704.5 82.0 Q702.4 82.9 700.0 83.3 Q697.7 83.7 695.3 83.9 Q692.9 84.0 690.8 84.0 Q685.1 84.0 680.3 83.1 Q675.5 82.2 671.8 80.8 L671.8 71.7 Q675.6 73.8 680.5 75.0 Q685.3 76.2 690.9 76.2 Q694.1 76.2 696.2 75.9 Q698.3 75.5 699.4 75.0 Q700.6 74.4 701.0 73.8 Q701.4 73.2 701.4 72.6 Q701.4 71.7 700.6 71.0 Q699.8 70.3 698.3 69.8 Q696.9 69.3 695.0 68.9 Q693.1 68.4 690.9 68.0 Q688.8 67.6 686.5 67.1 Q684.2 66.6 682.1 65.9 Q679.9 65.2 678.0 64.3 Q676.1 63.4 674.7 62.2 Q673.3 61.0 672.4 59.3 Q671.6 57.7 671.6 55.6 Q671.6 53.1 672.5 51.3 Q673.4 49.4 674.9 48.1 Q676.4 46.9 678.4 46.1 Q680.3 45.2 682.5 44.8 Q684.7 44.4 686.9 44.2 Q689.2 44.0 691.2 44.0 Q693.4 44.0 695.8 44.3 Q698.1 44.5 700.4 44.9 Q702.6 45.3 704.7 45.8 Q706.9 46.3 708.7 46.9 Z\"/\u003e\n  \u003c/g\u003e\n\u003c/svg\u003e","banners/visuals-banner.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 528 128\" fill=\"none\"\u003e\n  \u003c!-- AXIOS Banner: VISUALS (Dark Surface) · Syncopate Bold (700) Vector Outlines --\u003e\n  \u003cg transform=\"translate(8, 6) scale(0.9)\"\u003e\n    \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#F2F4F8\"/\u003e\n    \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#F2F4F8\"/\u003e\n    \u003cpath fill-rule=\"evenodd\" d=\"M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z\" fill=\"#CBD5E1\"/\u003e\n  \u003c/g\u003e\n  \u003cg fill=\"#F2F4F8\" fill-rule=\"evenodd\"\u003e\n    \u003cpath d=\"M169.4 83.0 L157.5 83.0 L138.3 45.0 L149.7 45.0 L163.6 73.6 L177.4 45.0 L188.8 45.0 Z\"/\u003e\n    \u003cpath d=\"M202.5 83.0 L202.5 45.0 L212.8 45.0 L212.8 83.0 Z\"/\u003e\n    \u003cpath d=\"M267.2 55.7 Q266.1 55.2 264.3 54.5 Q262.6 53.9 260.3 53.3 Q258.1 52.7 255.5 52.3 Q252.8 51.9 250.1 51.9 Q247.9 51.9 246.3 52.0 Q244.7 52.1 243.7 52.4 Q242.6 52.6 242.0 52.9 Q241.4 53.2 241.0 53.5 Q240.7 53.8 240.6 54.1 Q240.5 54.4 240.5 54.6 Q240.5 55.5 241.3 56.1 Q242.2 56.7 243.6 57.2 Q245.0 57.7 246.9 58.1 Q248.9 58.5 251.0 59.0 Q253.1 59.4 255.4 60.0 Q257.7 60.5 259.9 61.2 Q262.0 62.0 263.9 62.9 Q265.8 63.9 267.2 65.1 Q268.7 66.4 269.5 68.1 Q270.3 69.7 270.3 71.9 Q270.3 74.6 269.4 76.6 Q268.4 78.5 266.8 79.9 Q265.2 81.2 263.0 82.0 Q260.9 82.9 258.6 83.3 Q256.2 83.7 253.8 83.9 Q251.5 84.0 249.3 84.0 Q243.7 84.0 238.9 83.1 Q234.1 82.2 230.4 80.8 L230.4 71.7 Q234.2 73.8 239.0 75.0 Q243.9 76.2 249.4 76.2 Q252.7 76.2 254.7 75.9 Q256.8 75.5 258.0 75.0 Q259.1 74.4 259.5 73.8 Q259.9 73.2 259.9 72.6 Q259.9 71.7 259.1 71.0 Q258.3 70.3 256.9 69.8 Q255.4 69.3 253.5 68.9 Q251.6 68.4 249.5 68.0 Q247.3 67.6 245.0 67.1 Q242.8 66.6 240.6 65.9 Q238.5 65.2 236.6 64.3 Q234.7 63.4 233.2 62.2 Q231.8 61.0 231.0 59.3 Q230.1 57.7 230.1 55.6 Q230.1 53.1 231.0 51.3 Q231.9 49.4 233.4 48.1 Q234.9 46.9 236.9 46.1 Q238.9 45.2 241.1 44.8 Q243.2 44.4 245.5 44.2 Q247.7 44.0 249.7 44.0 Q252.0 44.0 254.3 44.3 Q256.6 44.5 258.9 44.9 Q261.2 45.3 263.3 45.8 Q265.4 46.3 267.2 46.9 Z\"/\u003e\n    \u003cpath d=\"M332.4 70.2 Q332.4 73.0 331.0 75.6 Q329.6 78.1 326.8 80.0 Q323.9 81.8 319.7 82.9 Q315.5 84.0 309.9 84.0 Q304.2 84.0 300.0 82.9 Q295.7 81.8 292.9 80.0 Q290.1 78.1 288.7 75.6 Q287.3 73.0 287.3 70.2 L287.3 45.0 L297.5 45.0 L297.5 66.5 Q297.5 68.4 298.0 70.1 Q298.5 71.8 299.8 73.1 Q301.2 74.4 303.6 75.1 Q306.0 75.9 309.9 75.9 Q313.7 75.9 316.1 75.1 Q318.5 74.4 319.9 73.1 Q321.2 71.8 321.7 70.1 Q322.2 68.4 322.2 66.5 L322.2 45.0 L332.4 45.0 L332.4 70.2 Z\"/\u003e\n    \u003cpath d=\"M382.1 75.8 L360.9 75.8 L357.3 83.0 L345.9 83.0 L365.7 45.0 L377.2 45.0 L397.1 83.0 L385.6 83.0 Z M364.6 68.4 L378.4 68.4 L371.5 54.4 Z\"/\u003e\n    \u003cpath d=\"M410.8 83.0 L410.8 45.0 L421.1 45.0 L421.1 74.7 L448.8 74.7 L448.8 83.0 Z\"/\u003e\n    \u003cpath d=\"M499.5 55.7 Q498.4 55.2 496.7 54.5 Q494.9 53.9 492.7 53.3 Q490.4 52.7 487.8 52.3 Q485.2 51.9 482.4 51.9 Q480.2 51.9 478.6 52.0 Q477.1 52.1 476.0 52.4 Q474.9 52.6 474.3 52.9 Q473.7 53.2 473.4 53.5 Q473.0 53.8 472.9 54.1 Q472.8 54.4 472.8 54.6 Q472.8 55.5 473.7 56.1 Q474.5 56.7 475.9 57.2 Q477.4 57.7 479.3 58.1 Q481.2 58.5 483.3 59.0 Q485.5 59.4 487.8 60.0 Q490.0 60.5 492.2 61.2 Q494.3 62.0 496.2 62.9 Q498.1 63.9 499.6 65.1 Q501.0 66.4 501.9 68.1 Q502.7 69.7 502.7 71.9 Q502.7 74.6 501.7 76.6 Q500.7 78.5 499.1 79.9 Q497.5 81.2 495.4 82.0 Q493.3 82.9 490.9 83.3 Q488.6 83.7 486.2 83.9 Q483.8 84.0 481.6 84.0 Q476.0 84.0 471.2 83.1 Q466.4 82.2 462.7 80.8 L462.7 71.7 Q466.5 73.8 471.4 75.0 Q476.2 76.2 481.7 76.2 Q485.0 76.2 487.1 75.9 Q489.1 75.5 490.3 75.0 Q491.5 74.4 491.9 73.8 Q492.3 73.2 492.3 72.6 Q492.3 71.7 491.5 71.0 Q490.6 70.3 489.2 69.8 Q487.7 69.3 485.8 68.9 Q483.9 68.4 481.8 68.0 Q479.6 67.6 477.4 67.1 Q475.1 66.6 473.0 65.9 Q470.8 65.2 468.9 64.3 Q467.0 63.4 465.6 62.2 Q464.1 61.0 463.3 59.3 Q462.5 57.7 462.5 55.6 Q462.5 53.1 463.4 51.3 Q464.2 49.4 465.7 48.1 Q467.3 46.9 469.2 46.1 Q471.2 45.2 473.4 44.8 Q475.6 44.4 477.8 44.2 Q480.1 44.0 482.1 44.0 Q484.3 44.0 486.6 44.3 Q489.0 44.5 491.2 44.9 Q493.5 45.3 495.6 45.8 Q497.7 46.3 499.5 46.9 Z\"/\u003e\n  \u003c/g\u003e\n\u003c/svg\u003e","banners/youtube-banner.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"2560\" height=\"1440\" viewBox=\"0 0 2560 1440\" fill=\"none\"\u003e\n  \u003cdefs\u003e\n    \u003c!-- Base obsidian radial vignette --\u003e\n    \u003cradialGradient id=\"bgGrad\" cx=\"50%\" cy=\"50%\" r=\"68%\" fx=\"50%\" fy=\"48%\"\u003e\n      \u003cstop offset=\"0%\" stop-color=\"#111726\"/\u003e\n      \u003cstop offset=\"48%\" stop-color=\"#0A0E17\"/\u003e\n      \u003cstop offset=\"100%\" stop-color=\"#05070C\"/\u003e\n    \u003c/radialGradient\u003e\n\n    \u003c!-- Subtle ambient brand glows (Rose / Cyan / Violet) --\u003e\n    \u003cradialGradient id=\"glowCyan\" cx=\"50%\" cy=\"50%\" r=\"50%\"\u003e\n      \u003cstop offset=\"0%\" stop-color=\"#22D3EE\" stop-opacity=\"0.16\"/\u003e\n      \u003cstop offset=\"55%\" stop-color=\"#22D3EE\" stop-opacity=\"0.04\"/\u003e\n      \u003cstop offset=\"100%\" stop-color=\"#22D3EE\" stop-opacity=\"0\"/\u003e\n    \u003c/radialGradient\u003e\n    \u003cradialGradient id=\"glowRose\" cx=\"50%\" cy=\"50%\" r=\"50%\"\u003e\n      \u003cstop offset=\"0%\" stop-color=\"#F43F5E\" stop-opacity=\"0.13\"/\u003e\n      \u003cstop offset=\"55%\" stop-color=\"#F43F5E\" stop-opacity=\"0.03\"/\u003e\n      \u003cstop offset=\"100%\" stop-color=\"#F43F5E\" stop-opacity=\"0\"/\u003e\n    \u003c/radialGradient\u003e\n    \u003cradialGradient id=\"glowViolet\" cx=\"50%\" cy=\"50%\" r=\"50%\"\u003e\n      \u003cstop offset=\"0%\" stop-color=\"#A855F7\" stop-opacity=\"0.14\"/\u003e\n      \u003cstop offset=\"55%\" stop-color=\"#A855F7\" stop-opacity=\"0.03\"/\u003e\n      \u003cstop offset=\"100%\" stop-color=\"#A855F7\" stop-opacity=\"0\"/\u003e\n    \u003c/radialGradient\u003e\n\n    \u003c!-- Center lockup drop glow --\u003e\n    \u003cfilter id=\"logoGlow\" x=\"-20%\" y=\"-30%\" width=\"140%\" height=\"160%\"\u003e\n      \u003cfeGaussianBlur stdDeviation=\"14\" result=\"blur\"/\u003e\n      \u003cfeColorMatrix in=\"blur\" type=\"matrix\" values=\"0 0 0 0 0.85  0 0 0 0 0.92  0 0 0 0 1  0 0 0 0.22 0\" result=\"coloredBlur\"/\u003e\n      \u003cfeMerge\u003e\n        \u003cfeMergeNode in=\"coloredBlur\"/\u003e\n        \u003cfeMergeNode in=\"SourceGraphic\"/\u003e\n      \u003c/feMerge\u003e\n    \u003c/filter\u003e\n\n    \u003c!-- Horizontal accent rule gradient --\u003e\n    \u003clinearGradient id=\"ruleGrad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\"\u003e\n      \u003cstop offset=\"0%\" stop-color=\"#F2F4F8\" stop-opacity=\"0\"/\u003e\n      \u003cstop offset=\"18%\" stop-color=\"#F43F5E\" stop-opacity=\"0.85\"/\u003e\n      \u003cstop offset=\"50%\" stop-color=\"#22D3EE\" stop-opacity=\"0.95\"/\u003e\n      \u003cstop offset=\"82%\" stop-color=\"#A855F7\" stop-opacity=\"0.85\"/\u003e\n      \u003cstop offset=\"100%\" stop-color=\"#F2F4F8\" stop-opacity=\"0\"/\u003e\n    \u003c/linearGradient\u003e\n\n    \u003c!-- Desktop wing hairline gradient --\u003e\n    \u003clinearGradient id=\"wingLeft\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\"\u003e\n      \u003cstop offset=\"0%\" stop-color=\"#CBD5E1\" stop-opacity=\"0\"/\u003e\n      \u003cstop offset=\"100%\" stop-color=\"#CBD5E1\" stop-opacity=\"0.22\"/\u003e\n    \u003c/linearGradient\u003e\n    \u003clinearGradient id=\"wingRight\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\"\u003e\n      \u003cstop offset=\"0%\" stop-color=\"#CBD5E1\" stop-opacity=\"0.22\"/\u003e\n      \u003cstop offset=\"100%\" stop-color=\"#CBD5E1\" stop-opacity=\"0\"/\u003e\n    \u003c/linearGradient\u003e\n\n    \u003c!-- Precision tactical grid pattern --\u003e\n    \u003cpattern id=\"gridMinor\" width=\"40\" height=\"40\" patternUnits=\"userSpaceOnUse\"\u003e\n      \u003cpath d=\"M 40 0 L 0 0 0 40\" fill=\"none\" stroke=\"#94A3B8\" stroke-opacity=\"0.045\" stroke-width=\"1\"/\u003e\n    \u003c/pattern\u003e\n    \u003cpattern id=\"gridMajor\" width=\"200\" height=\"200\" patternUnits=\"userSpaceOnUse\"\u003e\n      \u003crect width=\"200\" height=\"200\" fill=\"url(#gridMinor)\"/\u003e\n      \u003cpath d=\"M 200 0 L 0 0 0 200\" fill=\"none\" stroke=\"#94A3B8\" stroke-opacity=\"0.09\" stroke-width=\"1\"/\u003e\n    \u003c/pattern\u003e\n\n    \u003c!-- Radial mask so grid fades softly toward outer edges --\u003e\n    \u003cradialGradient id=\"gridFade\" cx=\"50%\" cy=\"50%\" r=\"55%\"\u003e\n      \u003cstop offset=\"0%\" stop-color=\"#FFFFFF\" stop-opacity=\"1\"/\u003e\n      \u003cstop offset=\"65%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.55\"/\u003e\n      \u003cstop offset=\"100%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.05\"/\u003e\n    \u003c/radialGradient\u003e\n    \u003cmask id=\"gridMask\"\u003e\n      \u003crect width=\"2560\" height=\"1440\" fill=\"url(#gridFade)\"/\u003e\n    \u003c/mask\u003e\n  \u003c/defs\u003e\n\n  \u003c!-- 1. Background fill --\u003e\n  \u003crect width=\"2560\" height=\"1440\" fill=\"url(#bgGrad)\"/\u003e\n\n  \u003c!-- 2. Ambient color washes --\u003e\n  \u003cellipse cx=\"860\" cy=\"690\" rx=\"540\" ry=\"300\" fill=\"url(#glowRose)\"/\u003e\n  \u003cellipse cx=\"1280\" cy=\"680\" rx=\"640\" ry=\"320\" fill=\"url(#glowCyan)\"/\u003e\n  \u003cellipse cx=\"1720\" cy=\"700\" rx=\"540\" ry=\"300\" fill=\"url(#glowViolet)\"/\u003e\n\n  \u003c!-- 3. Masked precision coordinate grid --\u003e\n  \u003crect width=\"2560\" height=\"1440\" fill=\"url(#gridMajor)\" mask=\"url(#gridMask)\"/\u003e\n\n  \u003c!-- 4. Architectural diagonal facet lines (echoing AXIOS shell geometry) --\u003e\n  \u003cg stroke=\"#CBD5E1\" stroke-opacity=\"0.055\" stroke-width=\"1.5\"\u003e\n    \u003cline x1=\"220\" y1=\"0\" x2=\"720\" y2=\"1440\"/\u003e\n    \u003cline x1=\"420\" y1=\"0\" x2=\"920\" y2=\"1440\"/\u003e\n    \u003cline x1=\"2340\" y1=\"0\" x2=\"1840\" y2=\"1440\"/\u003e\n    \u003cline x1=\"2140\" y1=\"0\" x2=\"1640\" y2=\"1440\"/\u003e\n    \u003cline x1=\"0\" y1=\"508\" x2=\"2560\" y2=\"508\" stroke-opacity=\"0.045\"/\u003e\n    \u003cline x1=\"0\" y1=\"932\" x2=\"2560\" y2=\"932\" stroke-opacity=\"0.045\"/\u003e\n  \u003c/g\u003e\n\n  \u003c!-- 5. Large low-opacity geometric watermark emblem (full-bleed depth for TV/desktop) --\u003e\n  \u003cg transform=\"translate(832, 260) scale(7.0)\" opacity=\"0.028\"\u003e\n    \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#F2F4F8\"/\u003e\n    \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#F2F4F8\"/\u003e\n    \u003cpath fill-rule=\"evenodd\" d=\"M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z\" fill=\"#CBD5E1\"/\u003e\n  \u003c/g\u003e\n\n  \u003c!-- 6. Desktop wing framing accents (visible on desktop 2560x423, cropped cleanly on mobile) --\u003e\n  \u003cg\u003e\n    \u003c!-- Left wing --\u003e\n    \u003cline x1=\"120\" y1=\"720\" x2=\"465\" y2=\"720\" stroke=\"url(#wingLeft)\" stroke-width=\"1.5\"/\u003e\n    \u003cpath d=\"M 465 570 L 445 570 L 445 870 L 465 870\" stroke=\"#CBD5E1\" stroke-opacity=\"0.16\" stroke-width=\"1.5\" fill=\"none\"/\u003e\n    \u003cpolygon points=\"432,720 440,711 448,720 440,729\" fill=\"#F43F5E\" fill-opacity=\"0.7\"/\u003e\n    \u003ctext x=\"150\" y=\"704\" fill=\"#94A3B8\" fill-opacity=\"0.38\" font-family=\"\u0027Segoe UI\u0027, \u0027Consolas\u0027, monospace\" font-size=\"15\" font-weight=\"600\" letter-spacing=\"4\"\u003eSYS // 01\u003c/text\u003e\n    \u003ctext x=\"150\" y=\"746\" fill=\"#94A3B8\" fill-opacity=\"0.28\" font-family=\"\u0027Segoe UI\u0027, \u0027Consolas\u0027, monospace\" font-size=\"13\" letter-spacing=\"3\"\u003e2560 × 1440\u003c/text\u003e\n\n    \u003c!-- Right wing --\u003e\n    \u003cline x1=\"2095\" y1=\"720\" x2=\"2440\" y2=\"720\" stroke=\"url(#wingRight)\" stroke-width=\"1.5\"/\u003e\n    \u003cpath d=\"M 2095 570 L 2115 570 L 2115 870 L 2095 870\" stroke=\"#CBD5E1\" stroke-opacity=\"0.16\" stroke-width=\"1.5\" fill=\"none\"/\u003e\n    \u003cpolygon points=\"2112,720 2120,711 2128,720 2120,729\" fill=\"#A855F7\" fill-opacity=\"0.7\"/\u003e\n    \u003ctext x=\"2410\" y=\"704\" text-anchor=\"end\" fill=\"#94A3B8\" fill-opacity=\"0.38\" font-family=\"\u0027Segoe UI\u0027, \u0027Consolas\u0027, monospace\" font-size=\"15\" font-weight=\"600\" letter-spacing=\"4\"\u003eLUAU // TOOLKIT\u003c/text\u003e\n    \u003ctext x=\"2410\" y=\"746\" text-anchor=\"end\" fill=\"#94A3B8\" fill-opacity=\"0.28\" font-family=\"\u0027Segoe UI\u0027, \u0027Consolas\u0027, monospace\" font-size=\"13\" letter-spacing=\"3\"\u003eAXIOGENESIS\u003c/text\u003e\n  \u003c/g\u003e\n\n  \u003c!-- 7. Safe-zone subtle corner brackets (inside 1546x423 safe zone: x=548..2012, y=544..896) --\u003e\n  \u003cg stroke=\"#CBD5E1\" stroke-opacity=\"0.26\" stroke-width=\"2\" fill=\"none\"\u003e\n    \u003cpath d=\"M 556 572 L 556 546 L 582 546\"/\u003e\n    \u003cpath d=\"M 2004 572 L 2004 546 L 1978 546\"/\u003e\n    \u003cpath d=\"M 556 868 L 556 894 L 582 894\"/\u003e\n    \u003cpath d=\"M 2004 868 L 2004 894 L 1978 894\"/\u003e\n  \u003c/g\u003e\n\n  \u003c!-- 8. HERO: Exact AXIOS Vector Lockup (Syncopate Bold 700 Outlines) --\u003e\n  \u003cg transform=\"translate(749.6, 506) scale(2.45)\" filter=\"url(#logoGlow)\"\u003e\n    \u003cg transform=\"translate(8, 6) scale(0.9)\"\u003e\n      \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#F2F4F8\"/\u003e\n      \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#F2F4F8\"/\u003e\n      \u003cpath fill-rule=\"evenodd\" d=\"M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z\" fill=\"#CBD5E1\"/\u003e\n    \u003c/g\u003e\n    \u003cg fill=\"#F2F4F8\" fill-rule=\"evenodd\"\u003e\n      \u003c!-- A --\u003e\n      \u003cpath d=\"M176.4 76.4 L154.1 76.4 L150.3 84.0 L138.3 84.0 L159.2 44.0 L171.3 44.0 L192.2 84.0 L180.2 84.0 Z M158.0 68.6 L172.6 68.6 L165.3 53.9 Z\"/\u003e\n      \u003c!-- X --\u003e\n      \u003cpath d=\"M234.2 63.5 L253.2 84.0 L240.2 84.0 L227.7 70.5 L215.3 84.0 L202.3 84.0 L221.3 63.5 L203.3 44.0 L216.2 44.0 L227.7 56.5 L239.3 44.0 L252.2 44.0 Z\"/\u003e\n      \u003c!-- I --\u003e\n      \u003cpath d=\"M269.3 84.0 L269.3 44.0 L280.1 44.0 L280.1 84.0 Z\"/\u003e\n      \u003c!-- O --\u003e\n      \u003cpath d=\"M353.4 64.0 Q353.4 69.2 351.5 73.1 Q349.6 77.1 346.0 79.7 Q342.5 82.4 337.5 83.7 Q332.5 85.1 326.2 85.1 Q320.0 85.1 314.9 83.7 Q309.9 82.4 306.3 79.7 Q302.8 77.1 300.8 73.1 Q298.9 69.2 298.9 64.0 Q298.9 58.9 300.8 54.9 Q302.8 51.0 306.3 48.3 Q309.9 45.7 314.9 44.3 Q320.0 43.0 326.2 43.0 Q332.5 43.0 337.5 44.3 Q342.5 45.7 346.0 48.3 Q349.6 51.0 351.5 54.9 Q353.4 58.9 353.4 64.0 Z M342.4 64.0 Q342.4 61.8 341.7 59.6 Q341.0 57.3 339.2 55.6 Q337.4 53.8 334.2 52.7 Q331.1 51.6 326.2 51.6 Q323.0 51.6 320.5 52.1 Q318.0 52.6 316.2 53.5 Q314.4 54.4 313.2 55.6 Q312.0 56.8 311.2 58.2 Q310.5 59.6 310.2 61.1 Q309.9 62.6 309.9 64.0 Q309.9 65.5 310.2 67.0 Q310.5 68.5 311.2 69.9 Q312.0 71.3 313.2 72.5 Q314.4 73.7 316.2 74.6 Q318.0 75.5 320.5 76.0 Q323.0 76.5 326.2 76.5 Q331.1 76.5 334.2 75.4 Q337.4 74.3 339.2 72.5 Q341.0 70.7 341.7 68.5 Q342.4 66.3 342.4 64.0 Z\"/\u003e\n      \u003c!-- S --\u003e\n      \u003cpath d=\"M409.1 55.3 Q407.9 54.7 406.1 54.0 Q404.2 53.3 401.8 52.7 Q399.5 52.1 396.7 51.6 Q393.9 51.2 391.0 51.2 Q388.7 51.2 387.1 51.4 Q385.4 51.5 384.3 51.7 Q383.2 52.0 382.5 52.3 Q381.9 52.6 381.5 52.9 Q381.2 53.2 381.1 53.5 Q381.0 53.9 381.0 54.1 Q381.0 55.0 381.8 55.7 Q382.7 56.3 384.2 56.8 Q385.7 57.3 387.7 57.8 Q389.7 58.2 392.0 58.7 Q394.3 59.2 396.7 59.8 Q399.1 60.3 401.3 61.1 Q403.6 61.8 405.6 62.9 Q407.6 63.9 409.1 65.2 Q410.6 66.5 411.5 68.3 Q412.4 70.0 412.4 72.3 Q412.4 75.1 411.4 77.2 Q410.3 79.3 408.6 80.7 Q406.9 82.1 404.7 83.0 Q402.4 83.9 400.0 84.3 Q397.5 84.8 395.0 84.9 Q392.5 85.1 390.2 85.1 Q384.3 85.1 379.2 84.1 Q374.2 83.1 370.3 81.7 L370.3 72.1 Q374.3 74.3 379.4 75.6 Q384.5 76.8 390.3 76.8 Q393.8 76.8 395.9 76.5 Q398.1 76.1 399.3 75.5 Q400.6 75.0 401.0 74.3 Q401.4 73.6 401.4 73.0 Q401.4 72.1 400.6 71.4 Q399.7 70.6 398.2 70.1 Q396.6 69.6 394.6 69.1 Q392.6 68.7 390.4 68.2 Q388.1 67.8 385.7 67.2 Q383.3 66.7 381.1 66.0 Q378.8 65.3 376.8 64.3 Q374.8 63.4 373.3 62.1 Q371.8 60.8 370.9 59.1 Q370.0 57.4 370.0 55.1 Q370.0 52.5 371.0 50.6 Q371.9 48.7 373.5 47.3 Q375.1 46.0 377.2 45.1 Q379.2 44.3 381.5 43.8 Q383.8 43.3 386.2 43.2 Q388.6 43.0 390.7 43.0 Q393.0 43.0 395.5 43.2 Q397.9 43.4 400.3 43.9 Q402.7 44.3 404.9 44.8 Q407.2 45.4 409.1 46.0 Z\"/\u003e\n    \u003c/g\u003e\n  \u003c/g\u003e\n\n  \u003c!-- 9. Brand tagline + tri-accent divider line --\u003e\n  \u003ctext x=\"1280\" y=\"802\" text-anchor=\"middle\" fill=\"#F2F4F8\" fill-opacity=\"0.88\" font-family=\"\u0027Segoe UI\u0027, \u0027Inter\u0027, system-ui, sans-serif\" font-size=\"22\" font-weight=\"600\" letter-spacing=\"9.5\"\u003eOVERENGINEERED ON PURPOSE.\u003c/text\u003e\n  \u003crect x=\"756\" y=\"830\" width=\"1048\" height=\"2\" fill=\"url(#ruleGrad)\"/\u003e\n\n  \u003c!-- 10. Module suite subtitle bar (strictly inside 1546x423 safe zone, balanced spacing) --\u003e\n  \u003cg font-family=\"\u0027Segoe UI\u0027, \u0027Inter\u0027, system-ui, sans-serif\" font-size=\"19\" font-weight=\"600\" letter-spacing=\"6\"\u003e\n    \u003c!-- Rose dot + LIMB EXTENDER --\u003e\n    \u003cpolygon points=\"904,869 910,863 916,869 910,875\" fill=\"#F43F5E\"/\u003e\n    \u003ctext x=\"930\" y=\"875\" fill=\"#CBD5E1\"\u003eLIMB EXTENDER\u003c/text\u003e\n\n    \u003c!-- Cyan dot + ESP --\u003e\n    \u003cpolygon points=\"1220,869 1226,863 1232,869 1226,875\" fill=\"#22D3EE\"/\u003e\n    \u003ctext x=\"1246\" y=\"875\" fill=\"#CBD5E1\"\u003eESP\u003c/text\u003e\n\n    \u003c!-- Violet dot + CHAMS --\u003e\n    \u003cpolygon points=\"1364,869 1370,863 1376,869 1370,875\" fill=\"#A855F7\"/\u003e\n    \u003ctext x=\"1390\" y=\"875\" fill=\"#CBD5E1\"\u003eCHAMS\u003c/text\u003e\n\n    \u003c!-- Slate dot + LUAU --\u003e\n    \u003cpolygon points=\"1552,869 1558,863 1564,869 1558,875\" fill=\"#94A3B8\"/\u003e\n    \u003ctext x=\"1578\" y=\"875\" fill=\"#94A3B8\"\u003eLUAU\u003c/text\u003e\n  \u003c/g\u003e\n\u003c/svg\u003e","chams.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" fill=\"none\"\u003e\r\n  \u003c!-- AXIOS Chams (White + Accent): Translucent Violet Highlight Fill (18%) + 5.5px Outline --\u003e\r\n  \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#A855F7\" fill-opacity=\"0.18\" stroke=\"#A855F7\" stroke-width=\"5.5\" stroke-linejoin=\"miter\" stroke-miterlimit=\"3\"/\u003e\r\n  \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#A855F7\" fill-opacity=\"0.18\" stroke=\"#A855F7\" stroke-width=\"5.5\" stroke-linejoin=\"miter\" stroke-miterlimit=\"3\"/\u003e\r\n  \u003cpath d=\"M64 49 L77 66 L64 83 L51 66 Z\" fill=\"#A855F7\" fill-opacity=\"0.18\" stroke=\"#A855F7\" stroke-width=\"5.5\" stroke-linejoin=\"miter\" stroke-miterlimit=\"3\"/\u003e\r\n\u003c/svg\u003e","dark-ink/axios.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" fill=\"none\"\u003e\r\n  \u003c!-- AXIOS (Dark Ink — Light Surface): Obsidian Shell + Slate Hollow Diamond --\u003e\r\n  \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#0F172A\"/\u003e\r\n  \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#0F172A\"/\u003e\r\n  \u003cpath fill-rule=\"evenodd\" d=\"M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z\" fill=\"#475569\"/\u003e\r\n\u003c/svg\u003e","dark-ink/axios-lockup.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 436 128\" fill=\"none\"\u003e\r\n  \u003c!-- AXIOS Horizontal Wordmark Lockup — Dark Shell + Accent · Syncopate Bold (700) Vector Outlines --\u003e\r\n  \u003cg transform=\"translate(8, 6) scale(0.9)\"\u003e\r\n    \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#0F172A\"/\u003e\r\n    \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#0F172A\"/\u003e\r\n    \u003cpath fill-rule=\"evenodd\" d=\"M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z\" fill=\"#475569\"/\u003e\r\n  \u003c/g\u003e\r\n  \u003cg fill=\"#0F172A\" fill-rule=\"evenodd\"\u003e\r\n    \u003cpath d=\"M176.4 76.4 L154.1 76.4 L150.3 84.0 L138.3 84.0 L159.2 44.0 L171.3 44.0 L192.2 84.0 L180.2 84.0 Z M158.0 68.6 L172.6 68.6 L165.3 53.9 Z\"/\u003e\r\n    \u003cpath d=\"M234.2 63.5 L253.2 84.0 L240.2 84.0 L227.7 70.5 L215.3 84.0 L202.3 84.0 L221.3 63.5 L203.3 44.0 L216.2 44.0 L227.7 56.5 L239.3 44.0 L252.2 44.0 Z\"/\u003e\r\n    \u003cpath d=\"M269.3 84.0 L269.3 44.0 L280.1 44.0 L280.1 84.0 Z\"/\u003e\r\n    \u003cpath d=\"M353.4 64.0 Q353.4 69.2 351.5 73.1 Q349.6 77.1 346.0 79.7 Q342.5 82.4 337.5 83.7 Q332.5 85.1 326.2 85.1 Q320.0 85.1 314.9 83.7 Q309.9 82.4 306.3 79.7 Q302.8 77.1 300.8 73.1 Q298.9 69.2 298.9 64.0 Q298.9 58.9 300.8 54.9 Q302.8 51.0 306.3 48.3 Q309.9 45.7 314.9 44.3 Q320.0 43.0 326.2 43.0 Q332.5 43.0 337.5 44.3 Q342.5 45.7 346.0 48.3 Q349.6 51.0 351.5 54.9 Q353.4 58.9 353.4 64.0 Z M342.4 64.0 Q342.4 61.8 341.7 59.6 Q341.0 57.3 339.2 55.6 Q337.4 53.8 334.2 52.7 Q331.1 51.6 326.2 51.6 Q323.0 51.6 320.5 52.1 Q318.0 52.6 316.2 53.5 Q314.4 54.4 313.2 55.6 Q312.0 56.8 311.2 58.2 Q310.5 59.6 310.2 61.1 Q309.9 62.6 309.9 64.0 Q309.9 65.5 310.2 67.0 Q310.5 68.5 311.2 69.9 Q312.0 71.3 313.2 72.5 Q314.4 73.7 316.2 74.6 Q318.0 75.5 320.5 76.0 Q323.0 76.5 326.2 76.5 Q331.1 76.5 334.2 75.4 Q337.4 74.3 339.2 72.5 Q341.0 70.7 341.7 68.5 Q342.4 66.3 342.4 64.0 Z\"/\u003e\r\n    \u003cpath d=\"M409.1 55.3 Q407.9 54.7 406.1 54.0 Q404.2 53.3 401.8 52.7 Q399.5 52.1 396.7 51.6 Q393.9 51.2 391.0 51.2 Q388.7 51.2 387.1 51.4 Q385.4 51.5 384.3 51.7 Q383.2 52.0 382.5 52.3 Q381.9 52.6 381.5 52.9 Q381.2 53.2 381.1 53.5 Q381.0 53.9 381.0 54.1 Q381.0 55.0 381.8 55.7 Q382.7 56.3 384.2 56.8 Q385.7 57.3 387.7 57.8 Q389.7 58.2 392.0 58.7 Q394.3 59.2 396.7 59.8 Q399.1 60.3 401.3 61.1 Q403.6 61.8 405.6 62.9 Q407.6 63.9 409.1 65.2 Q410.6 66.5 411.5 68.3 Q412.4 70.0 412.4 72.3 Q412.4 75.1 411.4 77.2 Q410.3 79.3 408.6 80.7 Q406.9 82.1 404.7 83.0 Q402.4 83.9 400.0 84.3 Q397.5 84.8 395.0 84.9 Q392.5 85.1 390.2 85.1 Q384.3 85.1 379.2 84.1 Q374.2 83.1 370.3 81.7 L370.3 72.1 Q374.3 74.3 379.4 75.6 Q384.5 76.8 390.3 76.8 Q393.8 76.8 395.9 76.5 Q398.1 76.1 399.3 75.5 Q400.6 75.0 401.0 74.3 Q401.4 73.6 401.4 73.0 Q401.4 72.1 400.6 71.4 Q399.7 70.6 398.2 70.1 Q396.6 69.6 394.6 69.1 Q392.6 68.7 390.4 68.2 Q388.1 67.8 385.7 67.2 Q383.3 66.7 381.1 66.0 Q378.8 65.3 376.8 64.3 Q374.8 63.4 373.3 62.1 Q371.8 60.8 370.9 59.1 Q370.0 57.4 370.0 55.1 Q370.0 52.5 371.0 50.6 Q371.9 48.7 373.5 47.3 Q375.1 46.0 377.2 45.1 Q379.2 44.3 381.5 43.8 Q383.8 43.3 386.2 43.2 Q388.6 43.0 390.7 43.0 Q393.0 43.0 395.5 43.2 Q397.9 43.4 400.3 43.9 Q402.7 44.3 404.9 44.8 Q407.2 45.4 409.1 46.0 Z\"/\u003e\r\n  \u003c/g\u003e\r\n\u003c/svg\u003e","dark-ink/banners/game-adapters-banner.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 899 128\" fill=\"none\"\u003e\n  \u003c!-- AXIOS Banner: GAME ADAPTERS (Light Surface) · Syncopate Bold (700) Vector Outlines --\u003e\n  \u003cg transform=\"translate(8, 6) scale(0.9)\"\u003e\n    \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#0F172A\"/\u003e\n    \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#0F172A\"/\u003e\n    \u003cpath d=\"M57 49 L64 38 L71 49 M57 83 L64 94 L71 83 M52 57 L46 66 L52 75 M76 57 L82 66 L76 75\" stroke=\"#E11D48\" stroke-width=\"4\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" fill=\"none\"/\u003e\n    \u003cpath fill-rule=\"evenodd\" d=\"M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z\" fill=\"#475569\"/\u003e\n  \u003c/g\u003e\n  \u003cg fill=\"#0F172A\" fill-rule=\"evenodd\"\u003e\n    \u003cpath d=\"M168.4 44.0 Q174.0 44.0 178.8 45.0 Q183.6 45.9 187.6 47.4 L187.6 56.7 Q186.0 55.8 184.1 55.0 Q182.1 54.2 179.8 53.5 Q177.4 52.9 174.8 52.5 Q172.1 52.1 169.2 52.1 Q165.5 52.1 162.8 52.7 Q160.1 53.2 158.2 54.1 Q156.3 55.0 155.0 56.1 Q153.8 57.3 153.0 58.6 Q152.3 60.0 152.0 61.3 Q151.8 62.7 151.8 64.0 Q151.8 65.2 152.0 66.5 Q152.2 67.8 152.9 69.1 Q153.5 70.5 154.7 71.7 Q155.9 72.9 157.7 73.8 Q159.6 74.8 162.2 75.4 Q164.9 75.9 168.5 75.9 Q170.3 75.9 171.7 75.8 Q173.0 75.7 174.1 75.5 Q175.3 75.3 176.2 75.0 Q177.2 74.8 178.3 74.5 L178.3 69.9 L166.8 69.9 L166.8 61.5 L188.5 61.5 L188.5 81.0 Q186.5 81.6 184.0 82.2 Q181.4 82.8 178.7 83.2 Q176.0 83.6 173.3 83.8 Q170.6 84.0 168.2 84.0 Q164.5 84.0 161.0 83.5 Q157.6 83.0 154.6 82.0 Q151.7 81.0 149.2 79.3 Q146.8 77.7 145.0 75.5 Q143.3 73.3 142.4 70.5 Q141.4 67.6 141.4 64.0 Q141.4 60.5 142.4 57.6 Q143.4 54.7 145.2 52.5 Q147.0 50.3 149.5 48.7 Q152.0 47.1 155.0 46.1 Q158.0 45.0 161.4 44.5 Q164.8 44.0 168.4 44.0 Z\"/\u003e\n    \u003cpath d=\"M237.6 75.8 L216.4 75.8 L212.8 83.0 L201.4 83.0 L221.3 45.0 L232.7 45.0 L252.6 83.0 L241.2 83.0 Z M220.1 68.4 L234.0 68.4 L227.1 54.4 Z\"/\u003e\n    \u003cpath d=\"M314.7 83.0 L314.7 56.3 L300.5 83.0 L290.7 83.0 L276.6 56.3 L276.6 83.0 L266.3 83.0 L266.3 45.0 L280.3 45.0 L295.6 73.8 L311.0 45.0 L324.9 45.0 L324.9 83.0 Z\"/\u003e\n    \u003cpath d=\"M344.2 83.0 L344.2 45.0 L382.7 45.0 L382.7 53.1 L354.8 53.1 L354.8 59.4 L381.3 59.4 L381.3 67.5 L354.8 67.5 L354.8 74.9 L383.1 74.9 L383.1 83.0 Z\"/\u003e\n    \u003cpath d=\"M457.0 75.8 L435.9 75.8 L432.3 83.0 L420.8 83.0 L440.7 45.0 L452.2 45.0 L472.1 83.0 L460.6 83.0 Z M439.5 68.4 L453.4 68.4 L446.5 54.4 Z\"/\u003e\n    \u003cpath d=\"M532.3 64.0 Q532.3 67.6 531.5 70.5 Q530.7 73.3 529.3 75.4 Q527.8 77.5 525.8 79.0 Q523.8 80.4 521.3 81.3 Q518.8 82.2 515.9 82.6 Q513.0 83.0 509.9 83.0 L485.8 83.0 L485.8 45.0 L509.8 45.0 Q513.0 45.0 515.8 45.4 Q518.7 45.8 521.2 46.7 Q523.7 47.6 525.8 49.0 Q527.8 50.5 529.3 52.6 Q530.7 54.7 531.5 57.5 Q532.3 60.3 532.3 64.0 Z M522.0 64.0 Q522.0 61.2 521.3 59.2 Q520.6 57.2 519.0 55.9 Q517.4 54.6 514.9 53.9 Q512.4 53.3 508.8 53.3 L496.0 53.3 L496.0 74.7 L508.8 74.7 Q512.4 74.7 514.9 74.1 Q517.4 73.4 519.0 72.1 Q520.6 70.7 521.3 68.7 Q522.0 66.7 522.0 64.0 Z\"/\u003e\n    \u003cpath d=\"M579.7 75.8 L558.5 75.8 L555.0 83.0 L543.5 83.0 L563.4 45.0 L574.8 45.0 L594.7 83.0 L583.3 83.0 Z M562.2 68.4 L576.1 68.4 L569.2 54.4 Z\"/\u003e\n    \u003cpath d=\"M651.1 58.0 Q651.1 60.8 650.3 63.2 Q649.5 65.6 647.7 67.3 Q645.8 69.1 642.9 70.0 Q639.9 71.0 635.7 71.0 L618.7 71.0 L618.7 83.0 L608.4 83.0 L608.4 45.0 L635.7 45.0 Q639.9 45.0 642.9 46.0 Q645.8 46.9 647.7 48.6 Q649.5 50.4 650.3 52.7 Q651.1 55.1 651.1 58.0 Z M640.8 58.1 Q640.8 56.8 640.4 55.9 Q640.0 54.9 639.2 54.3 Q638.3 53.7 636.9 53.4 Q635.6 53.1 633.5 53.1 L618.7 53.1 L618.7 62.9 L633.5 62.9 Q635.6 62.9 636.9 62.7 Q638.3 62.4 639.2 61.9 Q640.0 61.3 640.4 60.4 Q640.8 59.5 640.8 58.1 Z\"/\u003e\n    \u003cpath d=\"M688.4 53.3 L688.4 83.0 L678.2 83.0 L678.2 53.3 L662.1 53.3 L662.1 45.0 L704.6 45.0 L704.6 53.3 Z\"/\u003e\n    \u003cpath d=\"M718.9 83.0 L718.9 45.0 L757.3 45.0 L757.3 53.1 L729.4 53.1 L729.4 59.4 L755.9 59.4 L755.9 67.5 L729.4 67.5 L729.4 74.9 L757.7 74.9 L757.7 83.0 Z\"/\u003e\n    \u003cpath d=\"M785.4 83.0 L775.1 83.0 L775.1 45.0 L800.8 45.0 Q805.0 45.0 807.9 45.9 Q810.8 46.7 812.6 48.3 Q814.4 49.9 815.2 52.1 Q816.0 54.3 816.0 57.1 Q816.0 59.5 815.3 61.3 Q814.7 63.1 813.5 64.3 Q812.4 65.6 810.9 66.5 Q809.3 67.4 807.6 68.0 L820.1 83.0 L808.1 83.0 L796.6 69.0 L785.4 69.0 Z M805.7 57.0 Q805.7 55.9 805.4 55.1 Q805.1 54.3 804.4 53.9 Q803.6 53.4 802.4 53.2 Q801.2 52.9 799.4 52.9 L785.4 52.9 L785.4 61.1 L799.4 61.1 Q801.2 61.1 802.4 60.8 Q803.6 60.6 804.4 60.1 Q805.1 59.7 805.4 58.9 Q805.7 58.1 805.7 57.0 Z\"/\u003e\n    \u003cpath d=\"M870.0 55.7 Q868.9 55.2 867.1 54.5 Q865.3 53.9 863.1 53.3 Q860.9 52.7 858.2 52.3 Q855.6 51.9 852.8 51.9 Q850.6 51.9 849.1 52.0 Q847.5 52.1 846.4 52.4 Q845.4 52.6 844.8 52.9 Q844.1 53.2 843.8 53.5 Q843.5 53.8 843.4 54.1 Q843.3 54.4 843.3 54.6 Q843.3 55.5 844.1 56.1 Q844.9 56.7 846.4 57.2 Q847.8 57.7 849.7 58.1 Q851.6 58.5 853.8 59.0 Q855.9 59.4 858.2 60.0 Q860.5 60.5 862.6 61.2 Q864.8 62.0 866.7 62.9 Q868.6 63.9 870.0 65.1 Q871.5 66.4 872.3 68.1 Q873.1 69.7 873.1 71.9 Q873.1 74.6 872.1 76.6 Q871.2 78.5 869.6 79.9 Q867.9 81.2 865.8 82.0 Q863.7 82.9 861.3 83.3 Q859.0 83.7 856.6 83.9 Q854.2 84.0 852.1 84.0 Q846.4 84.0 841.6 83.1 Q836.8 82.2 833.1 80.8 L833.1 71.7 Q836.9 73.8 841.8 75.0 Q846.6 76.2 852.2 76.2 Q855.4 76.2 857.5 75.9 Q859.6 75.5 860.7 75.0 Q861.9 74.4 862.3 73.8 Q862.7 73.2 862.7 72.6 Q862.7 71.7 861.9 71.0 Q861.1 70.3 859.6 69.8 Q858.2 69.3 856.3 68.9 Q854.4 68.4 852.2 68.0 Q850.1 67.6 847.8 67.1 Q845.5 66.6 843.4 65.9 Q841.3 65.2 839.3 64.3 Q837.4 63.4 836.0 62.2 Q834.6 61.0 833.7 59.3 Q832.9 57.7 832.9 55.6 Q832.9 53.1 833.8 51.3 Q834.7 49.4 836.2 48.1 Q837.7 46.9 839.7 46.1 Q841.6 45.2 843.8 44.8 Q846.0 44.4 848.2 44.2 Q850.5 44.0 852.5 44.0 Q854.7 44.0 857.1 44.3 Q859.4 44.5 861.7 44.9 Q863.9 45.3 866.0 45.8 Q868.2 46.3 870.0 46.9 Z\"/\u003e\n  \u003c/g\u003e\n\u003c/svg\u003e","dark-ink/banners/limb-extender-banner.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 867 128\" fill=\"none\"\u003e\n  \u003c!-- AXIOS Banner: LIMB EXTENDER (Light Surface) · Syncopate Bold (700) Vector Outlines --\u003e\n  \u003cg transform=\"translate(8, 6) scale(0.9)\"\u003e\n    \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#0F172A\"/\u003e\n    \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#0F172A\"/\u003e\n    \u003cpath d=\"M57 49 L64 38 L71 49 M57 83 L64 94 L71 83 M52 57 L46 66 L52 75 M76 57 L82 66 L76 75\" stroke=\"#E11D48\" stroke-width=\"4\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" fill=\"none\"/\u003e\n    \u003cpath fill-rule=\"evenodd\" d=\"M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z\" fill=\"#475569\"/\u003e\n  \u003c/g\u003e\n  \u003cg fill=\"#0F172A\" fill-rule=\"evenodd\"\u003e\n    \u003cpath d=\"M143.9 83.0 L143.9 45.0 L154.2 45.0 L154.2 74.7 L181.9 74.7 L181.9 83.0 Z\"/\u003e\n    \u003cpath d=\"M197.7 83.0 L197.7 45.0 L207.9 45.0 L207.9 83.0 Z\"/\u003e\n    \u003cpath d=\"M275.6 83.0 L275.6 56.3 L261.5 83.0 L251.7 83.0 L237.6 56.3 L237.6 83.0 L227.3 83.0 L227.3 45.0 L241.3 45.0 L256.6 73.8 L272.0 45.0 L285.8 45.0 L285.8 83.0 Z\"/\u003e\n    \u003cpath d=\"M348.6 72.5 Q348.6 74.7 348.0 76.4 Q347.4 78.0 346.4 79.2 Q345.3 80.3 343.9 81.1 Q342.4 81.8 340.7 82.2 Q338.9 82.7 336.9 82.8 Q334.9 83.0 332.8 83.0 L305.2 83.0 L305.2 45.0 L332.3 45.0 Q333.9 45.0 335.6 45.1 Q337.2 45.3 338.7 45.6 Q340.2 46.0 341.5 46.7 Q342.8 47.4 343.7 48.4 Q344.7 49.5 345.2 51.0 Q345.8 52.6 345.8 54.6 Q345.8 58.3 343.9 60.5 Q342.1 62.7 338.2 63.4 Q341.0 63.6 342.9 64.2 Q344.9 64.9 346.2 66.0 Q347.4 67.1 348.0 68.7 Q348.6 70.4 348.6 72.5 Z M335.8 56.3 Q335.8 55.5 335.5 54.9 Q335.3 54.2 334.7 53.7 Q334.2 53.2 333.2 52.9 Q332.2 52.6 330.6 52.6 L315.5 52.6 L315.5 59.8 L330.6 59.8 Q332.2 59.8 333.2 59.5 Q334.2 59.2 334.7 58.7 Q335.3 58.3 335.5 57.6 Q335.8 57.0 335.8 56.3 Z M338.1 71.3 Q338.1 70.0 337.7 69.2 Q337.3 68.5 336.3 68.0 Q335.4 67.6 333.9 67.5 Q332.4 67.3 330.3 67.3 L315.5 67.3 L315.5 75.4 L330.3 75.4 Q332.4 75.4 333.9 75.2 Q335.4 75.1 336.3 74.6 Q337.3 74.2 337.7 73.4 Q338.1 72.6 338.1 71.3 Z\"/\u003e\n    \u003cpath d=\"M391.4 83.0 L391.4 45.0 L429.9 45.0 L429.9 53.1 L401.9 53.1 L401.9 59.4 L428.4 59.4 L428.4 67.5 L401.9 67.5 L401.9 74.9 L430.3 74.9 L430.3 83.0 Z\"/\u003e\n    \u003cpath d=\"M472.8 63.5 L490.8 83.0 L478.5 83.0 L466.6 70.2 L454.8 83.0 L442.5 83.0 L460.5 63.5 L443.4 45.0 L455.7 45.0 L466.6 56.9 L477.6 45.0 L489.9 45.0 Z\"/\u003e\n    \u003cpath d=\"M526.4 53.3 L526.4 83.0 L516.1 83.0 L516.1 53.3 L500.0 53.3 L500.0 45.0 L542.5 45.0 L542.5 53.3 Z\"/\u003e\n    \u003cpath d=\"M556.8 83.0 L556.8 45.0 L595.3 45.0 L595.3 53.1 L567.3 53.1 L567.3 59.4 L593.8 59.4 L593.8 67.5 L567.3 67.5 L567.3 74.9 L595.6 74.9 L595.6 83.0 Z\"/\u003e\n    \u003cpath d=\"M648.9 83.0 L623.3 56.9 L623.3 83.0 L613.0 83.0 L613.0 45.0 L624.2 45.0 L649.9 71.2 L649.9 45.0 L660.1 45.0 L660.1 83.0 Z\"/\u003e\n    \u003cpath d=\"M726.0 64.0 Q726.0 67.6 725.2 70.5 Q724.4 73.3 722.9 75.4 Q721.5 77.5 719.5 79.0 Q717.4 80.4 714.9 81.3 Q712.4 82.2 709.6 82.6 Q706.7 83.0 703.6 83.0 L679.5 83.0 L679.5 45.0 L703.5 45.0 Q706.6 45.0 709.5 45.4 Q712.4 45.8 714.9 46.7 Q717.4 47.6 719.4 49.0 Q721.5 50.5 722.9 52.6 Q724.4 54.7 725.2 57.5 Q726.0 60.3 726.0 64.0 Z M715.7 64.0 Q715.7 61.2 714.9 59.2 Q714.2 57.2 712.7 55.9 Q711.1 54.6 708.6 53.9 Q706.1 53.3 702.5 53.3 L689.7 53.3 L689.7 74.7 L702.5 74.7 Q706.1 74.7 708.6 74.1 Q711.1 73.4 712.7 72.1 Q714.2 70.7 714.9 68.7 Q715.7 66.7 715.7 64.0 Z\"/\u003e\n    \u003cpath d=\"M742.8 83.0 L742.8 45.0 L781.3 45.0 L781.3 53.1 L753.4 53.1 L753.4 59.4 L779.9 59.4 L779.9 67.5 L753.4 67.5 L753.4 74.9 L781.7 74.9 L781.7 83.0 Z\"/\u003e\n    \u003cpath d=\"M809.4 83.0 L799.1 83.0 L799.1 45.0 L824.8 45.0 Q829.0 45.0 831.9 45.9 Q834.8 46.7 836.6 48.3 Q838.4 49.9 839.2 52.1 Q840.0 54.3 840.0 57.1 Q840.0 59.5 839.3 61.3 Q838.7 63.1 837.5 64.3 Q836.4 65.6 834.8 66.5 Q833.3 67.4 831.6 68.0 L844.1 83.0 L832.1 83.0 L820.6 69.0 L809.4 69.0 Z M829.6 57.0 Q829.6 55.9 829.3 55.1 Q829.1 54.3 828.3 53.9 Q827.6 53.4 826.4 53.2 Q825.2 52.9 823.4 52.9 L809.4 52.9 L809.4 61.1 L823.4 61.1 Q825.2 61.1 826.4 60.8 Q827.6 60.6 828.3 60.1 Q829.1 59.7 829.3 58.9 Q829.6 58.1 829.6 57.0 Z\"/\u003e\n  \u003c/g\u003e\n\u003c/svg\u003e","dark-ink/banners/manager-banner.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 595 128\" fill=\"none\"\u003e\n  \u003c!-- AXIOS Banner: MANAGER (Light Surface) · Syncopate Bold (700) Vector Outlines --\u003e\n  \u003cg transform=\"translate(8, 6) scale(0.9)\"\u003e\n    \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#0F172A\"/\u003e\n    \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#0F172A\"/\u003e\n    \u003cpath fill-rule=\"evenodd\" d=\"M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z\" fill=\"#475569\"/\u003e\n  \u003c/g\u003e\n  \u003cg fill=\"#0F172A\" fill-rule=\"evenodd\"\u003e\n    \u003cpath d=\"M192.3 83.0 L192.3 56.3 L178.2 83.0 L168.3 83.0 L154.2 56.3 L154.2 83.0 L143.9 83.0 L143.9 45.0 L157.9 45.0 L173.2 73.8 L188.6 45.0 L202.5 45.0 L202.5 83.0 Z\"/\u003e\n    \u003cpath d=\"M252.4 75.8 L231.2 75.8 L227.6 83.0 L216.2 83.0 L236.1 45.0 L247.5 45.0 L267.4 83.0 L256.0 83.0 Z M234.9 68.4 L248.8 68.4 L241.9 54.4 Z\"/\u003e\n    \u003cpath d=\"M317.0 83.0 L291.4 56.9 L291.4 83.0 L281.1 83.0 L281.1 45.0 L292.3 45.0 L317.9 71.2 L317.9 45.0 L328.1 45.0 L328.1 83.0 Z\"/\u003e\n    \u003cpath d=\"M378.1 75.8 L356.9 75.8 L353.3 83.0 L341.9 83.0 L361.8 45.0 L373.2 45.0 L393.1 83.0 L381.6 83.0 Z M360.6 68.4 L374.5 68.4 L367.5 54.4 Z\"/\u003e\n    \u003cpath d=\"M431.3 44.0 Q436.9 44.0 441.7 45.0 Q446.5 45.9 450.5 47.4 L450.5 56.7 Q448.9 55.8 446.9 55.0 Q445.0 54.2 442.6 53.5 Q440.3 52.9 437.7 52.5 Q435.0 52.1 432.1 52.1 Q428.4 52.1 425.7 52.7 Q423.0 53.2 421.1 54.1 Q419.1 55.0 417.9 56.1 Q416.6 57.3 415.9 58.6 Q415.2 60.0 414.9 61.3 Q414.6 62.7 414.6 64.0 Q414.6 65.2 414.9 66.5 Q415.1 67.8 415.8 69.1 Q416.4 70.5 417.6 71.7 Q418.7 72.9 420.6 73.8 Q422.5 74.8 425.1 75.4 Q427.7 75.9 431.3 75.9 Q433.2 75.9 434.5 75.8 Q435.9 75.7 437.0 75.5 Q438.1 75.3 439.1 75.0 Q440.1 74.8 441.1 74.5 L441.1 69.9 L429.6 69.9 L429.6 61.5 L451.4 61.5 L451.4 81.0 Q449.3 81.6 446.8 82.2 Q444.3 82.8 441.6 83.2 Q438.9 83.6 436.2 83.8 Q433.5 84.0 431.1 84.0 Q427.3 84.0 423.9 83.5 Q420.5 83.0 417.5 82.0 Q414.5 81.0 412.1 79.3 Q409.6 77.7 407.9 75.5 Q406.2 73.3 405.2 70.5 Q404.3 67.6 404.3 64.0 Q404.3 60.5 405.3 57.6 Q406.3 54.7 408.0 52.5 Q409.8 50.3 412.3 48.7 Q414.8 47.1 417.8 46.1 Q420.8 45.0 424.3 44.5 Q427.7 44.0 431.3 44.0 Z\"/\u003e\n    \u003cpath d=\"M469.9 83.0 L469.9 45.0 L508.4 45.0 L508.4 53.1 L480.5 53.1 L480.5 59.4 L507.0 59.4 L507.0 67.5 L480.5 67.5 L480.5 74.9 L508.8 74.9 L508.8 83.0 Z\"/\u003e\n    \u003cpath d=\"M536.4 83.0 L526.2 83.0 L526.2 45.0 L551.9 45.0 Q556.1 45.0 558.9 45.9 Q561.8 46.7 563.6 48.3 Q565.5 49.9 566.3 52.1 Q567.1 54.3 567.1 57.1 Q567.1 59.5 566.4 61.3 Q565.7 63.1 564.6 64.3 Q563.4 65.6 561.9 66.5 Q560.4 67.4 558.7 68.0 L571.2 83.0 L559.2 83.0 L547.7 69.0 L536.4 69.0 Z M556.7 57.0 Q556.7 55.9 556.4 55.1 Q556.1 54.3 555.4 53.9 Q554.7 53.4 553.5 53.2 Q552.3 52.9 550.5 52.9 L536.4 52.9 L536.4 61.1 L550.5 61.1 Q552.3 61.1 553.5 60.8 Q554.7 60.6 555.4 60.1 Q556.1 59.7 556.4 58.9 Q556.7 58.1 556.7 57.0 Z\"/\u003e\n  \u003c/g\u003e\n\u003c/svg\u003e","dark-ink/banners/shared-libs-banner.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 738 128\" fill=\"none\"\u003e\n  \u003c!-- AXIOS Banner: SHARED LIBS (Light Surface) · Syncopate Bold (700) Vector Outlines --\u003e\n  \u003cg transform=\"translate(8, 6) scale(0.9)\"\u003e\n    \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#0F172A\"/\u003e\n    \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#0F172A\"/\u003e\n    \u003cpath fill-rule=\"evenodd\" d=\"M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z\" fill=\"#475569\"/\u003e\n  \u003c/g\u003e\n  \u003cg fill=\"#0F172A\" fill-rule=\"evenodd\"\u003e\n    \u003cpath d=\"M179.0 55.7 Q177.9 55.2 176.1 54.5 Q174.3 53.9 172.1 53.3 Q169.9 52.7 167.2 52.3 Q164.6 51.9 161.8 51.9 Q159.6 51.9 158.1 52.0 Q156.5 52.1 155.4 52.4 Q154.4 52.6 153.8 52.9 Q153.1 53.2 152.8 53.5 Q152.5 53.8 152.4 54.1 Q152.3 54.4 152.3 54.6 Q152.3 55.5 153.1 56.1 Q153.9 56.7 155.4 57.2 Q156.8 57.7 158.7 58.1 Q160.6 58.5 162.8 59.0 Q164.9 59.4 167.2 60.0 Q169.5 60.5 171.6 61.2 Q173.8 62.0 175.7 62.9 Q177.6 63.9 179.0 65.1 Q180.5 66.4 181.3 68.1 Q182.1 69.7 182.1 71.9 Q182.1 74.6 181.1 76.6 Q180.2 78.5 178.6 79.9 Q176.9 81.2 174.8 82.0 Q172.7 82.9 170.3 83.3 Q168.0 83.7 165.6 83.9 Q163.2 84.0 161.1 84.0 Q155.4 84.0 150.6 83.1 Q145.8 82.2 142.1 80.8 L142.1 71.7 Q145.9 73.8 150.8 75.0 Q155.6 76.2 161.2 76.2 Q164.4 76.2 166.5 75.9 Q168.6 75.5 169.7 75.0 Q170.9 74.4 171.3 73.8 Q171.7 73.2 171.7 72.6 Q171.7 71.7 170.9 71.0 Q170.1 70.3 168.6 69.8 Q167.2 69.3 165.3 68.9 Q163.4 68.4 161.2 68.0 Q159.1 67.6 156.8 67.1 Q154.5 66.6 152.4 65.9 Q150.3 65.2 148.3 64.3 Q146.4 63.4 145.0 62.2 Q143.6 61.0 142.7 59.3 Q141.9 57.7 141.9 55.6 Q141.9 53.1 142.8 51.3 Q143.7 49.4 145.2 48.1 Q146.7 46.9 148.7 46.1 Q150.6 45.2 152.8 44.8 Q155.0 44.4 157.2 44.2 Q159.5 44.0 161.5 44.0 Q163.7 44.0 166.1 44.3 Q168.4 44.5 170.7 44.9 Q172.9 45.3 175.0 45.8 Q177.2 46.3 179.0 46.9 Z\"/\u003e\n    \u003cpath d=\"M235.7 83.0 L235.7 67.2 L209.6 67.2 L209.6 83.0 L199.3 83.0 L199.3 45.0 L209.6 45.0 L209.6 58.8 L235.7 58.8 L235.7 45.0 L245.9 45.0 L245.9 83.0 Z\"/\u003e\n    \u003cpath d=\"M295.9 75.8 L274.7 75.8 L271.1 83.0 L259.7 83.0 L279.6 45.0 L291.0 45.0 L310.9 83.0 L299.4 83.0 Z M278.4 68.4 L292.3 68.4 L285.3 54.4 Z\"/\u003e\n    \u003cpath d=\"M334.9 83.0 L324.6 83.0 L324.6 45.0 L350.3 45.0 Q354.5 45.0 357.4 45.9 Q360.3 46.7 362.1 48.3 Q363.9 49.9 364.7 52.1 Q365.5 54.3 365.5 57.1 Q365.5 59.5 364.8 61.3 Q364.2 63.1 363.0 64.3 Q361.9 65.6 360.3 66.5 Q358.8 67.4 357.1 68.0 L369.6 83.0 L357.6 83.0 L346.1 69.0 L334.9 69.0 Z M355.1 57.0 Q355.1 55.9 354.9 55.1 Q354.6 54.3 353.8 53.9 Q353.1 53.4 351.9 53.2 Q350.7 52.9 348.9 52.9 L334.9 52.9 L334.9 61.1 L348.9 61.1 Q350.7 61.1 351.9 60.8 Q353.1 60.6 353.8 60.1 Q354.6 59.7 354.9 58.9 Q355.1 58.1 355.1 57.0 Z\"/\u003e\n    \u003cpath d=\"M384.4 83.0 L384.4 45.0 L422.9 45.0 L422.9 53.1 L395.0 53.1 L395.0 59.4 L421.5 59.4 L421.5 67.5 L395.0 67.5 L395.0 74.9 L423.3 74.9 L423.3 83.0 Z\"/\u003e\n    \u003cpath d=\"M487.2 64.0 Q487.2 67.6 486.4 70.5 Q485.6 73.3 484.2 75.4 Q482.7 77.5 480.7 79.0 Q478.7 80.4 476.2 81.3 Q473.7 82.2 470.8 82.6 Q467.9 83.0 464.8 83.0 L440.7 83.0 L440.7 45.0 L464.8 45.0 Q467.9 45.0 470.8 45.4 Q473.6 45.8 476.1 46.7 Q478.6 47.6 480.7 49.0 Q482.7 50.5 484.2 52.6 Q485.6 54.7 486.4 57.5 Q487.2 60.3 487.2 64.0 Z M476.9 64.0 Q476.9 61.2 476.2 59.2 Q475.5 57.2 473.9 55.9 Q472.4 54.6 469.8 53.9 Q467.3 53.3 463.7 53.3 L451.0 53.3 L451.0 74.7 L463.7 74.7 Q467.3 74.7 469.8 74.1 Q472.4 73.4 473.9 72.1 Q475.5 70.7 476.2 68.7 Q476.9 66.7 476.9 64.0 Z\"/\u003e\n    \u003cpath d=\"M530.1 83.0 L530.1 45.0 L540.4 45.0 L540.4 74.7 L568.1 74.7 L568.1 83.0 Z\"/\u003e\n    \u003cpath d=\"M583.8 83.0 L583.8 45.0 L594.1 45.0 L594.1 83.0 Z\"/\u003e\n    \u003cpath d=\"M656.8 72.5 Q656.8 74.7 656.2 76.4 Q655.6 78.0 654.6 79.2 Q653.6 80.3 652.1 81.1 Q650.7 81.8 648.9 82.2 Q647.1 82.7 645.2 82.8 Q643.2 83.0 641.0 83.0 L613.5 83.0 L613.5 45.0 L640.5 45.0 Q642.2 45.0 643.8 45.1 Q645.5 45.3 647.0 45.6 Q648.4 46.0 649.7 46.7 Q651.0 47.4 652.0 48.4 Q652.9 49.5 653.5 51.0 Q654.0 52.6 654.0 54.6 Q654.0 58.3 652.2 60.5 Q650.4 62.7 646.4 63.4 Q649.2 63.6 651.2 64.2 Q653.1 64.9 654.4 66.0 Q655.6 67.1 656.2 68.7 Q656.8 70.4 656.8 72.5 Z M644.0 56.3 Q644.0 55.5 643.8 54.9 Q643.5 54.2 643.0 53.7 Q642.4 53.2 641.4 52.9 Q640.4 52.6 638.8 52.6 L623.7 52.6 L623.7 59.8 L638.8 59.8 Q640.4 59.8 641.4 59.5 Q642.4 59.2 643.0 58.7 Q643.5 58.3 643.8 57.6 Q644.0 57.0 644.0 56.3 Z M646.4 71.3 Q646.4 70.0 645.9 69.2 Q645.5 68.5 644.5 68.0 Q643.6 67.6 642.1 67.5 Q640.6 67.3 638.5 67.3 L623.7 67.3 L623.7 75.4 L638.5 75.4 Q640.6 75.4 642.1 75.2 Q643.6 75.1 644.5 74.6 Q645.5 74.2 645.9 73.4 Q646.4 72.6 646.4 71.3 Z\"/\u003e\n    \u003cpath d=\"M708.7 55.7 Q707.6 55.2 705.8 54.5 Q704.0 53.9 701.8 53.3 Q699.6 52.7 696.9 52.3 Q694.3 51.9 691.5 51.9 Q689.3 51.9 687.8 52.0 Q686.2 52.1 685.1 52.4 Q684.1 52.6 683.4 52.9 Q682.8 53.2 682.5 53.5 Q682.2 53.8 682.1 54.1 Q682.0 54.4 682.0 54.6 Q682.0 55.5 682.8 56.1 Q683.6 56.7 685.1 57.2 Q686.5 57.7 688.4 58.1 Q690.3 58.5 692.5 59.0 Q694.6 59.4 696.9 60.0 Q699.2 60.5 701.3 61.2 Q703.5 62.0 705.4 62.9 Q707.3 63.9 708.7 65.1 Q710.2 66.4 711.0 68.1 Q711.8 69.7 711.8 71.9 Q711.8 74.6 710.8 76.6 Q709.9 78.5 708.3 79.9 Q706.6 81.2 704.5 82.0 Q702.4 82.9 700.0 83.3 Q697.7 83.7 695.3 83.9 Q692.9 84.0 690.8 84.0 Q685.1 84.0 680.3 83.1 Q675.5 82.2 671.8 80.8 L671.8 71.7 Q675.6 73.8 680.5 75.0 Q685.3 76.2 690.9 76.2 Q694.1 76.2 696.2 75.9 Q698.3 75.5 699.4 75.0 Q700.6 74.4 701.0 73.8 Q701.4 73.2 701.4 72.6 Q701.4 71.7 700.6 71.0 Q699.8 70.3 698.3 69.8 Q696.9 69.3 695.0 68.9 Q693.1 68.4 690.9 68.0 Q688.8 67.6 686.5 67.1 Q684.2 66.6 682.1 65.9 Q679.9 65.2 678.0 64.3 Q676.1 63.4 674.7 62.2 Q673.3 61.0 672.4 59.3 Q671.6 57.7 671.6 55.6 Q671.6 53.1 672.5 51.3 Q673.4 49.4 674.9 48.1 Q676.4 46.9 678.4 46.1 Q680.3 45.2 682.5 44.8 Q684.7 44.4 686.9 44.2 Q689.2 44.0 691.2 44.0 Q693.4 44.0 695.8 44.3 Q698.1 44.5 700.4 44.9 Q702.6 45.3 704.7 45.8 Q706.9 46.3 708.7 46.9 Z\"/\u003e\n  \u003c/g\u003e\n\u003c/svg\u003e","dark-ink/banners/visuals-banner.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 528 128\" fill=\"none\"\u003e\n  \u003c!-- AXIOS Banner: VISUALS (Light Surface) · Syncopate Bold (700) Vector Outlines --\u003e\n  \u003cg transform=\"translate(8, 6) scale(0.9)\"\u003e\n    \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#0F172A\"/\u003e\n    \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#0F172A\"/\u003e\n    \u003cpath fill-rule=\"evenodd\" d=\"M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z\" fill=\"#475569\"/\u003e\n  \u003c/g\u003e\n  \u003cg fill=\"#0F172A\" fill-rule=\"evenodd\"\u003e\n    \u003cpath d=\"M169.4 83.0 L157.5 83.0 L138.3 45.0 L149.7 45.0 L163.6 73.6 L177.4 45.0 L188.8 45.0 Z\"/\u003e\n    \u003cpath d=\"M202.5 83.0 L202.5 45.0 L212.8 45.0 L212.8 83.0 Z\"/\u003e\n    \u003cpath d=\"M267.2 55.7 Q266.1 55.2 264.3 54.5 Q262.6 53.9 260.3 53.3 Q258.1 52.7 255.5 52.3 Q252.8 51.9 250.1 51.9 Q247.9 51.9 246.3 52.0 Q244.7 52.1 243.7 52.4 Q242.6 52.6 242.0 52.9 Q241.4 53.2 241.0 53.5 Q240.7 53.8 240.6 54.1 Q240.5 54.4 240.5 54.6 Q240.5 55.5 241.3 56.1 Q242.2 56.7 243.6 57.2 Q245.0 57.7 246.9 58.1 Q248.9 58.5 251.0 59.0 Q253.1 59.4 255.4 60.0 Q257.7 60.5 259.9 61.2 Q262.0 62.0 263.9 62.9 Q265.8 63.9 267.2 65.1 Q268.7 66.4 269.5 68.1 Q270.3 69.7 270.3 71.9 Q270.3 74.6 269.4 76.6 Q268.4 78.5 266.8 79.9 Q265.2 81.2 263.0 82.0 Q260.9 82.9 258.6 83.3 Q256.2 83.7 253.8 83.9 Q251.5 84.0 249.3 84.0 Q243.7 84.0 238.9 83.1 Q234.1 82.2 230.4 80.8 L230.4 71.7 Q234.2 73.8 239.0 75.0 Q243.9 76.2 249.4 76.2 Q252.7 76.2 254.7 75.9 Q256.8 75.5 258.0 75.0 Q259.1 74.4 259.5 73.8 Q259.9 73.2 259.9 72.6 Q259.9 71.7 259.1 71.0 Q258.3 70.3 256.9 69.8 Q255.4 69.3 253.5 68.9 Q251.6 68.4 249.5 68.0 Q247.3 67.6 245.0 67.1 Q242.8 66.6 240.6 65.9 Q238.5 65.2 236.6 64.3 Q234.7 63.4 233.2 62.2 Q231.8 61.0 231.0 59.3 Q230.1 57.7 230.1 55.6 Q230.1 53.1 231.0 51.3 Q231.9 49.4 233.4 48.1 Q234.9 46.9 236.9 46.1 Q238.9 45.2 241.1 44.8 Q243.2 44.4 245.5 44.2 Q247.7 44.0 249.7 44.0 Q252.0 44.0 254.3 44.3 Q256.6 44.5 258.9 44.9 Q261.2 45.3 263.3 45.8 Q265.4 46.3 267.2 46.9 Z\"/\u003e\n    \u003cpath d=\"M332.4 70.2 Q332.4 73.0 331.0 75.6 Q329.6 78.1 326.8 80.0 Q323.9 81.8 319.7 82.9 Q315.5 84.0 309.9 84.0 Q304.2 84.0 300.0 82.9 Q295.7 81.8 292.9 80.0 Q290.1 78.1 288.7 75.6 Q287.3 73.0 287.3 70.2 L287.3 45.0 L297.5 45.0 L297.5 66.5 Q297.5 68.4 298.0 70.1 Q298.5 71.8 299.8 73.1 Q301.2 74.4 303.6 75.1 Q306.0 75.9 309.9 75.9 Q313.7 75.9 316.1 75.1 Q318.5 74.4 319.9 73.1 Q321.2 71.8 321.7 70.1 Q322.2 68.4 322.2 66.5 L322.2 45.0 L332.4 45.0 L332.4 70.2 Z\"/\u003e\n    \u003cpath d=\"M382.1 75.8 L360.9 75.8 L357.3 83.0 L345.9 83.0 L365.7 45.0 L377.2 45.0 L397.1 83.0 L385.6 83.0 Z M364.6 68.4 L378.4 68.4 L371.5 54.4 Z\"/\u003e\n    \u003cpath d=\"M410.8 83.0 L410.8 45.0 L421.1 45.0 L421.1 74.7 L448.8 74.7 L448.8 83.0 Z\"/\u003e\n    \u003cpath d=\"M499.5 55.7 Q498.4 55.2 496.7 54.5 Q494.9 53.9 492.7 53.3 Q490.4 52.7 487.8 52.3 Q485.2 51.9 482.4 51.9 Q480.2 51.9 478.6 52.0 Q477.1 52.1 476.0 52.4 Q474.9 52.6 474.3 52.9 Q473.7 53.2 473.4 53.5 Q473.0 53.8 472.9 54.1 Q472.8 54.4 472.8 54.6 Q472.8 55.5 473.7 56.1 Q474.5 56.7 475.9 57.2 Q477.4 57.7 479.3 58.1 Q481.2 58.5 483.3 59.0 Q485.5 59.4 487.8 60.0 Q490.0 60.5 492.2 61.2 Q494.3 62.0 496.2 62.9 Q498.1 63.9 499.6 65.1 Q501.0 66.4 501.9 68.1 Q502.7 69.7 502.7 71.9 Q502.7 74.6 501.7 76.6 Q500.7 78.5 499.1 79.9 Q497.5 81.2 495.4 82.0 Q493.3 82.9 490.9 83.3 Q488.6 83.7 486.2 83.9 Q483.8 84.0 481.6 84.0 Q476.0 84.0 471.2 83.1 Q466.4 82.2 462.7 80.8 L462.7 71.7 Q466.5 73.8 471.4 75.0 Q476.2 76.2 481.7 76.2 Q485.0 76.2 487.1 75.9 Q489.1 75.5 490.3 75.0 Q491.5 74.4 491.9 73.8 Q492.3 73.2 492.3 72.6 Q492.3 71.7 491.5 71.0 Q490.6 70.3 489.2 69.8 Q487.7 69.3 485.8 68.9 Q483.9 68.4 481.8 68.0 Q479.6 67.6 477.4 67.1 Q475.1 66.6 473.0 65.9 Q470.8 65.2 468.9 64.3 Q467.0 63.4 465.6 62.2 Q464.1 61.0 463.3 59.3 Q462.5 57.7 462.5 55.6 Q462.5 53.1 463.4 51.3 Q464.2 49.4 465.7 48.1 Q467.3 46.9 469.2 46.1 Q471.2 45.2 473.4 44.8 Q475.6 44.4 477.8 44.2 Q480.1 44.0 482.1 44.0 Q484.3 44.0 486.6 44.3 Q489.0 44.5 491.2 44.9 Q493.5 45.3 495.6 45.8 Q497.7 46.3 499.5 46.9 Z\"/\u003e\n  \u003c/g\u003e\n\u003c/svg\u003e","dark-ink/chams.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" fill=\"none\"\u003e\r\n  \u003c!-- AXIOS Chams (Dark Ink — Light Surface): Translucent Deep Violet Highlight Fill (18%) + 5.5px Outline --\u003e\r\n  \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#9333EA\" fill-opacity=\"0.18\" stroke=\"#9333EA\" stroke-width=\"5.5\" stroke-linejoin=\"miter\" stroke-miterlimit=\"3\"/\u003e\r\n  \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#9333EA\" fill-opacity=\"0.18\" stroke=\"#9333EA\" stroke-width=\"5.5\" stroke-linejoin=\"miter\" stroke-miterlimit=\"3\"/\u003e\r\n  \u003cpath d=\"M64 49 L77 66 L64 83 L51 66 Z\" fill=\"#9333EA\" fill-opacity=\"0.18\" stroke=\"#9333EA\" stroke-width=\"5.5\" stroke-linejoin=\"miter\" stroke-miterlimit=\"3\"/\u003e\r\n\u003c/svg\u003e","dark-ink/esp.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" fill=\"none\"\u003e\r\n  \u003c!-- AXIOS ESP (Dark Ink — Light Surface) --\u003e\r\n  \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#0F172A\"/\u003e\r\n  \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#0F172A\"/\u003e\r\n  \u003cpath fill-rule=\"evenodd\" d=\"M47 66 L64 53 L81 66 L64 79 Z M55 66 L64 59 L73 66 L64 73 Z\" fill=\"#0891B2\"/\u003e\r\n  \u003ccircle cx=\"64\" cy=\"66\" r=\"4\" fill=\"#0891B2\"/\u003e\r\n\u003c/svg\u003e","dark-ink/limb-extender.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" fill=\"none\"\u003e\r\n  \u003c!-- AXIOS Limb Extender (Dark Ink — Light Surface) --\u003e\r\n  \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#0F172A\"/\u003e\r\n  \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#0F172A\"/\u003e\r\n  \u003cpath d=\"M57 49 L64 38 L71 49 M57 83 L64 94 L71 83 M52 57 L46 66 L52 75 M76 57 L82 66 L76 75\" stroke=\"#E11D48\" stroke-width=\"4\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" fill=\"none\"/\u003e\r\n  \u003cpath fill-rule=\"evenodd\" d=\"M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z\" fill=\"#475569\"/\u003e\r\n\u003c/svg\u003e","esp.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" fill=\"none\"\u003e\r\n  \u003c!-- AXIOS ESP (Locked): Immutable Shell + Exact 90-deg Horizontal 34x26 Diamond at (64,66) + Dot --\u003e\r\n  \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#F2F4F8\"/\u003e\r\n  \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#F2F4F8\"/\u003e\r\n  \u003cpath fill-rule=\"evenodd\" d=\"M47 66 L64 53 L81 66 L64 79 Z M55 66 L64 59 L73 66 L64 73 Z\" fill=\"#22D3EE\"/\u003e\r\n  \u003ccircle cx=\"64\" cy=\"66\" r=\"4\" fill=\"#22D3EE\"/\u003e\r\n\u003c/svg\u003e","limb-extender.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" fill=\"none\"\u003e\r\n  \u003c!-- AXIOS Limb Extender (Locked): Immutable Shell + Normal AXIOS Diamond + Symmetric Crimson Expanded Hitbox Wireframe --\u003e\r\n  \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#F2F4F8\"/\u003e\r\n  \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#F2F4F8\"/\u003e\r\n  \u003c!-- Symmetric 4-corner expanded crimson hitbox diamond (20px-safe, zero dash speckling) --\u003e\r\n  \u003cpath d=\"M57 49 L64 38 L71 49 M57 83 L64 94 L71 83 M52 57 L46 66 L52 75 M76 57 L82 66 L76 75\" stroke=\"#F43F5E\" stroke-width=\"4\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" fill=\"none\"/\u003e\r\n  \u003c!-- Original Normal AXIOS Hollow Diamond at (64,66) --\u003e\r\n  \u003cpath fill-rule=\"evenodd\" d=\"M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z\" fill=\"#CBD5E1\"/\u003e\r\n\u003c/svg\u003e","mono-dark/axios.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" fill=\"none\"\u003e\r\n  \u003c!-- AXIOS (Colorless Dark Monochrome — Light Surface) --\u003e\r\n  \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#0F172A\"/\u003e\r\n  \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#0F172A\"/\u003e\r\n  \u003cpath fill-rule=\"evenodd\" d=\"M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z\" fill=\"#0F172A\"/\u003e\r\n\u003c/svg\u003e","mono-dark/axios-lockup.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 436 128\" fill=\"none\"\u003e\r\n  \u003c!-- AXIOS Horizontal Wordmark Lockup — Colorless Dark Monochrome · Syncopate Bold (700) Vector Outlines --\u003e\r\n  \u003cg transform=\"translate(8, 6) scale(0.9)\"\u003e\r\n    \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#0F172A\"/\u003e\r\n    \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#0F172A\"/\u003e\r\n    \u003cpath fill-rule=\"evenodd\" d=\"M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z\" fill=\"#0F172A\"/\u003e\r\n  \u003c/g\u003e\r\n  \u003cg fill=\"#0F172A\" fill-rule=\"evenodd\"\u003e\r\n    \u003cpath d=\"M176.4 76.4 L154.1 76.4 L150.3 84.0 L138.3 84.0 L159.2 44.0 L171.3 44.0 L192.2 84.0 L180.2 84.0 Z M158.0 68.6 L172.6 68.6 L165.3 53.9 Z\"/\u003e\r\n    \u003cpath d=\"M234.2 63.5 L253.2 84.0 L240.2 84.0 L227.7 70.5 L215.3 84.0 L202.3 84.0 L221.3 63.5 L203.3 44.0 L216.2 44.0 L227.7 56.5 L239.3 44.0 L252.2 44.0 Z\"/\u003e\r\n    \u003cpath d=\"M269.3 84.0 L269.3 44.0 L280.1 44.0 L280.1 84.0 Z\"/\u003e\r\n    \u003cpath d=\"M353.4 64.0 Q353.4 69.2 351.5 73.1 Q349.6 77.1 346.0 79.7 Q342.5 82.4 337.5 83.7 Q332.5 85.1 326.2 85.1 Q320.0 85.1 314.9 83.7 Q309.9 82.4 306.3 79.7 Q302.8 77.1 300.8 73.1 Q298.9 69.2 298.9 64.0 Q298.9 58.9 300.8 54.9 Q302.8 51.0 306.3 48.3 Q309.9 45.7 314.9 44.3 Q320.0 43.0 326.2 43.0 Q332.5 43.0 337.5 44.3 Q342.5 45.7 346.0 48.3 Q349.6 51.0 351.5 54.9 Q353.4 58.9 353.4 64.0 Z M342.4 64.0 Q342.4 61.8 341.7 59.6 Q341.0 57.3 339.2 55.6 Q337.4 53.8 334.2 52.7 Q331.1 51.6 326.2 51.6 Q323.0 51.6 320.5 52.1 Q318.0 52.6 316.2 53.5 Q314.4 54.4 313.2 55.6 Q312.0 56.8 311.2 58.2 Q310.5 59.6 310.2 61.1 Q309.9 62.6 309.9 64.0 Q309.9 65.5 310.2 67.0 Q310.5 68.5 311.2 69.9 Q312.0 71.3 313.2 72.5 Q314.4 73.7 316.2 74.6 Q318.0 75.5 320.5 76.0 Q323.0 76.5 326.2 76.5 Q331.1 76.5 334.2 75.4 Q337.4 74.3 339.2 72.5 Q341.0 70.7 341.7 68.5 Q342.4 66.3 342.4 64.0 Z\"/\u003e\r\n    \u003cpath d=\"M409.1 55.3 Q407.9 54.7 406.1 54.0 Q404.2 53.3 401.8 52.7 Q399.5 52.1 396.7 51.6 Q393.9 51.2 391.0 51.2 Q388.7 51.2 387.1 51.4 Q385.4 51.5 384.3 51.7 Q383.2 52.0 382.5 52.3 Q381.9 52.6 381.5 52.9 Q381.2 53.2 381.1 53.5 Q381.0 53.9 381.0 54.1 Q381.0 55.0 381.8 55.7 Q382.7 56.3 384.2 56.8 Q385.7 57.3 387.7 57.8 Q389.7 58.2 392.0 58.7 Q394.3 59.2 396.7 59.8 Q399.1 60.3 401.3 61.1 Q403.6 61.8 405.6 62.9 Q407.6 63.9 409.1 65.2 Q410.6 66.5 411.5 68.3 Q412.4 70.0 412.4 72.3 Q412.4 75.1 411.4 77.2 Q410.3 79.3 408.6 80.7 Q406.9 82.1 404.7 83.0 Q402.4 83.9 400.0 84.3 Q397.5 84.8 395.0 84.9 Q392.5 85.1 390.2 85.1 Q384.3 85.1 379.2 84.1 Q374.2 83.1 370.3 81.7 L370.3 72.1 Q374.3 74.3 379.4 75.6 Q384.5 76.8 390.3 76.8 Q393.8 76.8 395.9 76.5 Q398.1 76.1 399.3 75.5 Q400.6 75.0 401.0 74.3 Q401.4 73.6 401.4 73.0 Q401.4 72.1 400.6 71.4 Q399.7 70.6 398.2 70.1 Q396.6 69.6 394.6 69.1 Q392.6 68.7 390.4 68.2 Q388.1 67.8 385.7 67.2 Q383.3 66.7 381.1 66.0 Q378.8 65.3 376.8 64.3 Q374.8 63.4 373.3 62.1 Q371.8 60.8 370.9 59.1 Q370.0 57.4 370.0 55.1 Q370.0 52.5 371.0 50.6 Q371.9 48.7 373.5 47.3 Q375.1 46.0 377.2 45.1 Q379.2 44.3 381.5 43.8 Q383.8 43.3 386.2 43.2 Q388.6 43.0 390.7 43.0 Q393.0 43.0 395.5 43.2 Q397.9 43.4 400.3 43.9 Q402.7 44.3 404.9 44.8 Q407.2 45.4 409.1 46.0 Z\"/\u003e\r\n  \u003c/g\u003e\r\n\u003c/svg\u003e","mono-dark/chams.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" fill=\"none\"\u003e\r\n  \u003c!-- AXIOS Chams (Colorless Dark Monochrome): Translucent Obsidian Highlight Fill (14%) + 5.5px Outline --\u003e\r\n  \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#0F172A\" fill-opacity=\"0.14\" stroke=\"#0F172A\" stroke-width=\"5.5\" stroke-linejoin=\"miter\" stroke-miterlimit=\"3\"/\u003e\r\n  \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#0F172A\" fill-opacity=\"0.14\" stroke=\"#0F172A\" stroke-width=\"5.5\" stroke-linejoin=\"miter\" stroke-miterlimit=\"3\"/\u003e\r\n  \u003cpath d=\"M64 49 L77 66 L64 83 L51 66 Z\" fill=\"#0F172A\" fill-opacity=\"0.14\" stroke=\"#0F172A\" stroke-width=\"5.5\" stroke-linejoin=\"miter\" stroke-miterlimit=\"3\"/\u003e\r\n\u003c/svg\u003e","mono-dark/esp.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" fill=\"none\"\u003e\r\n  \u003c!-- AXIOS ESP (Colorless Dark Monochrome) --\u003e\r\n  \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#0F172A\"/\u003e\r\n  \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#0F172A\"/\u003e\r\n  \u003cpath fill-rule=\"evenodd\" d=\"M47 66 L64 53 L81 66 L64 79 Z M55 66 L64 59 L73 66 L64 73 Z\" fill=\"#0F172A\"/\u003e\r\n  \u003ccircle cx=\"64\" cy=\"66\" r=\"4\" fill=\"#0F172A\"/\u003e\r\n\u003c/svg\u003e","mono-dark/limb-extender.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" fill=\"none\"\u003e\r\n  \u003c!-- AXIOS Limb Extender (Colorless Dark Monochrome) --\u003e\r\n  \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#0F172A\"/\u003e\r\n  \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#0F172A\"/\u003e\r\n  \u003cpath d=\"M57 49 L64 38 L71 49 M57 83 L64 94 L71 83 M52 57 L46 66 L52 75 M76 57 L82 66 L76 75\" stroke=\"#64748B\" stroke-width=\"4\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" fill=\"none\"/\u003e\r\n  \u003cpath fill-rule=\"evenodd\" d=\"M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z\" fill=\"#0F172A\"/\u003e\r\n\u003c/svg\u003e","mono-white/axios.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" fill=\"none\"\u003e\r\n  \u003c!-- AXIOS (Colorless White Monochrome — Dark Surface) --\u003e\r\n  \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#F2F4F8\"/\u003e\r\n  \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#F2F4F8\"/\u003e\r\n  \u003cpath fill-rule=\"evenodd\" d=\"M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z\" fill=\"#F2F4F8\"/\u003e\r\n\u003c/svg\u003e","mono-white/axios-lockup.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 436 128\" fill=\"none\"\u003e\r\n  \u003c!-- AXIOS Horizontal Wordmark Lockup — Colorless White Monochrome · Syncopate Bold (700) Vector Outlines --\u003e\r\n  \u003cg transform=\"translate(8, 6) scale(0.9)\"\u003e\r\n    \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#F2F4F8\"/\u003e\r\n    \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#F2F4F8\"/\u003e\r\n    \u003cpath fill-rule=\"evenodd\" d=\"M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z\" fill=\"#F2F4F8\"/\u003e\r\n  \u003c/g\u003e\r\n  \u003cg fill=\"#F2F4F8\" fill-rule=\"evenodd\"\u003e\r\n    \u003cpath d=\"M176.4 76.4 L154.1 76.4 L150.3 84.0 L138.3 84.0 L159.2 44.0 L171.3 44.0 L192.2 84.0 L180.2 84.0 Z M158.0 68.6 L172.6 68.6 L165.3 53.9 Z\"/\u003e\r\n    \u003cpath d=\"M234.2 63.5 L253.2 84.0 L240.2 84.0 L227.7 70.5 L215.3 84.0 L202.3 84.0 L221.3 63.5 L203.3 44.0 L216.2 44.0 L227.7 56.5 L239.3 44.0 L252.2 44.0 Z\"/\u003e\r\n    \u003cpath d=\"M269.3 84.0 L269.3 44.0 L280.1 44.0 L280.1 84.0 Z\"/\u003e\r\n    \u003cpath d=\"M353.4 64.0 Q353.4 69.2 351.5 73.1 Q349.6 77.1 346.0 79.7 Q342.5 82.4 337.5 83.7 Q332.5 85.1 326.2 85.1 Q320.0 85.1 314.9 83.7 Q309.9 82.4 306.3 79.7 Q302.8 77.1 300.8 73.1 Q298.9 69.2 298.9 64.0 Q298.9 58.9 300.8 54.9 Q302.8 51.0 306.3 48.3 Q309.9 45.7 314.9 44.3 Q320.0 43.0 326.2 43.0 Q332.5 43.0 337.5 44.3 Q342.5 45.7 346.0 48.3 Q349.6 51.0 351.5 54.9 Q353.4 58.9 353.4 64.0 Z M342.4 64.0 Q342.4 61.8 341.7 59.6 Q341.0 57.3 339.2 55.6 Q337.4 53.8 334.2 52.7 Q331.1 51.6 326.2 51.6 Q323.0 51.6 320.5 52.1 Q318.0 52.6 316.2 53.5 Q314.4 54.4 313.2 55.6 Q312.0 56.8 311.2 58.2 Q310.5 59.6 310.2 61.1 Q309.9 62.6 309.9 64.0 Q309.9 65.5 310.2 67.0 Q310.5 68.5 311.2 69.9 Q312.0 71.3 313.2 72.5 Q314.4 73.7 316.2 74.6 Q318.0 75.5 320.5 76.0 Q323.0 76.5 326.2 76.5 Q331.1 76.5 334.2 75.4 Q337.4 74.3 339.2 72.5 Q341.0 70.7 341.7 68.5 Q342.4 66.3 342.4 64.0 Z\"/\u003e\r\n    \u003cpath d=\"M409.1 55.3 Q407.9 54.7 406.1 54.0 Q404.2 53.3 401.8 52.7 Q399.5 52.1 396.7 51.6 Q393.9 51.2 391.0 51.2 Q388.7 51.2 387.1 51.4 Q385.4 51.5 384.3 51.7 Q383.2 52.0 382.5 52.3 Q381.9 52.6 381.5 52.9 Q381.2 53.2 381.1 53.5 Q381.0 53.9 381.0 54.1 Q381.0 55.0 381.8 55.7 Q382.7 56.3 384.2 56.8 Q385.7 57.3 387.7 57.8 Q389.7 58.2 392.0 58.7 Q394.3 59.2 396.7 59.8 Q399.1 60.3 401.3 61.1 Q403.6 61.8 405.6 62.9 Q407.6 63.9 409.1 65.2 Q410.6 66.5 411.5 68.3 Q412.4 70.0 412.4 72.3 Q412.4 75.1 411.4 77.2 Q410.3 79.3 408.6 80.7 Q406.9 82.1 404.7 83.0 Q402.4 83.9 400.0 84.3 Q397.5 84.8 395.0 84.9 Q392.5 85.1 390.2 85.1 Q384.3 85.1 379.2 84.1 Q374.2 83.1 370.3 81.7 L370.3 72.1 Q374.3 74.3 379.4 75.6 Q384.5 76.8 390.3 76.8 Q393.8 76.8 395.9 76.5 Q398.1 76.1 399.3 75.5 Q400.6 75.0 401.0 74.3 Q401.4 73.6 401.4 73.0 Q401.4 72.1 400.6 71.4 Q399.7 70.6 398.2 70.1 Q396.6 69.6 394.6 69.1 Q392.6 68.7 390.4 68.2 Q388.1 67.8 385.7 67.2 Q383.3 66.7 381.1 66.0 Q378.8 65.3 376.8 64.3 Q374.8 63.4 373.3 62.1 Q371.8 60.8 370.9 59.1 Q370.0 57.4 370.0 55.1 Q370.0 52.5 371.0 50.6 Q371.9 48.7 373.5 47.3 Q375.1 46.0 377.2 45.1 Q379.2 44.3 381.5 43.8 Q383.8 43.3 386.2 43.2 Q388.6 43.0 390.7 43.0 Q393.0 43.0 395.5 43.2 Q397.9 43.4 400.3 43.9 Q402.7 44.3 404.9 44.8 Q407.2 45.4 409.1 46.0 Z\"/\u003e\r\n  \u003c/g\u003e\r\n\u003c/svg\u003e","mono-white/chams.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" fill=\"none\"\u003e\r\n  \u003c!-- AXIOS Chams (Colorless White Monochrome): Translucent White Highlight Fill (14%) + 5.5px Outline --\u003e\r\n  \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#F2F4F8\" fill-opacity=\"0.14\" stroke=\"#F2F4F8\" stroke-width=\"5.5\" stroke-linejoin=\"miter\" stroke-miterlimit=\"3\"/\u003e\r\n  \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#F2F4F8\" fill-opacity=\"0.14\" stroke=\"#F2F4F8\" stroke-width=\"5.5\" stroke-linejoin=\"miter\" stroke-miterlimit=\"3\"/\u003e\r\n  \u003cpath d=\"M64 49 L77 66 L64 83 L51 66 Z\" fill=\"#F2F4F8\" fill-opacity=\"0.14\" stroke=\"#F2F4F8\" stroke-width=\"5.5\" stroke-linejoin=\"miter\" stroke-miterlimit=\"3\"/\u003e\r\n\u003c/svg\u003e","mono-white/esp.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" fill=\"none\"\u003e\r\n  \u003c!-- AXIOS ESP (Colorless White Monochrome) --\u003e\r\n  \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#F2F4F8\"/\u003e\r\n  \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#F2F4F8\"/\u003e\r\n  \u003cpath fill-rule=\"evenodd\" d=\"M47 66 L64 53 L81 66 L64 79 Z M55 66 L64 59 L73 66 L64 73 Z\" fill=\"#F2F4F8\"/\u003e\r\n  \u003ccircle cx=\"64\" cy=\"66\" r=\"4\" fill=\"#F2F4F8\"/\u003e\r\n\u003c/svg\u003e","mono-white/limb-extender.svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" fill=\"none\"\u003e\r\n  \u003c!-- AXIOS Limb Extender (Colorless White Monochrome) --\u003e\r\n  \u003cpath d=\"M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z\" fill=\"#F2F4F8\"/\u003e\r\n  \u003cpath d=\"M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z\" fill=\"#F2F4F8\"/\u003e\r\n  \u003cpath d=\"M57 49 L64 38 L71 49 M57 83 L64 94 L71 83 M52 57 L46 66 L52 75 M76 57 L82 66 L76 75\" stroke=\"#94A3B8\" stroke-width=\"4\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" fill=\"none\"/\u003e\r\n  \u003cpath fill-rule=\"evenodd\" d=\"M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z\" fill=\"#F2F4F8\"/\u003e\r\n\u003c/svg\u003e"};
+    /* __AXIOS_SVG_MAP_END__ */
+
+    const COLORWAYS = [
+      {
+        id: "white-accent",
+        title: "01 // White Shell + Accent (Dark Surfaces)",
+        dir: "assets/logos/",
+        prefix: "",
+        defaultBg: "#090D16",
+        colors: ["#F2F4F8", "#F43F5E", "#22D3EE", "#A855F7"]
+      },
+      {
+        id: "dark-accent",
+        title: "02 // Dark Ink + Accent (Light Surfaces)",
+        dir: "assets/logos/dark-ink/",
+        prefix: "dark-ink/",
+        defaultBg: "#F1F5F9",
+        colors: ["#0F172A", "#E11D48", "#0891B2", "#9333EA"]
+      },
+      {
+        id: "mono-white",
+        title: "03 // Monochrome White (Dark Surfaces)",
+        dir: "assets/logos/mono-white/",
+        prefix: "mono-white/",
+        defaultBg: "#090D16",
+        colors: ["#F2F4F8", "#CBD5E1", "#F2F4F8", "#94A3B8"]
+      },
+      {
+        id: "mono-dark",
+        title: "04 // Monochrome Dark (Light Surfaces)",
+        dir: "assets/logos/mono-dark/",
+        prefix: "mono-dark/",
+        defaultBg: "#F1F5F9",
+        colors: ["#0F172A", "#475569", "#0F172A", "#64748B"]
+      }
+    ];
+
+    const EMBLEMS = [
+      { file: "axios.svg", label: "AXIOS", role: "Core Mark" },
+      { file: "limb-extender.svg", label: "Limb Extender", role: "Hitbox Module" },
+      { file: "esp.svg", label: "ESP", role: "Drawing Visuals" },
+      { file: "chams.svg", label: "Chams", role: "Highlight Pool" }
+    ];
+
+    const README_BANNERS = [
+      { file: "limb-extender-banner.svg", label: "LIMB EXTENDER" },
+      { file: "game-adapters-banner.svg", label: "GAME ADAPTERS" },
+      { file: "shared-libs-banner.svg", label: "SHARED LIBS" },
+      { file: "visuals-banner.svg", label: "VISUALS" },
+      { file: "manager-banner.svg", label: "MANAGER" }
+    ];
+
+    const TOKEN_GROUPS = [
+      {
+        title: "Dark Surface Palette (Primary)",
+        path: "assets/logos/ · banners/",
+        tokens: [
+          { hex: "#05070C", role: "Obsidian Ground" },
+          { hex: "#0A0E17", role: "Elevated Surface" },
+          { hex: "#F2F4F8", role: "Primary Shell" },
+          { hex: "#CBD5E1", role: "Diamond Core" },
+          { hex: "#F43F5E", role: "Limb Extender" },
+          { hex: "#22D3EE", role: "ESP Accent" },
+          { hex: "#A855F7", role: "Chams Accent" }
+        ]
+      },
+      {
+        title: "Light Surface Palette (Dark Ink)",
+        path: "assets/logos/dark-ink/",
+        tokens: [
+          { hex: "#F1F5F9", role: "Light Ground" },
+          { hex: "#0F172A", role: "Dark Ink Shell" },
+          { hex: "#475569", role: "Dark Ink Core" },
+          { hex: "#E11D48", role: "Limb Extender" },
+          { hex: "#0891B2", role: "ESP Accent" },
+          { hex: "#9333EA", role: "Chams Accent" }
+        ]
+      }
+    ];
+
+    let activeSurface = "auto";
+    let activeScale = 2;
+    let activeColorway = "white-accent";
+    let activeBannerMode = "dark";
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1500);
+    }
+
+    function parseViewBox(svgStr, fallbackW, fallbackH) {
+      if (!svgStr) return { w: fallbackW, h: fallbackH };
+      const m = svgStr.match(/viewBox\s*=\s*"([^"]+)"/i);
+      if (m) {
+        const parts = m[1].trim().split(/[\s,]+/).map(Number);
+        if (parts.length === 4 && parts[2] > 0 && parts[3] > 0) {
+          return { w: Math.round(parts[2]), h: Math.round(parts[3]) };
+        }
+      }
+      return { w: fallbackW, h: fallbackH };
+    }
+
+    async function getSvgText(relPath) {
+      const map = window.__AXIOS_SVG_MAP__ || {};
+      if (map[relPath]) return map[relPath];
+      const res = await fetch(relPath);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.text();
+    }
+
+    async function copyText(str) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(str);
+        return;
+      }
+      const ta = document.createElement("textarea");
+      ta.value = str;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (!ok) throw new Error("Clipboard copy blocked");
+    }
+
+    async function exportPng(relPath, outName, useNativeSize) {
+      const svgStr = await getSvgText(relPath);
+      const vb = parseViewBox(svgStr, 128, 128);
+      let targetW, targetH;
+
+      if (useNativeSize) {
+        targetW = vb.w;
+        targetH = vb.h;
+      } else if (vb.w === vb.h && vb.w <= 256) {
+        targetW = 512 * activeScale;
+        targetH = 512 * activeScale;
+      } else {
+        targetW = Math.round(vb.w * activeScale);
+        targetH = Math.round(vb.h * activeScale);
+      }
+
+      const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+      const svgUrl = URL.createObjectURL(blob);
+
+      try {
+        const img = await new Promise((resolve, reject) => {
+          const i = new Image();
+          i.onload = () => resolve(i);
+          i.onerror = () => reject(new Error("Failed to decode SVG blob"));
+          i.src = svgUrl;
+        });
+
+        const canvas = document.createElement("canvas");
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, targetW, targetH);
+
+        const pngBlob = await new Promise((resolve, reject) => {
+          canvas.toBlob(b => (b ? resolve(b) : reject(new Error("PNG encode failed"))), "image/png");
+        });
+        const pngUrl = URL.createObjectURL(pngBlob);
+        const a = document.createElement("a");
+        a.download = outName;
+        a.href = pngUrl;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(pngUrl), 1000);
+        showToast(`EXPORTED PNG // ${targetW}×${targetH}`);
+      } finally {
+        URL.revokeObjectURL(svgUrl);
+      }
+    }
+
+    function applySurfaceToStages() {
+      document.querySelectorAll(".surface[data-default-bg]").forEach(el => {
+        el.classList.remove("is-checker");
+        if (activeSurface === "checker") {
+          el.classList.add("is-checker");
+          el.style.removeProperty("--stage-bg");
+        } else if (activeSurface === "auto") {
+          el.style.setProperty("--stage-bg", el.dataset.defaultBg);
+        } else {
+          el.style.setProperty("--stage-bg", activeSurface);
+        }
+      });
+    }
+
+    function renderColorways() {
+      const mount = document.getElementById("colorwayMount");
+      mount.innerHTML = "";
+      const list = activeColorway === "all"
+        ? COLORWAYS
+        : COLORWAYS.filter(c => c.id === activeColorway);
+
+      list.forEach(cw => {
+        const lockupPath = `${cw.prefix}axios-lockup.svg`;
+        const lockupVb = parseViewBox((window.__AXIOS_SVG_MAP__ || {})[lockupPath], 436, 128);
+
+        const block = document.createElement("div");
+        block.className = "colorway-block";
+        block.innerHTML = `
+          <div class="colorway-bar">
+            <span class="colorway-name">${cw.title}</span>
+            <span class="colorway-path">${cw.dir}</span>
+          </div>
+          <div class="lockup-row">
+            <div class="lockup-stage surface" data-default-bg="${cw.defaultBg}">
+              <img src="${lockupPath}" alt="${cw.title} Lockup" />
+            </div>
+            <div class="lockup-rail">
+              <div class="banner-meta">
+                <div class="banner-name">HORIZONTAL LOCKUP</div>
+                <div class="banner-dims">${lockupVb.w}×${lockupVb.h} · ${lockupPath}</div>
+              </div>
+              <div class="act-group">
+                <button class="act-btn" data-copy="${lockupPath}">SVG</button>
+                <button class="act-btn" data-png="${lockupPath}" data-name="axios-${cw.id}-lockup.png">PNG</button>
+              </div>
+            </div>
+          </div>
+          <div class="emblem-grid"></div>
+        `;
+
+        const grid = block.querySelector(".emblem-grid");
+        EMBLEMS.forEach((item, idx) => {
+          const path = `${cw.prefix}${item.file}`;
+          const cell = document.createElement("div");
+          cell.className = "emblem-cell";
+          cell.innerHTML = `
+            <div class="emblem-stage surface" data-default-bg="${cw.defaultBg}">
+              <div class="emblem-hero"><img src="${path}" alt="${item.label}" /></div>
+              <div class="emblem-scales">
+                <span class="scale-sample" title="32px Avatar"><span class="avatar-ring"><img src="${path}" alt="" /></span>32px</span>
+                <span class="scale-sample" title="16px UI Icon"><span class="icon-frame"><img src="${path}" alt="" /></span>16px</span>
+              </div>
+            </div>
+            <div class="emblem-foot">
+              <div class="emblem-id">
+                <div class="emblem-title"><span class="swatch-dot" style="background:${cw.colors[idx]}"></span>${item.label}</div>
+                <div class="emblem-spec">128×128 · ${item.file}</div>
+              </div>
+              <div class="act-group">
+                <button class="act-btn" data-copy="${path}">SVG</button>
+                <button class="act-btn" data-png="${path}" data-name="axios-${cw.id}-${item.file.replace('.svg','')}.png">PNG</button>
+              </div>
+            </div>
+          `;
+          grid.appendChild(cell);
+        });
+
+        mount.appendChild(block);
+      });
+
+      applySurfaceToStages();
+    }
+
+    function renderBanners() {
+      const mount = document.getElementById("bannerMount");
+      mount.innerHTML = "";
+      const groups = [
+        { key: "dark", title: "Dark Surface README Banners", prefix: "banners/", defaultBg: "#090D16" },
+        { key: "light", title: "Light Surface README Banners (Dark Ink)", prefix: "dark-ink/banners/", defaultBg: "#F1F5F9" }
+      ].filter(g => activeBannerMode === "both" || activeBannerMode === g.key);
+
+      groups.forEach(g => {
+        const wrap = document.createElement("div");
+        wrap.className = "banner-list";
+        if (groups.length > 1) wrap.style.marginBottom = "20px";
+
+        const head = document.createElement("div");
+        head.className = "colorway-bar";
+        head.innerHTML = `<span class="colorway-name">${g.title}</span><span class="colorway-path">assets/logos/${g.prefix}</span>`;
+        wrap.appendChild(head);
+
+        README_BANNERS.forEach(b => {
+          const path = `${g.prefix}${b.file}`;
+          const vb = parseViewBox((window.__AXIOS_SVG_MAP__ || {})[path], 800, 128);
+          const row = document.createElement("div");
+          row.className = "banner-row";
+          row.innerHTML = `
+            <div class="banner-stage surface" data-default-bg="${g.defaultBg}">
+              <img src="${path}" alt="${b.label}" />
+            </div>
+            <div class="banner-rail">
+              <div class="banner-meta">
+                <div class="banner-name">${b.label}</div>
+                <div class="banner-dims">${vb.w}×${vb.h} · ${b.file}</div>
+              </div>
+              <div class="act-group">
+                <button class="act-btn" data-copy="${path}">SVG</button>
+                <button class="act-btn" data-png="${path}" data-name="axios-${g.key}-${b.file.replace('.svg','')}.png">PNG</button>
+              </div>
+            </div>
+          `;
+          wrap.appendChild(row);
+        });
+
+        mount.appendChild(wrap);
+      });
+
+      applySurfaceToStages();
+    }
+
+    function renderTokens() {
+      const mount = document.getElementById("tokenMount");
+      mount.innerHTML = "";
+      TOKEN_GROUPS.forEach(grp => {
+        const box = document.createElement("div");
+        box.className = "token-group";
+        box.innerHTML = `
+          <div class="colorway-bar">
+            <span class="colorway-name">${grp.title}</span>
+            <span class="colorway-path">${grp.path}</span>
+          </div>
+          <div class="token-row"></div>
+        `;
+        const row = box.querySelector(".token-row");
+        grp.tokens.forEach(t => {
+          const btn = document.createElement("button");
+          btn.className = "token-cell";
+          btn.dataset.hex = t.hex;
+          btn.innerHTML = `
+            <span class="token-chip" style="background:${t.hex}"></span>
+            <span class="token-info">
+              <div class="token-hex">${t.hex}</div>
+              <div class="token-role">${t.role}</div>
+            </span>
+          `;
+          row.appendChild(btn);
+        });
+        mount.appendChild(box);
+      });
+    }
+
+    // Event Wiring
+    document.getElementById("surfaceControls").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-surface]");
+      if (!btn) return;
+      activeSurface = btn.dataset.surface;
+      document.querySelectorAll("#surfaceControls .ctrl-btn").forEach(b => b.classList.toggle("active", b === btn));
+      applySurfaceToStages();
+    });
+
+    document.getElementById("scaleControls").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-scale]");
+      if (!btn) return;
+      activeScale = Number(btn.dataset.scale) || 2;
+      document.querySelectorAll("#scaleControls .ctrl-btn").forEach(b => b.classList.toggle("active", b === btn));
+      showToast(`PNG SCALE // ${activeScale}x (${512 * activeScale}px)`);
+    });
+
+    document.getElementById("colorwayTabs").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-cw]");
+      if (!btn) return;
+      activeColorway = btn.dataset.cw;
+      document.querySelectorAll("#colorwayTabs .ctrl-btn").forEach(b => b.classList.toggle("active", b === btn));
+      renderColorways();
+    });
+
+    document.getElementById("bannerTabs").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-bmode]");
+      if (!btn) return;
+      activeBannerMode = btn.dataset.bmode;
+      document.querySelectorAll("#bannerTabs .ctrl-btn").forEach(b => b.classList.toggle("active", b === btn));
+      renderBanners();
+    });
+
+    document.addEventListener("click", async e => {
+      const guideBtn = e.target.closest("button[data-toggle-guides]");
+      if (guideBtn) {
+        const vp = document.getElementById(guideBtn.dataset.toggleGuides);
+        if (vp) {
+          const on = vp.classList.toggle("show-guides");
+          guideBtn.classList.toggle("active", on);
+        }
+        return;
+      }
+
+      const hexBtn = e.target.closest("button[data-hex]");
+      if (hexBtn) {
+        try {
+          await copyText(hexBtn.dataset.hex);
+          showToast(`COPIED HEX // ${hexBtn.dataset.hex}`);
+        } catch (err) {
+          showToast(`COPY FAILED // ${err.message}`);
+        }
+        return;
+      }
+
+      const copyBtn = e.target.closest("button[data-copy]");
+      if (copyBtn) {
+        const path = copyBtn.dataset.copy;
+        try {
+          const svg = await getSvgText(path);
+          await copyText(svg);
+          showToast(`COPIED SVG // ${path}`);
+        } catch (err) {
+          showToast(`COPY FAILED // ${err.message}`);
+        }
+        return;
+      }
+
+      const pngBtn = e.target.closest("button[data-png]");
+      if (pngBtn) {
+        try {
+          await exportPng(pngBtn.dataset.png, pngBtn.dataset.name, pngBtn.dataset.native === "1");
+        } catch (err) {
+          showToast(`EXPORT FAILED // ${err.message}`);
+        }
+      }
+    });
+
+    // Boot
+    const embeddedCount = Object.keys(window.__AXIOS_SVG_MAP__ || {}).length;
+    if (embeddedCount > 0) {
+      document.getElementById("statSvgCount").textContent = String(embeddedCount);
+    }
+    renderColorways();
+    renderBanners();
+    renderTokens();
+  </script>
+</body>
+</html>

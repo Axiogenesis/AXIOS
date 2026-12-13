@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" fill="none">
+  <defs>
+    <!-- Base obsidian radial vignette -->
+    <radialGradient id="bgGrad" cx="50%" cy="46%" r="72%" fx="50%" fy="44%">
+      <stop offset="0%" stop-color="#111726"/>
+      <stop offset="52%" stop-color="#0A0E17"/>
+      <stop offset="100%" stop-color="#05070C"/>
+    </radialGradient>
+
+    <!-- Ambient brand glows (Rose / Cyan / Violet) -->
+    <radialGradient id="glowRose" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#F43F5E" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.17"/>
+      <stop offset="55%" stop-color="#22D3EE" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowViolet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#A855F7" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Center lockup drop glow -->
+    <filter id="logoGlow" x="-20%" y="-30%" width="140%" height="160%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.85  0 0 0 0 0.92  0 0 0 0 1  0 0 0 0.22 0" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Tri-accent divider gradient -->
+    <linearGradient id="ruleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F2F4F8" stop-opacity="0"/>
+      <stop offset="16%" stop-color="#F43F5E" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.95"/>
+      <stop offset="84%" stop-color="#A855F7" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#F2F4F8" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Precision grid pattern -->
+    <pattern id="gridMinor" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94A3B8" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <pattern id="gridMajor" width="160" height="160" patternUnits="userSpaceOnUse">
+      <rect width="160" height="160" fill="url(#gridMinor)"/>
+      <path d="M 160 0 L 0 0 0 160" fill="none" stroke="#94A3B8" stroke-opacity="0.09" stroke-width="1"/>
+    </pattern>
+
+    <radialGradient id="gridFade" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="68%" stop-color="#FFFFFF" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    </radialGradient>
+    <mask id="gridMask">
+      <rect width="1280" height="640" fill="url(#gridFade)"/>
+    </mask>
+  </defs>
+
+  <!-- 1. Background -->
+  <rect width="1280" height="640" fill="url(#bgGrad)"/>
+
+  <!-- 2. Ambient color washes -->
+  <ellipse cx="360" cy="310" rx="360" ry="210" fill="url(#glowRose)"/>
+  <ellipse cx="640" cy="270" rx="420" ry="220" fill="url(#glowCyan)"/>
+  <ellipse cx="930" cy="320" rx="360" ry="210" fill="url(#glowViolet)"/>
+
+  <!-- 3. Masked precision grid -->
+  <rect width="1280" height="640" fill="url(#gridMajor)" mask="url(#gridMask)"/>
+
+  <!-- 4. Diagonal shell facet lines -->
+  <g stroke="#CBD5E1" stroke-opacity="0.06" stroke-width="1.25">
+    <line x1="90" y1="0" x2="310" y2="640"/>
+    <line x1="185" y1="0" x2="405" y2="640"/>
+    <line x1="1190" y1="0" x2="970" y2="640"/>
+    <line x1="1095" y1="0" x2="875" y2="640"/>
+  </g>
+
+  <!-- 5. Low-opacity background emblem watermark -->
+  <g transform="translate(365, 22) scale(4.3)" opacity="0.03">
+    <path d="M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z" fill="#F2F4F8"/>
+    <path d="M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z" fill="#F2F4F8"/>
+    <path fill-rule="evenodd" d="M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z" fill="#CBD5E1"/>
+  </g>
+
+  <!-- 6. Safe-margin HUD corner brackets (margin: 64px X, 54px Y) -->
+  <g stroke="#CBD5E1" stroke-opacity="0.28" stroke-width="2" fill="none">
+    <path d="M 64 82 L 64 54 L 92 54"/>
+    <path d="M 1216 82 L 1216 54 L 1188 54"/>
+    <path d="M 64 558 L 64 586 L 92 586"/>
+    <path d="M 1216 558 L 1216 586 L 1188 586"/>
+  </g>
+
+  <!-- 7. Top repository metadata bar -->
+  <g font-family="'Segoe UI', 'Consolas', monospace" font-size="13" font-weight="600" letter-spacing="3.2">
+    <text x="108" y="76" fill="#94A3B8" fill-opacity="0.72">AXIOGENESIS / AXIOS</text>
+    <text x="1172" y="76" text-anchor="end" fill="#94A3B8" fill-opacity="0.65">MODULAR LUAU TOOLKIT</text>
+  </g>
+
+  <!-- 8. HERO: Exact AXIOS Vector Lockup (Syncopate Bold 700 Outlines) -->
+  <g transform="translate(217.8, 110) scale(1.95)" filter="url(#logoGlow)">
+    <g transform="translate(8, 6) scale(0.9)">
+      <path d="M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z" fill="#F2F4F8"/>
+      <path d="M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z" fill="#F2F4F8"/>
+      <path fill-rule="evenodd" d="M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z" fill="#CBD5E1"/>
+    </g>
+    <g fill="#F2F4F8" fill-rule="evenodd">
+      <!-- A -->
+      <path d="M176.4 76.4 L154.1 76.4 L150.3 84.0 L138.3 84.0 L159.2 44.0 L171.3 44.0 L192.2 84.0 L180.2 84.0 Z M158.0 68.6 L172.6 68.6 L165.3 53.9 Z"/>
+      <!-- X -->
+      <path d="M234.2 63.5 L253.2 84.0 L240.2 84.0 L227.7 70.5 L215.3 84.0 L202.3 84.0 L221.3 63.5 L203.3 44.0 L216.2 44.0 L227.7 56.5 L239.3 44.0 L252.2 44.0 Z"/>
+      <!-- I -->
+      <path d="M269.3 84.0 L269.3 44.0 L280.1 44.0 L280.1 84.0 Z"/>
+      <!-- O -->
+      <path d="M353.4 64.0 Q353.4 69.2 351.5 73.1 Q349.6 77.1 346.0 79.7 Q342.5 82.4 337.5 83.7 Q332.5 85.1 326.2 85.1 Q320.0 85.1 314.9 83.7 Q309.9 82.4 306.3 79.7 Q302.8 77.1 300.8 73.1 Q298.9 69.2 298.9 64.0 Q298.9 58.9 300.8 54.9 Q302.8 51.0 306.3 48.3 Q309.9 45.7 314.9 44.3 Q320.0 43.0 326.2 43.0 Q332.5 43.0 337.5 44.3 Q342.5 45.7 346.0 48.3 Q349.6 51.0 351.5 54.9 Q353.4 58.9 353.4 64.0 Z M342.4 64.0 Q342.4 61.8 341.7 59.6 Q341.0 57.3 339.2 55.6 Q337.4 53.8 334.2 52.7 Q331.1 51.6 326.2 51.6 Q323.0 51.6 320.5 52.1 Q318.0 52.6 316.2 53.5 Q314.4 54.4 313.2 55.6 Q312.0 56.8 311.2 58.2 Q310.5 59.6 310.2 61.1 Q309.9 62.6 309.9 64.0 Q309.9 65.5 310.2 67.0 Q310.5 68.5 311.2 69.9 Q312.0 71.3 313.2 72.5 Q314.4 73.7 316.2 74.6 Q318.0 75.5 320.5 76.0 Q323.0 76.5 326.2 76.5 Q331.1 76.5 334.2 75.4 Q337.4 74.3 339.2 72.5 Q341.0 70.7 341.7 68.5 Q342.4 66.3 342.4 64.0 Z"/>
+      <!-- S -->
+      <path d="M409.1 55.3 Q407.9 54.7 406.1 54.0 Q404.2 53.3 401.8 52.7 Q399.5 52.1 396.7 51.6 Q393.9 51.2 391.0 51.2 Q388.7 51.2 387.1 51.4 Q385.4 51.5 384.3 51.7 Q383.2 52.0 382.5 52.3 Q381.9 52.6 381.5 52.9 Q381.2 53.2 381.1 53.5 Q381.0 53.9 381.0 54.1 Q381.0 55.0 381.8 55.7 Q382.7 56.3 384.2 56.8 Q385.7 57.3 387.7 57.8 Q389.7 58.2 392.0 58.7 Q394.3 59.2 396.7 59.8 Q399.1 60.3 401.3 61.1 Q403.6 61.8 405.6 62.9 Q407.6 63.9 409.1 65.2 Q410.6 66.5 411.5 68.3 Q412.4 70.0 412.4 72.3 Q412.4 75.1 411.4 77.2 Q410.3 79.3 408.6 80.7 Q406.9 82.1 404.7 83.0 Q402.4 83.9 400.0 84.3 Q397.5 84.8 395.0 84.9 Q392.5 85.1 390.2 85.1 Q384.3 85.1 379.2 84.1 Q374.2 83.1 370.3 81.7 L370.3 72.1 Q374.3 74.3 379.4 75.6 Q384.5 76.8 390.3 76.8 Q393.8 76.8 395.9 76.5 Q398.1 76.1 399.3 75.5 Q400.6 75.0 401.0 74.3 Q401.4 73.6 401.4 73.0 Q401.4 72.1 400.6 71.4 Q399.7 70.6 398.2 70.1 Q396.6 69.6 394.6 69.1 Q392.6 68.7 390.4 68.2 Q388.1 67.8 385.7 67.2 Q383.3 66.7 381.1 66.0 Q378.8 65.3 376.8 64.3 Q374.8 63.4 373.3 62.1 Q371.8 60.8 370.9 59.1 Q370.0 57.4 370.0 55.1 Q370.0 52.5 371.0 50.6 Q371.9 48.7 373.5 47.3 Q375.1 46.0 377.2 45.1 Q379.2 44.3 381.5 43.8 Q383.8 43.3 386.2 43.2 Q388.6 43.0 390.7 43.0 Q393.0 43.0 395.5 43.2 Q397.9 43.4 400.3 43.9 Q402.7 44.3 404.9 44.8 Q407.2 45.4 409.1 46.0 Z"/>
+    </g>
+  </g>
+
+  <!-- 9. Brand tagline + tri-accent divider hairline -->
+  <text x="640" y="356" text-anchor="middle" fill="#F2F4F8" fill-opacity="0.88" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="18" font-weight="600" letter-spacing="8.5">OVERENGINEERED ON PURPOSE.</text>
+  <rect x="196" y="384" width="888" height="2" fill="url(#ruleGrad)"/>
+
+  <!-- 10. Three module feature cards (Limb Extender / ESP / Chams) -->
+  <!-- Card 1: LIMB EXTENDER -->
+  <g transform="translate(196, 420)">
+    <rect width="280" height="92" rx="10" fill="#0F1523" fill-opacity="0.78" stroke="#F43F5E" stroke-opacity="0.28" stroke-width="1.25"/>
+    <rect x="0" y="20" width="3" height="52" rx="1.5" fill="#F43F5E"/>
+    <g transform="translate(18, 22) scale(0.38)">
+      <path d="M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z" fill="#F2F4F8"/>
+      <path d="M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z" fill="#F2F4F8"/>
+      <path d="M57 49 L64 38 L71 49 M57 83 L64 94 L71 83 M52 57 L46 66 L52 75 M76 57 L82 66 L76 75" stroke="#F43F5E" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" fill="none"/>
+      <path fill-rule="evenodd" d="M64 49 L77 66 L64 83 L51 66 Z M64 57 L70 66 L64 75 L58 66 Z" fill="#CBD5E1"/>
+    </g>
+    <text x="80" y="42" fill="#F2F4F8" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="2.2">LIMB EXTENDER</text>
+    <text x="80" y="65" fill="#94A3B8" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="12.5" letter-spacing="0.4">Hitbox &amp; game adapters</text>
+  </g>
+
+  <!-- Card 2: ESP -->
+  <g transform="translate(500, 420)">
+    <rect width="280" height="92" rx="10" fill="#0F1523" fill-opacity="0.78" stroke="#22D3EE" stroke-opacity="0.28" stroke-width="1.25"/>
+    <rect x="0" y="20" width="3" height="52" rx="1.5" fill="#22D3EE"/>
+    <g transform="translate(18, 22) scale(0.38)">
+      <path d="M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z" fill="#F2F4F8"/>
+      <path d="M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z" fill="#F2F4F8"/>
+      <path fill-rule="evenodd" d="M47 66 L64 53 L81 66 L64 79 Z M55 66 L64 59 L73 66 L64 73 Z" fill="#22D3EE"/>
+      <circle cx="64" cy="66" r="4" fill="#22D3EE"/>
+    </g>
+    <text x="80" y="42" fill="#F2F4F8" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="2.6">ESP</text>
+    <text x="80" y="65" fill="#94A3B8" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="12.5" letter-spacing="0.4">2D/3D overlays, LOD &amp; ray</text>
+  </g>
+
+  <!-- Card 3: CHAMS -->
+  <g transform="translate(804, 420)">
+    <rect width="280" height="92" rx="10" fill="#0F1523" fill-opacity="0.78" stroke="#A855F7" stroke-opacity="0.28" stroke-width="1.25"/>
+    <rect x="0" y="20" width="3" height="52" rx="1.5" fill="#A855F7"/>
+    <g transform="translate(18, 22) scale(0.38)">
+      <path d="M58 14 L14 78 L34 112 L52 84 L38 66 L58 38 Z" fill="#A855F7" fill-opacity="0.18" stroke="#A855F7" stroke-width="5.5" stroke-linejoin="miter" stroke-miterlimit="3"/>
+      <path d="M70 14 L114 78 L94 112 L76 84 L90 66 L70 38 Z" fill="#A855F7" fill-opacity="0.18" stroke="#A855F7" stroke-width="5.5" stroke-linejoin="miter" stroke-miterlimit="3"/>
+      <path d="M64 49 L77 66 L64 83 L51 66 Z" fill="#A855F7" fill-opacity="0.18" stroke="#A855F7" stroke-width="5.5" stroke-linejoin="miter" stroke-miterlimit="3"/>
+    </g>
+    <text x="80" y="42" fill="#F2F4F8" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="2.6">CHAMS</text>
+    <text x="80" y="65" fill="#94A3B8" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="12.5" letter-spacing="0.4">Priority Highlight pool</text>
+  </g>
+</svg>
