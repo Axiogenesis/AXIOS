@@ -617,37 +617,38 @@ Far,aw,aw.ESP_FAR_FLAGS)return ax end function av:_buildChamsConfig()local aw=
 self._settings return{FillColor=aw.CHAMS_FILL_COLOR,OutlineColor=aw.
 CHAMS_OUTLINE_COLOR,FillTransparency=aw.CHAMS_FILL_TRANSPARENCY,
 OutlineTransparency=aw.CHAMS_OUTLINE_TRANSPARENCY,DepthMode=aw.
-CHAMS_ALWAYS_ON_TOP and'AlwaysOnTop'or'Occluded'}end function av:
-_buildManagerConfig()local aw=self._settings local ax={ON_CHARACTER_ADDED=
-function(ax,ay,az,aA)self:_onTargetAdded(ax,ay,az,aA)end,ON_CHARACTER_REMOVING=
-function(ax,ay)self:_onTargetRemoved(ay)end,ON_NPC_ADDED=function(ax,ay,az)self:
-_onTargetAdded(nil,ax,ay,az)end,ON_NPC_REMOVING=function(ax)self:
-_onTargetRemoved(ax)end,ON_LIMB_READY=function(ax,ay,az)self:_applyLimbs(ax,ay,
-az)end,ON_LIMB_LOST=function(ax,ay,az)self:_removeLimbs(ax,ay,az)end,
-ON_TARGET_REVIVED=function(ax,ay,az,aA)self:_onTargetRevived(ax,ay,az,aA)end}for
-ay,az in ae do if az.manager then ax[az.manager]=aw[ay]end end return ax end
-function av:_syncDirectoriesFromManager()local aw=self._manager:GetDirectories()
-if type(aw)=='table'then self._settings.NPC_DIRECTORIES=table.clone(aw)end end
-function av.new(aw)local ax=beginElevated()local ay=(g._createEpoch or 0)+1 g.
-_createEpoch=ay terminateExisting()local az=mergeSettings(aw)local aA=
-prefetchRemoteModules()if ax==nil then ax=beginElevated()end if g._createEpoch~=
-ay then endElevated(ax)return false end local aB=ensureBundledModule('MANAGER')
-if g._createEpoch~=ay or not aB or not aB.Manager then endElevated(ax)return
-false end terminateExisting()local aC={}g.playerCache=aC g.targetLimbName=az.
-TARGET_LIMB local aD local aE=setmetatable({_settings=az,_limbSizeVec=
-resolveSizeVector(az.LIMB_SIZE),_dynamicInterval=resolveUpdateInterval(az.
-DYNAMIC_SCALE_UPDATE_RATE),_playerCache=aC,_trackedTargets={},_targetAnchors={},
-_targetHumanoids={},_cacheCount=0,_cacheList={},_cacheIndex={},_manager=nil,
-_managerModule=aB,_conns=aB.ConnectionManager.new(),_ESP=nil,_espConfigCache=nil
-,_CHAMS=nil,_chamsActive=false,_cachedChamsConfig=nil,_originProviderFn=nil,
-_running=false,_destroyed=false,_runId=0,_dirtyCosmetic=false,_dirtyESP=false,
-_dirtyCHAMS=false,_suppressOnLimbLost=false,_dirtyFlushAt=0,_cosmeticCursor=0,
-_nextChamsBudgetAt=0,_nextManagerStepAt=0,_pendingReenables={},_hbActive=false,
-_wakeHeartbeatFn=nil,_gameScriptFetched=false,_fetchingGameScript=false,
-_runningCustomSetup=false,_customSetup=nil,_customCleanup=nil,_customDestroy=nil
-,_customHitboxMode=false,_customHitboxSync=nil,_nextDynamicUpdate=0,_scaleCursor
-=1,_espRetryConns={},_customLocalChar=nil,_sampleChar=nil,_fallbackRefBindable=
-nil,ReferenceCharacterChanged=nil,_localChar=nil,_localHRP=nil,_chamsSourceKey=
+CHAMS_ALWAYS_ON_TOP and Enum.HighlightDepthMode.AlwaysOnTop or Enum.
+HighlightDepthMode.Occluded}end function av:_buildManagerConfig()local aw=self.
+_settings local ax={ON_CHARACTER_ADDED=function(ax,ay,az,aA)self:_onTargetAdded(
+ax,ay,az,aA)end,ON_CHARACTER_REMOVING=function(ax,ay)self:_onTargetRemoved(ay)
+end,ON_NPC_ADDED=function(ax,ay,az)self:_onTargetAdded(nil,ax,ay,az)end,
+ON_NPC_REMOVING=function(ax)self:_onTargetRemoved(ax)end,ON_LIMB_READY=function(
+ax,ay,az)self:_applyLimbs(ax,ay,az)end,ON_LIMB_LOST=function(ax,ay,az)self:
+_removeLimbs(ax,ay,az)end,ON_TARGET_REVIVED=function(ax,ay,az,aA)self:
+_onTargetRevived(ax,ay,az,aA)end}for ay,az in ae do if az.manager then ax[az.
+manager]=aw[ay]end end return ax end function av:_syncDirectoriesFromManager()
+local aw=self._manager:GetDirectories()if type(aw)=='table'then self._settings.
+NPC_DIRECTORIES=table.clone(aw)end end function av.new(aw)local ax=
+beginElevated()local ay=(g._createEpoch or 0)+1 g._createEpoch=ay
+terminateExisting()local az=mergeSettings(aw)local aA=prefetchRemoteModules()if
+ax==nil then ax=beginElevated()end if g._createEpoch~=ay then endElevated(ax)
+return false end local aB=ensureBundledModule('MANAGER')if g._createEpoch~=ay or
+not aB or not aB.Manager then endElevated(ax)return false end terminateExisting(
+)local aC={}g.playerCache=aC g.targetLimbName=az.TARGET_LIMB local aD local aE=
+setmetatable({_settings=az,_limbSizeVec=resolveSizeVector(az.LIMB_SIZE),
+_dynamicInterval=resolveUpdateInterval(az.DYNAMIC_SCALE_UPDATE_RATE),
+_playerCache=aC,_trackedTargets={},_targetAnchors={},_targetHumanoids={},
+_cacheCount=0,_cacheList={},_cacheIndex={},_manager=nil,_managerModule=aB,_conns
+=aB.ConnectionManager.new(),_ESP=nil,_espConfigCache=nil,_CHAMS=nil,_chamsActive
+=false,_cachedChamsConfig=nil,_originProviderFn=nil,_running=false,_destroyed=
+false,_runId=0,_dirtyCosmetic=false,_dirtyESP=false,_dirtyCHAMS=false,
+_suppressOnLimbLost=false,_dirtyFlushAt=0,_cosmeticCursor=0,_nextChamsBudgetAt=0
+,_nextManagerStepAt=0,_pendingReenables={},_hbActive=false,_wakeHeartbeatFn=nil,
+_gameScriptFetched=false,_fetchingGameScript=false,_runningCustomSetup=false,
+_customSetup=nil,_customCleanup=nil,_customDestroy=nil,_customHitboxMode=false,
+_customHitboxSync=nil,_nextDynamicUpdate=0,_scaleCursor=1,_espRetryConns={},
+_customLocalChar=nil,_sampleChar=nil,_fallbackRefBindable=nil,
+ReferenceCharacterChanged=nil,_localChar=nil,_localHRP=nil,_chamsSourceKey=
 nextChamsSourceKey(),_defaultTextResolver=nil,_terminateFn=nil},av)aE.
 _defaultTextResolver=function(aF)return aE:_resolveTargetLabel(aF)end aE.
 _originProviderFn=function()return aE:_getLocalPosition()end aE._wakeHeartbeatFn

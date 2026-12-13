@@ -9,7 +9,7 @@ GetService('Workspace'))local h={}local i=240 local j=64 local k=0.15 local l=
 VERSION='2.5.0'h.MAX_ACTIVE_HIGHLIGHTS=i h.Defaults={FillColor=Color3.fromRGB(
 255,255,0),OutlineColor=Color3.new(1,1,1),FillTransparency=0.5,
 OutlineTransparency=0.5}local p local q={}local r={}local s=0 local t={}local u=
-0 local v=setmetatable({},{__mode='ks'})local w=0 local x=0 local y=0 local z
+0 local v=setmetatable({},{__mode='k'})local w=0 local x=0 local y=0 local z
 local A=false local B local C=-1 local D local E={}local F={}local G={}local H={
 }local I={}local J={}local K=0 local function getOrCreatePlayerGuiContainer()
 local L=f.LocalPlayer local M=L and L:FindFirstChildOfClass('PlayerGui')if not M
@@ -17,12 +17,15 @@ then return nil end local N=M:FindFirstChild('_ChamsContainer')if N and N:IsA(
 'ScreenGui')then N.ResetOnSpawn=false return N end local O,P=pcall(function()
 local O=Instance.new('ScreenGui')O.Name='_ChamsContainer'O.ResetOnSpawn=false O.
 IgnoreGuiInset=true O.Parent=M return O end)if O and P and P.Parent==M then
-return P end return M end local function getHighlightContainer()if p then if p==
-e or p.Parent~=nil then return p end end if b then local L,M=pcall(b)if L and
-typeof(M)=='Instance'then p=M return M end end p=e return e end local function
-sameInstance(L,M)if L==M then return true end if L==nil or M==nil then return
-false end if c then local N,O=pcall(c,L,M)if N then return O==true end end
-return false end local function didParentTo(L,M)local N=L.Parent if N==nil then
+return P end return M end local function sameInstance(L,M)if L==M then return
+true end if L==nil or M==nil then return false end if c then local N,O=pcall(c,L
+,M)if N then return O==true end end return false end local function
+isRenderableCoreContainer(L)if typeof(L)~='Instance'then return false end if
+sameInstance(L,e)then return true end local M,N=pcall(L.IsDescendantOf,L,e)
+return M and N==true end local function getHighlightContainer()if p then if
+isRenderableCoreContainer(p)then return p end p=nil end if b then local L,M=
+pcall(b)if L and isRenderableCoreContainer(M)then p=M return M end end p=e
+return e end local function didParentTo(L,M)local N=L.Parent if N==nil then
 return false end if sameInstance(N,M)then return true end if not c and N.
 ClassName==M.ClassName and N.Name==M.Name then return true end return false end
 local function parentHighlightSafe(L)local M=getHighlightContainer()local N=
