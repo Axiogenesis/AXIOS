@@ -130,7 +130,15 @@ local NON_HRP_ROOT_PRIORITY    = -127
 local DIST_MAX_PAD             = 5
 local DIST_MIN_FACTOR          = 0.1
 local MIN_LIMB_AXIS            = 0.05
-local CONN_RECHECK_INTERVAL    = 1.0
+local REENABLE_DELAY_SEC       = 0.15
+local REENABLE_MIN_FRAMES      = 3
+
+local SIZE_DERIVED_PROPS = {
+	"Mass",
+	"AssemblyMass",
+	"CenterOfMass",
+	"AssemblyCenterOfMass",
+}
 
 local READ_SPECIAL_COM      = 3
 
@@ -544,19 +552,14 @@ local function getRealPropSig(entry, limb, prop)
 	return sig
 end
 
-local function suppressSignalConnections(realSignal, disabledConns, disabledSet, emptyAt, now)
+local function suppressSignalConnections(realSignal, disabledConns, disabledSet)
 	if not realSignal then return end
-	if emptyAt and emptyAt[realSignal] and (now - emptyAt[realSignal]) < CONN_RECHECK_INTERVAL then
-		return
-	end
 	local conns = getconnections(realSignal)
-	local foundExternal = false
 	for i = 1, #conns do
 		local conn = conns[i]
 		if conn.ForeignState ~= true and conn.LuaConnection ~= false then
 			local fn = conn.Function
 			if not (fn and ownWatchCallbacks[fn]) then
-				foundExternal = true
 				if conn.Enabled then
 					pcall(conn.Disable, conn)
 					if conn.Enabled then
@@ -568,9 +571,6 @@ local function suppressSignalConnections(realSignal, disabledConns, disabledSet,
 				end
 			end
 		end
-	end
-	if emptyAt then
-		emptyAt[realSignal] = foundExternal and nil or now
 	end
 end
 
@@ -586,21 +586,28 @@ local function beginSuppressedWrite(entry, limb, propName)
 		disabledSet = setmetatable({}, { __mode = "k" })
 		entry._disabledConnSet = disabledSet
 	end
-	local emptyAt = entry._connEmptyAt
-	if not emptyAt then
-		emptyAt = setmetatable({}, { __mode = "k" })
-		entry._connEmptyAt = emptyAt
+	if not entry._realChangedSig then
+		entry._internalWrite = true
+		entry._realChangedSig = limb.Changed
+		entry._internalWrite = false
 	end
-	local now = os.clock()
 
-	suppressSignalConnections(entry._realChangedSig, disabledConns, disabledSet, emptyAt, now)
+	suppressSignalConnections(entry._realChangedSig, disabledConns, disabledSet)
 	if not propName then
 		for i = 1, #SWEPT_BLOCKED_PROPS do
-			suppressSignalConnections(getRealPropSig(entry, limb, SWEPT_BLOCKED_PROPS[i]), disabledConns, disabledSet, emptyAt, now)
+			suppressSignalConnections(getRealPropSig(entry, limb, SWEPT_BLOCKED_PROPS[i]), disabledConns, disabledSet)
+		end
+		for i = 1, #SIZE_DERIVED_PROPS do
+			suppressSignalConnections(getRealPropSig(entry, limb, SIZE_DERIVED_PROPS[i]), disabledConns, disabledSet)
 		end
 	elseif spoofWriteKeys[propName] then
 		local canon = PROP_ALIASES[propName] or propName
-		suppressSignalConnections(getRealPropSig(entry, limb, canon), disabledConns, disabledSet, emptyAt, now)
+		suppressSignalConnections(getRealPropSig(entry, limb, canon), disabledConns, disabledSet)
+		if canon == "Size" then
+			for i = 1, #SIZE_DERIVED_PROPS do
+				suppressSignalConnections(getRealPropSig(entry, limb, SIZE_DERIVED_PROPS[i]), disabledConns, disabledSet)
+			end
+		end
 	end
 end
 
@@ -683,7 +690,43 @@ local function restoreEntryRawProps(entry, limb)
 	runSuppressedMultiWrite(entry, limb, rawRestoreBody)
 end
 
-local function reenableDisabledConns(disabledConns)
+local function adoptPendingReenables(pendingReenables, limb, entry)
+	if not (pendingReenables and limb and entry) then return end
+	local n = #pendingReenables
+	if n == 0 then return end
+	local disabledConns = entry._disabledConns
+	local disabledSet   = entry._disabledConnSet
+	local i = 1
+	while i <= n do
+		local item = pendingReenables[i]
+		if item.limb == limb then
+			pendingReenables[i] = pendingReenables[n]
+			pendingReenables[n] = nil
+			n = n - 1
+			if not disabledConns then
+				disabledConns = {}
+				entry._disabledConns = disabledConns
+			end
+			if not disabledSet then
+				disabledSet = setmetatable({}, { __mode = "k" })
+				entry._disabledConnSet = disabledSet
+			end
+			local conns = item.conns
+			for j = 1, #conns do
+				local c = conns[j]
+				if not disabledSet[c] then
+					disabledSet[c] = true
+					disabledConns[#disabledConns + 1] = c
+				end
+			end
+		else
+			i = i + 1
+		end
+	end
+end
+
+local function reenableDisabledConns(disabledConns, limb)
+	if limb and limbBlocked[limb] then return end
 	local prevId = beginElevated()
 	for i = 1, #disabledConns do
 		pcall(disabledConns[i].Enable, disabledConns[i])
@@ -695,15 +738,19 @@ local function flushReenableBatches(batches)
 	if not batches or #batches == 0 then return end
 	local prevId = beginElevated()
 	for i = 1, #batches do
-		local conns = batches[i].conns
-		for j = 1, #conns do
-			pcall(conns[j].Enable, conns[j])
+		local item = batches[i]
+		if not (item.limb and limbBlocked[item.limb]) then
+			local conns = item.conns
+			for j = 1, #conns do
+				pcall(conns[j].Enable, conns[j])
+			end
 		end
 	end
 	endElevated(prevId)
 end
 
-local function detachEntrySignals(entry, limbAlive, pendingReenables)
+local function detachEntrySignals(entry, limbAlive, pendingReenables, targetLimb)
+	local limb = targetLimb or entry.Limb
 	entry._realChangedSig  = nil
 	entry._realPropSigs    = nil
 	entry._connEmptyAt     = nil
@@ -714,15 +761,17 @@ local function detachEntrySignals(entry, limbAlive, pendingReenables)
 	if disabledConns and #disabledConns > 0 and limbAlive then
 		if pendingReenables then
 			pendingReenables[#pendingReenables + 1] = {
-				conns = disabledConns,
-				dueAt = os.clock() + 0.05,
+				limb       = limb,
+				conns      = disabledConns,
+				dueAt      = os.clock() + REENABLE_DELAY_SEC,
+				framesLeft = REENABLE_MIN_FRAMES,
 			}
 			return true
 		elseif task.delay then
-			task.delay(0.05, reenableDisabledConns, disabledConns)
+			task.delay(REENABLE_DELAY_SEC, reenableDisabledConns, disabledConns, limb)
 		else
 			task.defer(function()
-				task.defer(reenableDisabledConns, disabledConns)
+				task.defer(reenableDisabledConns, disabledConns, limb)
 			end)
 		end
 	end
@@ -839,7 +888,12 @@ limbData._writeSpoof = hideStackFn(function(limb, data, clean, value, orig)
 		local oldVol = prevVal.X * prevVal.Y * prevVal.Z
 		local newVol = value.X * value.Y * value.Z
 		if oldVol > 0 and newVol > 0 then
-			data.OriginalMass = data.OriginalMass * (newVol / oldVol)
+			local oldMass = data.OriginalMass
+			local newMass = oldMass * (newVol / oldVol)
+			data.OriginalMass = newMass
+			if type(data.OriginalAssemblyMass) == "number" then
+				data.OriginalAssemblyMass = data.OriginalAssemblyMass + (newMass - oldMass)
+			end
 		end
 	end
 	data[orig] = value
@@ -1281,7 +1335,6 @@ local function setupLimbWatchdog(entry, limb, settings)
 		entry._realChangedSig = sig
 	end
 
-	local lastWatchWrite = {}
 	local cb = function(propName)
 		if entry._internalWrite or not limb.Parent then return end
 		local targetField = WATCH_PROP_TO_TARGET[propName]
@@ -1294,18 +1347,9 @@ local function setupLimbWatchdog(entry, limb, settings)
 		end
 		local target = entry[targetField]
 		if target ~= nil and limb[propName] ~= target then
-			local now  = os.clock()
-			local prev = lastWatchWrite[propName]
-			lastWatchWrite[propName] = now
-			if prev and (now - prev) < 0.1 then
-				entry._internalWrite = true
-				rawWriteProp(limb, propName, target)
-				entry._internalWrite = false
-			else
-				local prevId = beginElevated()
-				setLimbPropSuppressed(entry, limb, propName, target)
-				endElevated(prevId)
-			end
+			local prevId = beginElevated()
+			setLimbPropSuppressed(entry, limb, propName, target)
+			endElevated(prevId)
 			if propName == "Size" then
 				entry._appliedSize = target
 			end
@@ -1333,7 +1377,7 @@ function LimbExtender:_saveEntryData(char, limb)
 				restoreEntryRawProps(entry, prevLimb)
 			end
 			limbBlocked[prevLimb] = nil
-			if detachEntrySignals(entry, prevAlive, self._pendingReenables) then
+			if detachEntrySignals(entry, prevAlive, self._pendingReenables, prevLimb) then
 				self:_syncHeartbeat()
 			end
 		end
@@ -1401,6 +1445,8 @@ function LimbExtender:_saveEntryData(char, limb)
 		capturePhysicsSnapshot(entry, limb)
 	end
 	entry._internalWrite = false
+
+	adoptPendingReenables(self._pendingReenables, limb, entry)
 
 	limbBlocked[limb] = entry
 	limbData._active  = true
@@ -1709,7 +1755,7 @@ function LimbExtender:_restoreLimb(char, activeLimb)
 		limbBlocked[entry.Limb] = nil
 	end
 
-	local queuedReenable = detachEntrySignals(entry, limbAlive, self._pendingReenables)
+	local queuedReenable = detachEntrySignals(entry, limbAlive, self._pendingReenables, targetLimb)
 
 	cache[char] = nil
 	local idx   = self._cacheIndex[char]
@@ -2047,20 +2093,49 @@ function LimbExtender:_drainPendingReenables(now)
 	local i = 1
 	while i <= n do
 		local item = queue[i]
-		if now >= item.dueAt then
+		local limb = item.limb
+		if limb and limbBlocked[limb] then
+			local liveEntry = limbBlocked[limb]
 			queue[i] = queue[n]
 			queue[n] = nil
 			n = n - 1
-			if not elevated then
-				elevated = true
-				prevId   = beginElevated()
-			end
-			local conns = item.conns
-			for j = 1, #conns do
-				pcall(conns[j].Enable, conns[j])
+			if type(liveEntry) == "table" then
+				local disabledConns = liveEntry._disabledConns
+				if not disabledConns then
+					disabledConns = {}
+					liveEntry._disabledConns = disabledConns
+				end
+				local disabledSet = liveEntry._disabledConnSet
+				if not disabledSet then
+					disabledSet = setmetatable({}, { __mode = "k" })
+					liveEntry._disabledConnSet = disabledSet
+				end
+				local conns = item.conns
+				for j = 1, #conns do
+					local c = conns[j]
+					if not disabledSet[c] then
+						disabledSet[c] = true
+						disabledConns[#disabledConns + 1] = c
+					end
+				end
 			end
 		else
-			i = i + 1
+			item.framesLeft = (item.framesLeft or 1) - 1
+			if item.framesLeft <= 0 and now >= item.dueAt then
+				queue[i] = queue[n]
+				queue[n] = nil
+				n = n - 1
+				if not elevated then
+					elevated = true
+					prevId   = beginElevated()
+				end
+				local conns = item.conns
+				for j = 1, #conns do
+					pcall(conns[j].Enable, conns[j])
+				end
+			else
+				i = i + 1
+			end
 		end
 	end
 	if elevated then
@@ -2922,7 +2997,7 @@ function LimbExtender:Destroy()
 		local leftover = table.clone(self._pendingReenables)
 		table.clear(self._pendingReenables)
 		if task.delay then
-			task.delay(0.05, flushReenableBatches, leftover)
+			task.delay(REENABLE_DELAY_SEC, flushReenableBatches, leftover)
 		else
 			flushReenableBatches(leftover)
 		end
