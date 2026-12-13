@@ -2456,10 +2456,26 @@ function LimbExtender.new(userSettings)
 		self.ReferenceCharacterChanged = fallbackRefBindable.Event
 	end
 
-	self:_syncESP(failedSet)
-	self:_syncChams(failedSet)
 	self:_updateLocalCharacter()
 	self:_initGameScript(failedSet)
+
+	if self._settings.ESP or self._settings.CHAMS then
+		task.spawn(function()
+			task.wait()
+			if self._destroyed or limbData._createEpoch ~= myEpoch then return end
+			local deferId = beginElevated()
+			if self._settings.ESP then
+				self:_syncESP(failedSet)
+			end
+			if not self._destroyed and limbData._createEpoch == myEpoch and self._settings.CHAMS then
+				task.wait()
+				if not self._destroyed and limbData._createEpoch == myEpoch then
+					self:_syncChams(failedSet)
+				end
+			end
+			endElevated(deferId)
+		end)
+	end
 
 	endElevated(prevId)
 	return self

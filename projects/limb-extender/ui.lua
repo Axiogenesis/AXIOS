@@ -73,7 +73,13 @@ local okBoot, bootErr = pcall(function()
 			uiIcons[k] = v
 		end
 	end)
-	local prefetchedLibFn = http.FetchFn(RAYFIELD_URL)
+	local prefetchedLibSrc  = nil
+	local prefetchedLibDone = false
+	local prefetchedLibFn   = nil
+	task.spawn(function()
+		prefetchedLibSrc  = http.Get(RAYFIELD_URL)
+		prefetchedLibDone = true
+	end)
 
 	if not uiLE.limbExtender then return end
 
@@ -540,24 +546,33 @@ local okBoot, bootErr = pcall(function()
 	end
 
 	local function buildUI()
-		local libFn = prefetchedLibFn or http.FetchFn(RAYFIELD_URL)
+		if not prefetchedLibFn then
+			while not prefetchedLibDone do
+				task.wait()
+			end
+			task.wait()
+			prefetchedLibFn = prefetchedLibSrc and http.Compile(prefetchedLibSrc) or http.FetchFn(RAYFIELD_URL)
+			prefetchedLibSrc = nil
+		end
+		local libFn = prefetchedLibFn
 		if not libFn then return end
-		prefetchedLibFn = libFn
 
 		destroyActiveUI()
 		globalEnv.RAYFIELD_SECURE = true
 
+		task.wait()
 		local okRun, Rayfield = pcall(libFn)
 		if not (okRun and Rayfield) then
 			error("Failed to initialize Rayfield Gen2")
 		end
 		uiLE.uiLibrary = Rayfield
 
-		local preloaded = icons.Preload(UI_ICON_NAMES)
+		local preloaded = icons.Preload(UI_ICON_NAMES, 0)
 		for k, v in pairs(preloaded) do
 			uiIcons[k] = v
 		end
 
+		task.wait()
 		local Window = Rayfield:CreateWindow({
 			name          = "AXIOS",
 			subtitle      = LOADING_SUBTITLES[math.random(#LOADING_SUBTITLES)],
@@ -742,6 +757,11 @@ local okBoot, bootErr = pcall(function()
 
 		local Tabs = {}
 
+		local function yieldTab()
+			task.wait()
+			return uiLE.activeUI == thisUI and not ctrl._destroyed
+		end
+
 		-- Extender
 		Window:CreateSection({ name = "Extender" })
 		Tabs.Hitbox  = Window:CreateTab({ name = "Hitbox",  icon = uiIcons["limb-extender"] })
@@ -849,6 +869,7 @@ local okBoot, bootErr = pcall(function()
 		syncDeathLock(ctrl:Get("STOP_TRACKING_ON_DEATH") ~= false)
 
 		-- Players tab
+		if not yieldTab() then return end
 		Tabs.Players:CreateSection({ name = "Players" })
 		createToggle(Tabs.Players, "Players", "PLAYER_ENABLED", true)
 		if #playerScanner.list == 0 and next(nameToUserId) == nil then
@@ -933,6 +954,7 @@ local okBoot, bootErr = pcall(function()
 		syncTeamLocks(ctrl:Get("TEAM_MODE") or "none")
 
 		-- NPCs tab
+		if not yieldTab() then return end
 		Tabs.NPCs:CreateSection({ name = "Detection" })
 		createToggle(Tabs.NPCs, "NPCs", "NPC_ENABLED", false)
 
@@ -1095,6 +1117,7 @@ local okBoot, bootErr = pcall(function()
 		})
 
 		-- Visuals
+		if not yieldTab() then return end
 		Window:CreateSection({ name = "Visuals" })
 		Tabs.Chams = Window:CreateTab({ name = "Chams", icon = uiIcons.chams })
 
@@ -1123,6 +1146,7 @@ local okBoot, bootErr = pcall(function()
 		createChamsColorPicker("Outline Color", "CHAMS_OUTLINE_COLOR", "CHAMS_OUTLINE_TRANSPARENCY", Color3.fromRGB(255, 255, 255), "Highlight outline tint and opacity")
 
 		if isPC then
+			if not yieldTab() then return end
 			Tabs.ESP = Window:CreateTab({ name = "ESP", icon = uiIcons.esp })
 
 			Tabs.ESP:CreateSection({ name = "General" })
@@ -1275,6 +1299,7 @@ local okBoot, bootErr = pcall(function()
 		end
 
 		-- System
+		if not yieldTab() then return end
 		Window:CreateSection({ name = "System" })
 		Tabs.Settings = Window:CreateTab({ name = "Settings", icon = uiIcons.settings })
 

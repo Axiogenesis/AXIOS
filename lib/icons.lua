@@ -155,8 +155,9 @@ function Icons.Preload(names, timeout)
 		end
 	end
 
-	if pending > 0 then
-		local deadline = os.clock() + (type(timeout) == "number" and timeout or DEFAULT_PRELOAD_TIMEOUT)
+	local waitTimeout = type(timeout) == "number" and timeout or DEFAULT_PRELOAD_TIMEOUT
+	if pending > 0 and waitTimeout > 0 then
+		local deadline = os.clock() + waitTimeout
 		while pending > 0 and os.clock() < deadline do
 			task.wait(0.05)
 		end

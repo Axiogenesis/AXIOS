@@ -65,8 +65,8 @@
 
 ```text
 .
-├── .darklua.json                      # Darklua bundler config (path require + retain_lines)
-├── .github/workflows/build.yml        # Auto-builds dist/ bundles on push to main
+├── .darklua.json                      # Darklua minifier config (dense + rename_variables)
+├── .github/workflows/build.yml        # Auto-builds dist/ loaders & chunks on push to main
 ├── assets/
 │   └── logos/                         # AXIOS brand kit (Syncopate lockup + 4-colorway SVGs)
 │       ├── axios.svg                  # Main brand emblem (white + accent, dark surfaces)
@@ -79,11 +79,13 @@
 │       ├── mono-white/                # Colorless white monochrome set
 │       ├── mono-dark/                 # Colorless dark monochrome set
 │       └── preview.html               # Interactive colorway & PNG/SVG export board
-├── dist/                              # Built single-file executor bundles
-│   ├── limb-extender.lua              # Bundled Limb Extender core API
-│   └── limb-extender-ui.lua           # Bundled Limb Extender + Rayfield Gen2 UI
+├── dist/                              # Built thin loaders + minified lazy chunks
+│   ├── limb-extender.lua              # Thin loader for Limb Extender core API
+│   ├── limb-extender-ui.lua           # Thin loader for Limb Extender + Rayfield Gen2 UI
+│   └── chunks/                        # Shared maximally minified module chunks
 ├── scripts/
-│   └── build.ps1                      # Local Windows build script (Darklua)
+│   ├── build.ps1                      # Cross-platform chunk & loader build script (Darklua)
+│   └── loader-template.lua            # Thin loader source template (FS cache + paced compile)
 ├── lib/                               # Reusable shared modules
 │   ├── README.md                      # Shared library index
 │   ├── util.lua                       # Shared Luau helpers (root/focal/clone/stack)

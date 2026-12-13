@@ -1,11 +1,15 @@
 {
-	"generator": "retain_lines",
-	"bundle": {
-		"require_mode": {
-			"name": "path",
-			"use_luau_configuration": false
-		},
-		"excludes": []
-	},
-	"rules": []
+	"generator": "dense",
+	"rules": [
+		"remove_comments",
+		"remove_types",
+		"remove_spaces",
+		"remove_empty_do",
+		"remove_unused_if_branch",
+		"remove_unused_while",
+		"remove_nil_declaration",
+		"compute_expression",
+		"filter_after_early_return",
+		"rename_variables"
+	]
 }
