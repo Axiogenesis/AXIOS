@@ -2,8 +2,8 @@ local a='ui'local b={util={p='dist/chunks/util.lua',h='429844ab'},http={p=
 'dist/chunks/http.lua',h='05d1baed'},icons={p='dist/chunks/icons.lua',h=
 '99728af0'},manager={p='dist/chunks/manager.lua',h='9c3b5ca0'},esp={p=
 'dist/chunks/esp.lua',h='f6614a53'},chams={p='dist/chunks/chams.lua',h=
-'ab5e1043'},core={p='dist/chunks/core.lua',h='72fb86c7'},ui={p=
-'dist/chunks/ui.lua',h='f9bc2de0'}}local c=type(getgenv)=='function'and getgenv(
+'ab5e1043'},core={p='dist/chunks/core.lua',h='e4512d08'},ui={p=
+'dist/chunks/ui.lua',h='e3fc1b66'}}local c=type(getgenv)=='function'and getgenv(
 )or _G local d=c.AXIOS_DEBUG==true local function trace(e)if d then print(
 '[AXIOS] '..e)end end local e=(type(c.AXIOS_BASE_URL)=='string'and c.
 AXIOS_BASE_URL~='')and c.AXIOS_BASE_URL or

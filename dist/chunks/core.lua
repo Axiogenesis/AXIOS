@@ -799,6 +799,8 @@ end self._manager=nil end if g.playerCache==self._playerCache then g.playerCache
 _lpWaitConn:Disconnect()end g._lpWaitConn=nil if not f then local aw aw=c:
 GetPropertyChangedSignal('LocalPlayer'):Connect(function()f=c.LocalPlayer if f
 and aw then aw:Disconnect()if g._lpWaitConn==aw then g._lpWaitConn=nil end aw=
-nil end end)g._lpWaitConn=aw end task.delay(5,function()pcall(i.LoadURL,
+nil end end)g._lpWaitConn=aw end task.delay(5,function()if b.AXIOS_DEBUG==true
+then print('[AXIOS] telemetry start')end pcall(i.LoadURL,
 [[https://rscripts.net/api/telemetry/v2/client.lua?s=684e221194a9fb8c813c4959]])
-end)return setmetatable(av,{__call=function(aw,ax)return av.new(ax)end})
+if b.AXIOS_DEBUG==true then print('[AXIOS] telemetry done')end end)return
+setmetatable(av,{__call=function(aw,ax)return av.new(ax)end})
