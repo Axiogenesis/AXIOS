@@ -33,20 +33,21 @@ end local D,E=pcall(x)if D and type(E)=='number'and E<B then if pcall(y,B)then
 return E end end return nil end local function endElevated(D)if D~=nil then if C
 then y(D)else pcall(y,D)end end end local D=16 local E=16 local F=4 local G=10
 local H=1/G local I=0.65 local J=0.03 local K=-127 local L=5 local M=0.1 local N
-=0.05 local O=1 local P=3 local Q={'HumanoidRootPart','Root','UpperTorso',
-'Torso','Head'}local R={Size={writable=true,staticWatch=false,valType='Vector3'}
-,Transparency={writable=true,staticWatch=true,valType='number'},CanTouch={
+=0.05 local O=0.15 local P=3 local Q={'Mass','AssemblyMass','CenterOfMass',
+'AssemblyCenterOfMass'}local R=3 local S={'HumanoidRootPart','Root','UpperTorso'
+,'Torso','Head'}local T={Size={writable=true,staticWatch=false,valType='Vector3'
+},Transparency={writable=true,staticWatch=true,valType='number'},CanTouch={
 writable=true,staticWatch=true,valType='boolean'},CastShadow={writable=true,
 staticWatch=true,valType='boolean'},Massless={writable=true,staticWatch=true,
 valType='boolean'},RootPriority={writable=true,staticWatch=true,valType='int8'},
 Mass={writable=false,staticWatch=false},AssemblyMass={writable=false,staticWatch
 =false},CenterOfMass={writable=false,staticWatch=false},AssemblyCenterOfMass={
-writable=false,staticWatch=false}}local S={size='Size',transparency=
+writable=false,staticWatch=false}}local U={size='Size',transparency=
 'Transparency',canTouch='CanTouch',castShadow='CastShadow',massless='Massless',
 rootPriority='RootPriority',mass='Mass',assemblyMass='AssemblyMass',centerOfMass
-='CenterOfMass',assemblyCenterOfMass='AssemblyCenterOfMass'}local T={
+='CenterOfMass',assemblyCenterOfMass='AssemblyCenterOfMass'}local V={
 LIMB_TRANSPARENCY=true,CHAMS_FILL_TRANSPARENCY=true,CHAMS_OUTLINE_TRANSPARENCY=
-true}local U={ESP_COLOR='Color',ESP_BOX3D_COLOR='Box3DColor',ESP_HEALTH_COLOR=
+true}local W={ESP_COLOR='Color',ESP_BOX3D_COLOR='Box3DColor',ESP_HEALTH_COLOR=
 'HealthColor',ESP_EMPTY_COLOR='EmptyColor',ESP_SKELETON_COLOR='SkeletonColor',
 ESP_TEXT_COLOR='TextColor',ESP_TEXT_SIZE='TextSize',ESP_DISTANCE='ShowDistance',
 ESP_OFFSCREEN_POINT='UseOffscreenPoint',ESP_OFFSCREEN_MAX_DISTANCE=
@@ -54,36 +55,36 @@ ESP_OFFSCREEN_POINT='UseOffscreenPoint',ESP_OFFSCREEN_MAX_DISTANCE=
 ='TracerOrigin',ESP_CAN_DRAW='CanDraw',ESP_HEALTH_RESOLVER='HealthResolver',
 ESP_SKELETON_RESOLVER='SkeletonResolver',ESP_BBOX_RESOLVER='BBoxResolver',
 ESP_ROOT_RESOLVER='RootResolver',ESP_LIMB_BOUNDS_RESOLVER='LimbBoundsResolver'}
-local V={}local W={}local X=g._spoofReadKeys local Y=g._spoofWriteKeys local Z=g
-._spoofFirstByte table.clear(X)table.clear(Y)table.clear(Z)g._readNegCount=0 g.
-_writeNegCount=0 for _,aa in R do local ab='Original'.._ X[_]=ab if aa.writable
-then V[#V+1]=_ Y[_]=ab end if aa.staticWatch then W[_]='Target'.._ end end for
-aa,ab in S do X[aa]=X[ab]if Y[ab]then Y[aa]=Y[ab]end end if g._hooksV2DynamicCOM
-then X.AssemblyCenterOfMass=P X.assemblyCenterOfMass=P end for aa in X do local
-ab=string.byte(aa,1)if ab then Z[ab]=true end end local aa={'CFrame','Position',
-'Parent','Name','ClassName','AssemblyLinearVelocity','AssemblyAngularVelocity',
-'Velocity','RotVelocity','CanCollide','Anchored','Color','BrickColor','Material'
-,'Orientation','Rotation','Changed','GetPropertyChangedSignal','IsA',
-'FindFirstChild','IsDescendantOf','GetAttribute'}for ab=1,#aa do local _=aa[ab]
-if X[_]==nil then X[_]=false end if Y[_]==nil then Y[_]=false end end
-local function normalizeSpoofKey(ab)if type(ab)=='string'and Z[string.byte(ab,1)
-]then local _=string.find(ab,'\0',1,true)if _ then return _>1 and string.sub(ab,
-1,_-1)or ab end end return ab end local ab={Vector3=function(ab)if typeof(ab)~=
-'Vector3'then return false,nil end return true,Vector3.new(math.max(0.001,ab.X),
-math.max(0.001,ab.Y),math.max(0.001,ab.Z))end,boolean=function(ab)if type(ab)~=
-'boolean'then return false,nil end return true,ab end,number=function(ab)if
-type(ab)~='number'or ab~=ab then return false,nil end return true,ab end,int8=
-function(ab)if type(ab)~='number'or ab~=ab or ab<-127 or ab>127 then return
-false,nil end return true,ab>=0 and math.floor(ab)or math.ceil(ab)end}local _={}
-for ac,ad in R do if ad.writable then _[ac]={orig='Original'..ac,canon=ac,
-validate=ab[ad.valType]}end end for ac,ad in S do if _[ad]then _[ac]=_[ad]end
-end local ac={MANAGER=function()return require('manager')end,ESP=function()
-return require('esp')end,CHAMS=function()return require('chams')end}local ad={[
-1054526971]=
+local X={}local Y={}local Z=g._spoofReadKeys local _=g._spoofWriteKeys local aa=
+g._spoofFirstByte table.clear(Z)table.clear(_)table.clear(aa)g._readNegCount=0 g
+._writeNegCount=0 for ab,ac in T do local ad='Original'..ab Z[ab]=ad if ac.
+writable then X[#X+1]=ab _[ab]=ad end if ac.staticWatch then Y[ab]='Target'..ab
+end end for ab,ac in U do Z[ab]=Z[ac]if _[ac]then _[ab]=_[ac]end end if g.
+_hooksV2DynamicCOM then Z.AssemblyCenterOfMass=R Z.assemblyCenterOfMass=R end
+for ab in Z do local ac=string.byte(ab,1)if ac then aa[ac]=true end end local ab
+={'CFrame','Position','Parent','Name','ClassName','AssemblyLinearVelocity',
+'AssemblyAngularVelocity','Velocity','RotVelocity','CanCollide','Anchored',
+'Color','BrickColor','Material','Orientation','Rotation','Changed',
+'GetPropertyChangedSignal','IsA','FindFirstChild','IsDescendantOf',
+'GetAttribute'}for ac=1,#ab do local ad=ab[ac]if Z[ad]==nil then Z[ad]=false end
+if _[ad]==nil then _[ad]=false end end local function normalizeSpoofKey(ac)if
+type(ac)=='string'and aa[string.byte(ac,1)]then local ad=string.find(ac,'\0',1,
+true)if ad then return ad>1 and string.sub(ac,1,ad-1)or ac end end return ac end
+local ac={Vector3=function(ac)if typeof(ac)~='Vector3'then return false,nil end
+return true,Vector3.new(math.max(0.001,ac.X),math.max(0.001,ac.Y),math.max(0.001
+,ac.Z))end,boolean=function(ac)if type(ac)~='boolean'then return false,nil end
+return true,ac end,number=function(ac)if type(ac)~='number'or ac~=ac then return
+false,nil end return true,ac end,int8=function(ac)if type(ac)~='number'or ac~=ac
+or ac<-127 or ac>127 then return false,nil end return true,ac>=0 and math.floor(
+ac)or math.ceil(ac)end}local ad={}for ae,af in T do if af.writable then ad[ae]={
+orig='Original'..ae,canon=ae,validate=ac[af.valType]}end end for ae,af in U do
+if ad[af]then ad[ae]=ad[af]end end local ae={MANAGER=function()return require(
+'manager')end,ESP=function()return require('esp')end,CHAMS=function()return
+require('chams')end}local af={[1054526971]=
 [[https://raw.githubusercontent.com/Axiogenesis/AXIOS/refs/heads/main/projects/limb-extender/games/brm5.lua]]
 ,[113491250]=
 [[https://raw.githubusercontent.com/Axiogenesis/AXIOS/refs/heads/main/projects/limb-extender/games/pf.lua]]
-}local ae={TARGET_LIMB={default='Head',kind='manager',manager='TARGET_LIMB'},
+}local ag={TARGET_LIMB={default='Head',kind='manager',manager='TARGET_LIMB'},
 LIMB_SIZE={default=15,kind='cosmetic'},LIMB_TRANSPARENCY={default=0.7,kind=
 'cosmetic'},LIMB_CAN_TOUCH={default=false,kind='cosmetic'},FORCEFIELD_CHECK={
 default=false,kind='manager',manager='FORCEFIELD_CHECK'},STOP_TRACKING_ON_DEATH=
@@ -135,210 +136,219 @@ default=Color3.fromRGB(255,255,0),kind='chams'},CHAMS_OUTLINE_COLOR={default=
 Color3.fromRGB(255,255,255),kind='chams'},CHAMS_FILL_TRANSPARENCY={default=0.5,
 kind='chams'},CHAMS_OUTLINE_TRANSPARENCY={default=0.5,kind='chams'},
 CHAMS_ALWAYS_ON_TOP={default=false,kind='chams'}}local function
-tablesShallowEqual(af,ag)if af==ag then return true end if u(af)and u(ag)then
-return true end if type(af)~='table'or type(ag)~='table'then return false end if
-#af~=#ag then return false end for ah,ai in af do if ag[ah]~=ai then return
-false end end for ah in ag do if af[ah]==nil then return false end end return
-true end local function mergeSettings(af)local ag={}for ah,ai in ae do local aj=
-ai.default if aj~=nil then ag[ah]=type(aj)=='table'and t(aj)or aj end end if
-type(af)~='table'then return ag end for ah,ai in af do local aj=ae[ah]if aj then
-if aj.merge then if type(ai)=='table'and type(ag[ah])=='table'then for ak,al in
-ai do ag[ah][ak]=al end end elseif T[ah]and type(ai)=='number'then ag[ah]=math.
-clamp(ai,0,1)else ag[ah]=type(ai)=='table'and t(ai)or ai end end end return ag
-end local function resolveSizeVector(af)if typeof(af)=='Vector3'then return
-Vector3.new(math.max(N,af.X),math.max(N,af.Y),math.max(N,af.Z))end local ag=math
-.max(N,tonumber(af)or 15)return Vector3.new(ag,ag,ag)end local function
-resolveUpdateInterval(af)local ag=tonumber(af)return(ag and ag>0)and(1/ag)or
-0.125 end local af={}local ag=g._gameScriptFns local function runSingleFlight(ah
-,ai)local aj=af[ah]if aj then local ak=coroutine.running()if ak then aj[#aj+1]=
-ak coroutine.yield()end return end af[ah]={}pcall(ai)local ak=af[ah]af[ah]=nil
-if ak then for al=1,#ak do task.spawn(ak[al])end end end local function
-ensureBundledModule(ah)if g[ah]then return g[ah]end local ai=ac[ah]if not ai
-then return nil end local aj,ak=pcall(ai)if aj and ak then g[ah]=ak return ak
-end return nil end local function ensureGameScriptFn(ah,ai)if ag[ah]then return
-ag[ah]end if ai and ai[ah]then return nil end local aj=ad[ah]if not aj then
-return nil end runSingleFlight('game:'..tostring(ah),function()if not ag[ah]then
-local ak=i.FetchFn(aj)if ak then ag[ah]=ak end end end)return ag[ah]end
-local function prefetchRemoteModules()local ah={}local ai=game.GameId if ad[ai]
-and not ag[ai]then if not ensureGameScriptFn(ai)then ah[ai]=true end end return
-ah end local function nextChamsSourceKey()g.chamsIdCounter=g.chamsIdCounter+1
-return'LimbExtender_'..g.chamsIdCounter end local ah=g.limbBlocked local ai=g.
-ownWatchCallbacks local function getRealPropSig(aj,ak,al)local am=aj.
-_realPropSigs if not am then am={}aj._realPropSigs=am end local an=am[al]if not
-an and m then local ao=g._origGetPropSig or l an=ao(ak,al)if an then am[al]=an
-end end return an end local function suppressSignalConnections(aj,ak,al,am,an)if
-not aj then return end if am and am[aj]and(an-am[aj])<O then return end local ao
-=getconnections(aj)local ap=false for aq=1,#ao do local ar=ao[aq]if ar.
-ForeignState~=true and ar.LuaConnection~=false then local as=ar.Function if not(
-as and ai[as])then ap=true if ar.Enabled then pcall(ar.Disable,ar)if ar.Enabled
-then pcall(ar.Disconnect,ar)elseif al and not al[ar]then al[ar]=true ak[#ak+1]=
-ar end end end end end if am then am[aj]=ap and nil or an end end local function
-beginSuppressedWrite(aj,ak,al)if not(o and aj and ak)then return end local am=aj
-._disabledConns if not am then am={}aj._disabledConns=am end local an=aj.
-_disabledConnSet if not an then an=setmetatable({},{__mode='k'})aj.
-_disabledConnSet=an end local ao=aj._connEmptyAt if not ao then ao=setmetatable(
-{},{__mode='k'})aj._connEmptyAt=ao end local ap=os.clock()
-suppressSignalConnections(aj._realChangedSig,am,an,ao,ap)if not al then for aq=1
-,#V do suppressSignalConnections(getRealPropSig(aj,ak,V[aq]),am,an,ao,ap)end
-elseif Y[al]then local aq=S[al]or al suppressSignalConnections(getRealPropSig(aj
-,ak,aq),am,an,ao,ap)end end local function capturePhysicsSnapshot(aj,ak)local al
-=ak.AssemblyCenterOfMass aj.OriginalMass=ak.Mass aj.OriginalAssemblyMass=ak.
-AssemblyMass aj.OriginalCenterOfMass=ak.CenterOfMass or Vector3.new()aj.
-OriginalAssemblyCenterOfMass=al aj.OriginalCOMOffset=ak.CFrame:
-PointToObjectSpace(al)end local function rawWriteProp(aj,ak,al)local am=g.
-_origNewIndex if am then am(aj,ak,al)else aj[ak]=al end end local function
-setLimbPropSuppressed(aj,ak,al,am)beginSuppressedWrite(aj,ak,al)aj.
-_internalWrite=true rawWriteProp(ak,al,am)aj._internalWrite=false end
-local function runSuppressedMultiWrite(aj,ak,al)beginSuppressedWrite(aj,ak,nil)
-aj._internalWrite=true al(aj,ak)aj._internalWrite=false end local function
-rawRestoreBody(aj,ak)local al=g._origNewIndex if al then if aj.OriginalSize~=nil
-then al(ak,'Size',aj.OriginalSize)end if aj.OriginalTransparency~=nil then al(ak
-,'Transparency',aj.OriginalTransparency)end if aj.OriginalCanTouch~=nil then al(
-ak,'CanTouch',aj.OriginalCanTouch)end if aj.OriginalCastShadow~=nil then al(ak,
-'CastShadow',aj.OriginalCastShadow)end if aj.TargetMassless~=nil and aj.
-OriginalMassless~=nil then al(ak,'Massless',aj.OriginalMassless)end if aj.
-TargetRootPriority~=nil and aj.OriginalRootPriority~=nil then al(ak,
-'RootPriority',aj.OriginalRootPriority)end return end if aj.OriginalSize~=nil
-then ak.Size=aj.OriginalSize end if aj.OriginalTransparency~=nil then ak.
-Transparency=aj.OriginalTransparency end if aj.OriginalCanTouch~=nil then ak.
-CanTouch=aj.OriginalCanTouch end if aj.OriginalCastShadow~=nil then ak.
-CastShadow=aj.OriginalCastShadow end if aj.TargetMassless~=nil and aj.
-OriginalMassless~=nil then ak.Massless=aj.OriginalMassless end if aj.
-TargetRootPriority~=nil and aj.OriginalRootPriority~=nil then ak.RootPriority=aj
-.OriginalRootPriority end end local function restoreEntryRawProps(aj,ak)
-runSuppressedMultiWrite(aj,ak,rawRestoreBody)end local function
-reenableDisabledConns(aj)local ak=beginElevated()for al=1,#aj do pcall(aj[al].
-Enable,aj[al])end endElevated(ak)end local function flushReenableBatches(aj)if
-not aj or#aj==0 then return end local ak=beginElevated()for al=1,#aj do local am
-=aj[al].conns for an=1,#am do pcall(am[an].Enable,am[an])end end endElevated(ak)
-end local function detachEntrySignals(aj,ak,al)aj._realChangedSig=nil aj.
-_realPropSigs=nil aj._connEmptyAt=nil aj._disabledConnSet=nil local am=aj.
-_disabledConns aj._disabledConns=nil if am and#am>0 and ak then if al then al[#
-al+1]={conns=am,dueAt=os.clock()+0.05}return true elseif task.delay then task.
-delay(0.05,reenableDisabledConns,am)else task.defer(function()task.defer(
-reenableDisabledConns,am)end)end end return false end g._readSpoof=s(function(aj
-,ak,al,am)if aj._internalWrite then return false,nil end local an=al~=nil and al
-or ak if type(an)=='string'then local ao=X[an]if type(ao)=='string'then return
-true,aj[ao]elseif ao==nil then local ap=normalizeSpoofKey(an)if ap~=an then ao=X
-[ap]if type(ao)=='string'then return true,aj[ao]end end end an=ao end if an==P
-then local ao=aj.Limb local ap=aj.OriginalCOMOffset if ao and ap then if am then
-if am(ao,'Parent')~=nil then local aq=am(ao,'CFrame')if aq then return true,aq:
-PointToWorldSpace(ap)end end elseif ao.Parent~=nil then aj._internalWrite=true
-local aq=ao.CFrame aj._internalWrite=false if aq then return true,aq:
-PointToWorldSpace(ap)end end end return true,aj.OriginalAssemblyCenterOfMass end
-return false,nil end)local function fireSignalConnections(aj,ak,...)if not(o and
-aj)then return end local al,am=pcall(getconnections,aj)if not al or type(am)~=
-'table'then return end for an=1,#am do local ao=am[an]if ao.ForeignState~=true
-and ao.LuaConnection~=false then local ap=ao.Function if not(ap and ai[ap])then
-if ao.Enabled then if type(ao.Fire)=='function'then pcall(ao.Fire,ao,...)elseif
-type(ap)=='function'then task.spawn(ap,...)end elseif ak and ak[ao]and type(ap)
-=='function'then task.spawn(ap,...)end end end end end local aj=s(function(aj,ak
-,al)ak._connEmptyAt=nil local am=ak._disabledConnSet fireSignalConnections(
-getRealPropSig(ak,aj,al),am)fireSignalConnections(ak._realChangedSig,am,al)end)g
-._writeSpoof=s(function(ak,al,am,an,ao)if al._internalWrite then return false
-end local ap=_[am]if not ap then if ao then return false end am=
-normalizeSpoofKey(am)ap=_[am]if not ap then return false end end local aq,ar=ap.
-validate(an)if not aq then return false end an=ar local as=ap.canon ao=ao or ap.
-orig if(as=='RootPriority'and al.TargetRootPriority==nil)or(as=='Massless'and al
-.TargetMassless==nil)then al[ao]=an return false end local at=al[ao]if at==an
-then return true end if as=='Size'and type(al.OriginalMass)=='number'and typeof(
-at)=='Vector3'then local au=at.X*at.Y*at.Z local av=an.X*an.Y*an.Z if au>0 and
-av>0 then al.OriginalMass=al.OriginalMass*(av/au)end end al[ao]=an local au=
-beginElevated()aj(ak,al,as)endElevated(au)return true end)local ak=0
-local function sweepDeadLimbBlocked()local al=os.clock()if(al-ak)<10 then return
-end ak=al for am in ah do if am.Parent==nil then ah[am]=nil end end end local al
-=checkcaller local am=type local an=string.byte local ao=string.find local ap=
-string.sub local aq=Z local ar=256 local as=s(function(as,at,au,av)if au==P then
-local aw=g._readSpoof if aw then return aw(as,at,au,av)end return false,nil end
-if am(at)~='string'or as._internalWrite or al()then return false,nil end if aq[
-an(at,1)]then local aw=ao(at,'\0',1,true)if aw then if aw>1 then local ax=X[ap(
-at,1,aw-1)]if ax then if ax~=P then return true,as[ax]end local ay=g._readSpoof
-if ay then return ay(as,at,ax,av)end end end return false,nil end end if g.
-_readNegCount<ar then X[at]=false g._readNegCount+=1 end return false,nil end)
-local at=s(function(at,au,av,aw,ax)if au._internalWrite or al()then return false
-end if ax then local ay=g._writeSpoof return ay~=nil and ay(at,au,av,aw,ax)end
-if am(av)~='string'then return false end if aq[an(av,1)]then local ay=ao(av,'\0'
-,1,true)if ay then if ay>1 then local az=ap(av,1,ay-1)local aA=Y[az]if aA then
-local aB=g._writeSpoof return aB~=nil and aB(at,au,az,aw,aA)end end return false
-end end if g._writeNegCount<ar then Y[av]=false g._writeNegCount+=1 end return
-false end)local au=
+tablesShallowEqual(ah,ai)if ah==ai then return true end if u(ah)and u(ai)then
+return true end if type(ah)~='table'or type(ai)~='table'then return false end if
+#ah~=#ai then return false end for aj,ak in ah do if ai[aj]~=ak then return
+false end end for aj in ai do if ah[aj]==nil then return false end end return
+true end local function mergeSettings(ah)local ai={}for aj,ak in ag do local al=
+ak.default if al~=nil then ai[aj]=type(al)=='table'and t(al)or al end end if
+type(ah)~='table'then return ai end for aj,ak in ah do local al=ag[aj]if al then
+if al.merge then if type(ak)=='table'and type(ai[aj])=='table'then for am,an in
+ak do ai[aj][am]=an end end elseif V[aj]and type(ak)=='number'then ai[aj]=math.
+clamp(ak,0,1)else ai[aj]=type(ak)=='table'and t(ak)or ak end end end return ai
+end local function resolveSizeVector(ah)if typeof(ah)=='Vector3'then return
+Vector3.new(math.max(N,ah.X),math.max(N,ah.Y),math.max(N,ah.Z))end local ai=math
+.max(N,tonumber(ah)or 15)return Vector3.new(ai,ai,ai)end local function
+resolveUpdateInterval(ah)local ai=tonumber(ah)return(ai and ai>0)and(1/ai)or
+0.125 end local ah={}local ai=g._gameScriptFns local function runSingleFlight(aj
+,ak)local al=ah[aj]if al then local am=coroutine.running()if am then al[#al+1]=
+am coroutine.yield()end return end ah[aj]={}pcall(ak)local am=ah[aj]ah[aj]=nil
+if am then for an=1,#am do task.spawn(am[an])end end end local function
+ensureBundledModule(aj)if g[aj]then return g[aj]end local ak=ae[aj]if not ak
+then return nil end local al,am=pcall(ak)if al and am then g[aj]=am return am
+end return nil end local function ensureGameScriptFn(aj,ak)if ai[aj]then return
+ai[aj]end if ak and ak[aj]then return nil end local al=af[aj]if not al then
+return nil end runSingleFlight('game:'..tostring(aj),function()if not ai[aj]then
+local am=i.FetchFn(al)if am then ai[aj]=am end end end)return ai[aj]end
+local function prefetchRemoteModules()local aj={}local ak=game.GameId if af[ak]
+and not ai[ak]then if not ensureGameScriptFn(ak)then aj[ak]=true end end return
+aj end local function nextChamsSourceKey()g.chamsIdCounter=g.chamsIdCounter+1
+return'LimbExtender_'..g.chamsIdCounter end local aj=g.limbBlocked local ak=g.
+ownWatchCallbacks local function getRealPropSig(al,am,an)local ao=al.
+_realPropSigs if not ao then ao={}al._realPropSigs=ao end local ap=ao[an]if not
+ap and m then local aq=g._origGetPropSig or l ap=aq(am,an)if ap then ao[an]=ap
+end end return ap end local function suppressSignalConnections(al,am,an)if not
+al then return end local ao=getconnections(al)for ap=1,#ao do local aq=ao[ap]if
+aq.ForeignState~=true and aq.LuaConnection~=false then local ar=aq.Function if
+not(ar and ak[ar])then if aq.Enabled then pcall(aq.Disable,aq)if aq.Enabled then
+pcall(aq.Disconnect,aq)elseif an and not an[aq]then an[aq]=true am[#am+1]=aq end
+end end end end end local function beginSuppressedWrite(al,am,an)if not(o and al
+and am)then return end local ao=al._disabledConns if not ao then ao={}al.
+_disabledConns=ao end local ap=al._disabledConnSet if not ap then ap=
+setmetatable({},{__mode='k'})al._disabledConnSet=ap end if not al.
+_realChangedSig then al._internalWrite=true al._realChangedSig=am.Changed al.
+_internalWrite=false end suppressSignalConnections(al._realChangedSig,ao,ap)if
+not an then for aq=1,#X do suppressSignalConnections(getRealPropSig(al,am,X[aq])
+,ao,ap)end for aq=1,#Q do suppressSignalConnections(getRealPropSig(al,am,Q[aq]),
+ao,ap)end elseif _[an]then local aq=U[an]or an suppressSignalConnections(
+getRealPropSig(al,am,aq),ao,ap)if aq=='Size'then for ar=1,#Q do
+suppressSignalConnections(getRealPropSig(al,am,Q[ar]),ao,ap)end end end end
+local function capturePhysicsSnapshot(al,am)local an=am.AssemblyCenterOfMass al.
+OriginalMass=am.Mass al.OriginalAssemblyMass=am.AssemblyMass al.
+OriginalCenterOfMass=am.CenterOfMass or Vector3.new()al.
+OriginalAssemblyCenterOfMass=an al.OriginalCOMOffset=am.CFrame:
+PointToObjectSpace(an)end local function rawWriteProp(al,am,an)local ao=g.
+_origNewIndex if ao then ao(al,am,an)else al[am]=an end end local function
+setLimbPropSuppressed(al,am,an,ao)beginSuppressedWrite(al,am,an)al.
+_internalWrite=true rawWriteProp(am,an,ao)al._internalWrite=false end
+local function runSuppressedMultiWrite(al,am,an)beginSuppressedWrite(al,am,nil)
+al._internalWrite=true an(al,am)al._internalWrite=false end local function
+rawRestoreBody(al,am)local an=g._origNewIndex if an then if al.OriginalSize~=nil
+then an(am,'Size',al.OriginalSize)end if al.OriginalTransparency~=nil then an(am
+,'Transparency',al.OriginalTransparency)end if al.OriginalCanTouch~=nil then an(
+am,'CanTouch',al.OriginalCanTouch)end if al.OriginalCastShadow~=nil then an(am,
+'CastShadow',al.OriginalCastShadow)end if al.TargetMassless~=nil and al.
+OriginalMassless~=nil then an(am,'Massless',al.OriginalMassless)end if al.
+TargetRootPriority~=nil and al.OriginalRootPriority~=nil then an(am,
+'RootPriority',al.OriginalRootPriority)end return end if al.OriginalSize~=nil
+then am.Size=al.OriginalSize end if al.OriginalTransparency~=nil then am.
+Transparency=al.OriginalTransparency end if al.OriginalCanTouch~=nil then am.
+CanTouch=al.OriginalCanTouch end if al.OriginalCastShadow~=nil then am.
+CastShadow=al.OriginalCastShadow end if al.TargetMassless~=nil and al.
+OriginalMassless~=nil then am.Massless=al.OriginalMassless end if al.
+TargetRootPriority~=nil and al.OriginalRootPriority~=nil then am.RootPriority=al
+.OriginalRootPriority end end local function restoreEntryRawProps(al,am)
+runSuppressedMultiWrite(al,am,rawRestoreBody)end local function
+adoptPendingReenables(al,am,an)if not(al and am and an)then return end local ao=
+#al if ao==0 then return end local ap=an._disabledConns local aq=an.
+_disabledConnSet local ar=1 while ar<=ao do local as=al[ar]if as.limb==am then
+al[ar]=al[ao]al[ao]=nil ao=ao-1 if not ap then ap={}an._disabledConns=ap end if
+not aq then aq=setmetatable({},{__mode='k'})an._disabledConnSet=aq end local at=
+as.conns for au=1,#at do local av=at[au]if not aq[av]then aq[av]=true ap[#ap+1]=
+av end end else ar=ar+1 end end end local function reenableDisabledConns(al,am)
+if am and aj[am]then return end local an=beginElevated()for ao=1,#al do pcall(al
+[ao].Enable,al[ao])end endElevated(an)end local function flushReenableBatches(al
+)if not al or#al==0 then return end local am=beginElevated()for an=1,#al do
+local ao=al[an]if not(ao.limb and aj[ao.limb])then local ap=ao.conns for aq=1,#
+ap do pcall(ap[aq].Enable,ap[aq])end end end endElevated(am)end local function
+detachEntrySignals(al,am,an,ao)local ap=ao or al.Limb al._realChangedSig=nil al.
+_realPropSigs=nil al._connEmptyAt=nil al._disabledConnSet=nil local aq=al.
+_disabledConns al._disabledConns=nil if aq and#aq>0 and am then if an then an[#
+an+1]={limb=ap,conns=aq,dueAt=os.clock()+O,framesLeft=P}return true elseif task.
+delay then task.delay(O,reenableDisabledConns,aq,ap)else task.defer(function()
+task.defer(reenableDisabledConns,aq,ap)end)end end return false end g._readSpoof
+=s(function(al,am,an,ao)if al._internalWrite then return false,nil end local ap=
+an~=nil and an or am if type(ap)=='string'then local aq=Z[ap]if type(aq)==
+'string'then return true,al[aq]elseif aq==nil then local ar=normalizeSpoofKey(ap
+)if ar~=ap then aq=Z[ar]if type(aq)=='string'then return true,al[aq]end end end
+ap=aq end if ap==R then local aq=al.Limb local ar=al.OriginalCOMOffset if aq and
+ar then if ao then if ao(aq,'Parent')~=nil then local as=ao(aq,'CFrame')if as
+then return true,as:PointToWorldSpace(ar)end end elseif aq.Parent~=nil then al.
+_internalWrite=true local as=aq.CFrame al._internalWrite=false if as then return
+true,as:PointToWorldSpace(ar)end end end return true,al.
+OriginalAssemblyCenterOfMass end return false,nil end)local function
+fireSignalConnections(al,am,...)if not(o and al)then return end local an,ao=
+pcall(getconnections,al)if not an or type(ao)~='table'then return end for ap=1,#
+ao do local aq=ao[ap]if aq.ForeignState~=true and aq.LuaConnection~=false then
+local ar=aq.Function if not(ar and ak[ar])then if aq.Enabled then if type(aq.
+Fire)=='function'then pcall(aq.Fire,aq,...)elseif type(ar)=='function'then task.
+spawn(ar,...)end elseif am and am[aq]and type(ar)=='function'then task.spawn(ar,
+...)end end end end end local al=s(function(al,am,an)am._connEmptyAt=nil local
+ao=am._disabledConnSet fireSignalConnections(getRealPropSig(am,al,an),ao)
+fireSignalConnections(am._realChangedSig,ao,an)end)g._writeSpoof=s(function(am,
+an,ao,ap,aq)if an._internalWrite then return false end local ar=ad[ao]if not ar
+then if aq then return false end ao=normalizeSpoofKey(ao)ar=ad[ao]if not ar then
+return false end end local as,at=ar.validate(ap)if not as then return false end
+ap=at local au=ar.canon aq=aq or ar.orig if(au=='RootPriority'and an.
+TargetRootPriority==nil)or(au=='Massless'and an.TargetMassless==nil)then an[aq]=
+ap return false end local av=an[aq]if av==ap then return true end if au=='Size'
+and type(an.OriginalMass)=='number'and typeof(av)=='Vector3'then local aw=av.X*
+av.Y*av.Z local ax=ap.X*ap.Y*ap.Z if aw>0 and ax>0 then local ay=an.OriginalMass
+local az=ay*(ax/aw)an.OriginalMass=az if type(an.OriginalAssemblyMass)=='number'
+then an.OriginalAssemblyMass=an.OriginalAssemblyMass+(az-ay)end end end an[aq]=
+ap local aw=beginElevated()al(am,an,au)endElevated(aw)return true end)local am=0
+local function sweepDeadLimbBlocked()local an=os.clock()if(an-am)<10 then return
+end am=an for ao in aj do if ao.Parent==nil then aj[ao]=nil end end end local an
+=checkcaller local ao=type local ap=string.byte local aq=string.find local ar=
+string.sub local as=aa local at=256 local au=s(function(au,av,aw,ax)if aw==R
+then local ay=g._readSpoof if ay then return ay(au,av,aw,ax)end return false,nil
+end if ao(av)~='string'or au._internalWrite or an()then return false,nil end if
+as[ap(av,1)]then local ay=aq(av,'\0',1,true)if ay then if ay>1 then local az=Z[
+ar(av,1,ay-1)]if az then if az~=R then return true,au[az]end local aA=g.
+_readSpoof if aA then return aA(au,av,az,ax)end end end return false,nil end end
+if g._readNegCount<at then Z[av]=false g._readNegCount+=1 end return false,nil
+end)local av=s(function(av,aw,ax,ay,az)if aw._internalWrite or an()then return
+false end if az then local aA=g._writeSpoof return aA~=nil and aA(av,aw,ax,ay,az
+)end if ao(ax)~='string'then return false end if as[ap(ax,1)]then local aA=aq(ax
+,'\0',1,true)if aA then if aA>1 then local aB=ar(ax,1,aA-1)local aC=_[aB]if aC
+then local aD=g._writeSpoof return aD~=nil and aD(av,aw,aB,ay,aC)end end return
+false end end if g._writeNegCount<at then _[ax]=false g._writeNegCount+=1 end
+return false end)local aw=
 '--!native\n--!optimize 2\nreturn function(activeLimbBlocked, activeSpoofRead, activeSpoofWrite, checkcallerFn, indexSlow, newIndexSlow, specialComTag)\n\tlocal originalIndex, originalNewIndex\n\tlocal function setOriginals(oi, oni)\n\t\toriginalIndex, originalNewIndex = oi, oni\n\tend\n\n\tlocal function rawIndexHook(...)\n\t\tlocal self = ...\n\t\tlocal data = activeLimbBlocked[self]\n\t\tif data then\n\t\t\tlocal _, key = ...\n\t\t\tlocal tag = activeSpoofRead[key]\n\t\t\tif tag ~= false then\n\t\t\t\tif tag then\n\t\t\t\t\tif not data._internalWrite and not checkcallerFn() then\n\t\t\t\t\t\tif tag ~= specialComTag then\n\t\t\t\t\t\t\treturn data[tag]\n\t\t\t\t\t\tend\n\t\t\t\t\t\tlocal hit, val = indexSlow(data, key, tag, originalIndex)\n\t\t\t\t\t\tif hit then\n\t\t\t\t\t\t\treturn val\n\t\t\t\t\t\tend\n\t\t\t\t\tend\n\t\t\t\telse\n\t\t\t\t\tlocal hit, val = indexSlow(data, key, nil, originalIndex)\n\t\t\t\t\tif hit then\n\t\t\t\t\t\treturn val\n\t\t\t\t\tend\n\t\t\t\tend\n\t\t\tend\n\t\tend\n\t\treturn originalIndex(...)\n\tend\n\n\tlocal function rawNewIndexHook(...)\n\t\tlocal self = ...\n\t\tlocal data = activeLimbBlocked[self]\n\t\tif data then\n\t\t\tlocal _, key, value = ...\n\t\t\tlocal orig = activeSpoofWrite[key]\n\t\t\tif orig ~= false then\n\t\t\t\tif newIndexSlow(self, data, key, value, orig) then\n\t\t\t\t\treturn\n\t\t\t\tend\n\t\t\tend\n\t\tend\n\t\treturn originalNewIndex(...)\n\tend\n\n\treturn rawIndexHook, rawNewIndexHook, setOriginals\nend'
-local function fallbackHookFactory(av,aw,ax,ay,az,aA,aB)local aC,aD
-local function setOriginals(aE,aF)aC,aD=aE,aF end local function rawIndexHook(
-...)local aE=...local aF=av[aE]if aF then local aG,aH=...local aI=aw[aH]if aI~=
-false then if aI then if not aF._internalWrite and not ay()then if aI~=aB then
-return aF[aI]end local aJ,aK=az(aF,aH,aI,aC)if aJ then return aK end end else
-local aJ,aK=az(aF,aH,nil,aC)if aJ then return aK end end end end return aC(...)
-end local function rawNewIndexHook(...)local aE=...local aF=av[aE]if aF then
-local aG,aH,aI=...local aJ=ax[aH]if aJ~=false then if aA(aE,aF,aH,aI,aJ)then
-return end end end return aD(...)end return rawIndexHook,rawNewIndexHook,
+local function fallbackHookFactory(ax,ay,az,aA,aB,aC,aD)local aE,aF
+local function setOriginals(aG,aH)aE,aF=aG,aH end local function rawIndexHook(
+...)local aG=...local aH=ax[aG]if aH then local aI,aJ=...local aK=ay[aJ]if aK~=
+false then if aK then if not aH._internalWrite and not aA()then if aK~=aD then
+return aH[aK]end local aL,aM=aB(aH,aJ,aK,aE)if aL then return aM end end else
+local aL,aM=aB(aH,aJ,nil,aE)if aL then return aM end end end end return aE(...)
+end local function rawNewIndexHook(...)local aG=...local aH=ax[aG]if aH then
+local aI,aJ,aK=...local aL=az[aJ]if aL~=false then if aC(aG,aH,aJ,aK,aL)then
+return end end end return aF(...)end return rawIndexHook,rawNewIndexHook,
 setOriginals end local function getOrCreateHookClosures()if g._idxClosure and g.
 _newIdxClosure and g._setHookOriginals then return g._idxClosure,g.
-_newIdxClosure,g._setHookOriginals end local av if j then local aw,ax=pcall(
-loadstring,au)if aw and type(ax)=='function'then local ay,az=pcall(ax)if ay and
-type(az)=='function'then av=az end end end if not av then av=fallbackHookFactory
-end local aw,ax,ay=av(ah,X,Y,al,as,at,P)g._idxClosure=s(aw)g._newIdxClosure=s(ax
-)g._setHookOriginals=ay return g._idxClosure,g._newIdxClosure,g.
+_newIdxClosure,g._setHookOriginals end local ax if j then local ay,az=pcall(
+loadstring,aw)if ay and type(az)=='function'then local aA,aB=pcall(az)if aA and
+type(aB)=='function'then ax=aB end end end if not ax then ax=fallbackHookFactory
+end local ay,az,aA=ax(aj,Z,_,an,au,av,R)g._idxClosure=s(ay)g._newIdxClosure=s(az
+)g._setHookOriginals=aA return g._idxClosure,g._newIdxClosure,g.
 _setHookOriginals end local function ensureHooksArmed()if g._hooksArmed then
-return true end if not n then return false end local av,aw,ax=
-getOrCreateHookClosures()local ay,az local aA=false local aB=false local aC if p
-then local aD,aE=pcall(hookmetamethod,game,'__index',av)if aD and aE then ay=aE
-aA=true local aF,aG=pcall(hookmetamethod,game,'__newindex',aw)if aF and aG then
-az=aG aB=true aC='hookmetamethod'else pcall(hookmetamethod,game,'__index',aE)ay=
-nil aA=false end end end if not(aA and aB)and q and r then local aD=
-getrawmetatable(game)setreadonly(aD,false)ay=aD.__index az=aD.__newindex aD.
-__index=av aD.__newindex=aw setreadonly(aD,true)aA=true aB=true aC='rawmt'end if
-aA and aB then ax(ay,az)g._origIndex=ay g._origNewIndex=az g._hookBackend=aC g.
-_hooksArmed=true g._hooksV2Installed=true g._hooksV2DynamicCOM=true X.
-AssemblyCenterOfMass=P X.assemblyCenterOfMass=P return true end return false end
-local function disarmHooks()if not g._hooksArmed then return end local av=g.
-_origIndex local aw=g._origNewIndex local ax=g._hookBackend if not(av and aw)
-then return end local ay=false if ax=='hookmetamethod'and p then local az=pcall(
-hookmetamethod,game,'__index',av)local aA=pcall(hookmetamethod,game,'__newindex'
-,aw)ay=az and aA elseif ax=='rawmt'and q and r then local az=getrawmetatable(
-game)setreadonly(az,false)az.__index=av az.__newindex=aw setreadonly(az,true)ay=
-true end if ay then g._hooksArmed=false g._hooksV2Installed=false g._origIndex=
+return true end if not n then return false end local ax,ay,az=
+getOrCreateHookClosures()local aA,aB local aC=false local aD=false local aE if p
+then local aF,aG=pcall(hookmetamethod,game,'__index',ax)if aF and aG then aA=aG
+aC=true local aH,aI=pcall(hookmetamethod,game,'__newindex',ay)if aH and aI then
+aB=aI aD=true aE='hookmetamethod'else pcall(hookmetamethod,game,'__index',aG)aA=
+nil aC=false end end end if not(aC and aD)and q and r then local aF=
+getrawmetatable(game)setreadonly(aF,false)aA=aF.__index aB=aF.__newindex aF.
+__index=ax aF.__newindex=ay setreadonly(aF,true)aC=true aD=true aE='rawmt'end if
+aC and aD then az(aA,aB)g._origIndex=aA g._origNewIndex=aB g._hookBackend=aE g.
+_hooksArmed=true g._hooksV2Installed=true g._hooksV2DynamicCOM=true Z.
+AssemblyCenterOfMass=R Z.assemblyCenterOfMass=R return true end return false end
+local function disarmHooks()if not g._hooksArmed then return end local ax=g.
+_origIndex local ay=g._origNewIndex local az=g._hookBackend if not(ax and ay)
+then return end local aA=false if az=='hookmetamethod'and p then local aB=pcall(
+hookmetamethod,game,'__index',ax)local aC=pcall(hookmetamethod,game,'__newindex'
+,ay)aA=aB and aC elseif az=='rawmt'and q and r then local aB=getrawmetatable(
+game)setreadonly(aB,false)aB.__index=ax aB.__newindex=ay setreadonly(aB,true)aA=
+true end if aA then g._hooksArmed=false g._hooksV2Installed=false g._origIndex=
 nil g._origNewIndex=nil end end g._disarmHooks=disarmHooks local function
-recalcEntryDistFields(av,aw)local ax=av.LimbRadius if not ax then return end av.
-_maxDistSq=(ax*aw+L)^2 av._minDistSq=(ax*M)^2 local ay=av._maxDistSq-av.
-_minDistSq av._rangeInvSq=(ay>0)and(1/ay)or 0 av._scaleStep=nil end
-local function applyEntryTargets(av,aw,ax,ay)av.BaseTargetSize=aw av.TargetSize=
-aw av.TargetTransparency=ay.LIMB_TRANSPARENCY av.TargetCanTouch=ay.
-LIMB_CAN_TOUCH==true av.TargetCastShadow=false if ax then av.TargetMassless=nil
-av.TargetRootPriority=nil else av.TargetMassless=true av.TargetRootPriority=K
-end av.LimbRadius=math.max(aw.X,aw.Y,aw.Z)*0.5 recalcEntryDistFields(av,ay.
-DYNAMIC_SCALE_RANGE_MULT or 1)end local function evalDynamicStep(av,aw,ax)local
-ay=av.BaseTargetSize local az=av.OriginalSize local aA=av._maxDistSq if not ay
-or not az or not aA or not ax then return G end local aB=aw-ax local aC=vector.
-dot(aB,aB)if aC>=aA then return G end local aD=av._minDistSq local aE=av.
-_rangeInvSq if not aE or aE<=0 then return G end if aC<=aD then return 0 end
-local aF=math.sqrt(math.clamp((aC-aD)*aE,0,1))local aG=aF*G local aH=av.
-_scaleStep if aH~=nil and aH>0 and aH<G then if math.abs(aG-aH)<I then return aH
-end end local aI=(aG+0.5)//1 if aI<1 then aI=1 elseif aI>=G then aI=G-1 end
-return aI end local function stepToSizeAndBound(av,aw)if aw>=G then return av.
-BaseTargetSize,'max'elseif aw<=0 then return av.OriginalSize,'min'end return av.
-OriginalSize:Lerp(av.BaseTargetSize,aw*H),nil end local function writeLimbSize(
-av,aw,ax,ay,az)setLimbPropSuppressed(av,aw,'Size',ax)av.TargetSize=ax av.
-_appliedSize=ax av._scaleBound=ay av._scaleStep=az end local function
-syncSizeWatchdog(av,aw,ax)av._watchSize=not ax end local function
-disconnectEntryWatchdogs(av)if av._watchConn then av._watchConn:Disconnect()av.
-_watchConn=nil end end local function setupLimbWatchdog(av,aw,ax)if not av or
-not aw then return end disconnectEntryWatchdogs(av)av._watchSize=not ax.
-DYNAMIC_SCALE_ENABLED local ay=av._realChangedSig if not ay then av.
-_internalWrite=true ay=aw.Changed av._internalWrite=false av._realChangedSig=ay
-end local az={}local aA=function(aA)if av._internalWrite or not aw.Parent then
-return end local aB=W[aA]if not aB then if aA=='Size'and av._watchSize then aB=
-'TargetSize'else return end end local aC=av[aB]if aC~=nil and aw[aA]~=aC then
-local aD=os.clock()local aE=az[aA]az[aA]=aD if aE and(aD-aE)<0.1 then av.
-_internalWrite=true rawWriteProp(aw,aA,aC)av._internalWrite=false else local aF=
-beginElevated()setLimbPropSuppressed(av,aw,aA,aC)endElevated(aF)end if aA==
-'Size'then av._appliedSize=aC end end end ai[aA]=true av._watchConn=ay:Connect(
-aA)end local av={}av.__index=av function av:_saveEntryData(aw,ax)local ay=self.
-_playerCache local az=ay[aw]if az then if az.Limb==ax then return az end local
-aA=az.Limb if aA then disconnectEntryWatchdogs(az)local aB=aA.Parent~=nil if aB
-then restoreEntryRawProps(az,aA)end ah[aA]=nil if detachEntrySignals(az,aB,self.
-_pendingReenables)then self:_syncHeartbeat()end end az._appliedSize=nil az.
-_scaleBound=nil az._scaleStep=nil else az={Character=false,Limb=false,
+recalcEntryDistFields(ax,ay)local az=ax.LimbRadius if not az then return end ax.
+_maxDistSq=(az*ay+L)^2 ax._minDistSq=(az*M)^2 local aA=ax._maxDistSq-ax.
+_minDistSq ax._rangeInvSq=(aA>0)and(1/aA)or 0 ax._scaleStep=nil end
+local function applyEntryTargets(ax,ay,az,aA)ax.BaseTargetSize=ay ax.TargetSize=
+ay ax.TargetTransparency=aA.LIMB_TRANSPARENCY ax.TargetCanTouch=aA.
+LIMB_CAN_TOUCH==true ax.TargetCastShadow=false if az then ax.TargetMassless=nil
+ax.TargetRootPriority=nil else ax.TargetMassless=true ax.TargetRootPriority=K
+end ax.LimbRadius=math.max(ay.X,ay.Y,ay.Z)*0.5 recalcEntryDistFields(ax,aA.
+DYNAMIC_SCALE_RANGE_MULT or 1)end local function evalDynamicStep(ax,ay,az)local
+aA=ax.BaseTargetSize local aB=ax.OriginalSize local aC=ax._maxDistSq if not aA
+or not aB or not aC or not az then return G end local aD=ay-az local aE=vector.
+dot(aD,aD)if aE>=aC then return G end local aF=ax._minDistSq local aG=ax.
+_rangeInvSq if not aG or aG<=0 then return G end if aE<=aF then return 0 end
+local aH=math.sqrt(math.clamp((aE-aF)*aG,0,1))local aI=aH*G local aJ=ax.
+_scaleStep if aJ~=nil and aJ>0 and aJ<G then if math.abs(aI-aJ)<I then return aJ
+end end local aK=(aI+0.5)//1 if aK<1 then aK=1 elseif aK>=G then aK=G-1 end
+return aK end local function stepToSizeAndBound(ax,ay)if ay>=G then return ax.
+BaseTargetSize,'max'elseif ay<=0 then return ax.OriginalSize,'min'end return ax.
+OriginalSize:Lerp(ax.BaseTargetSize,ay*H),nil end local function writeLimbSize(
+ax,ay,az,aA,aB)setLimbPropSuppressed(ax,ay,'Size',az)ax.TargetSize=az ax.
+_appliedSize=az ax._scaleBound=aA ax._scaleStep=aB end local function
+syncSizeWatchdog(ax,ay,az)ax._watchSize=not az end local function
+disconnectEntryWatchdogs(ax)if ax._watchConn then ax._watchConn:Disconnect()ax.
+_watchConn=nil end end local function setupLimbWatchdog(ax,ay,az)if not ax or
+not ay then return end disconnectEntryWatchdogs(ax)ax._watchSize=not az.
+DYNAMIC_SCALE_ENABLED local aA=ax._realChangedSig if not aA then ax.
+_internalWrite=true aA=ay.Changed ax._internalWrite=false ax._realChangedSig=aA
+end local aB=function(aB)if ax._internalWrite or not ay.Parent then return end
+local aC=Y[aB]if not aC then if aB=='Size'and ax._watchSize then aC='TargetSize'
+else return end end local aD=ax[aC]if aD~=nil and ay[aB]~=aD then local aE=
+beginElevated()setLimbPropSuppressed(ax,ay,aB,aD)endElevated(aE)if aB=='Size'
+then ax._appliedSize=aD end end end ak[aB]=true ax._watchConn=aA:Connect(aB)end
+local ax={}ax.__index=ax function ax:_saveEntryData(ay,az)local aA=self.
+_playerCache local aB=aA[ay]if aB then if aB.Limb==az then return aB end local
+aC=aB.Limb if aC then disconnectEntryWatchdogs(aB)local aD=aC.Parent~=nil if aD
+then restoreEntryRawProps(aB,aC)end aj[aC]=nil if detachEntrySignals(aB,aD,self.
+_pendingReenables,aC)then self:_syncHeartbeat()end end aB._appliedSize=nil aB.
+_scaleBound=nil aB._scaleStep=nil else aB={Character=false,Limb=false,
 OriginalSize=false,OriginalTransparency=false,OriginalCanTouch=false,
 OriginalCastShadow=false,OriginalMassless=false,OriginalRootPriority=false,
 OriginalMass=false,OriginalAssemblyMass=false,OriginalCenterOfMass=false,
@@ -347,122 +357,122 @@ TargetSize=false,TargetTransparency=false,TargetCanTouch=false,TargetCastShadow=
 false,TargetMassless=nil,TargetRootPriority=nil,LimbRadius=false,_internalWrite=
 false,_appliedSize=nil,_scaleBound=nil,_scaleStep=nil,_maxDistSq=nil,_minDistSq=
 nil,_rangeInvSq=nil,_watchSize=false,_watchConn=nil,_realChangedSig=false,
-_realPropSigs=nil,_disabledConns=nil,_disabledConnSet=nil,_connEmptyAt=nil}ay[aw
-]=az local aA=self._cacheCount+1 self._cacheCount=aA self._cacheList[aA]=az self
-._cacheIndex[aw]=aA end az._internalWrite=true az.Character=aw az.Limb=ax az.
-OriginalSize=ax.Size az.OriginalTransparency=ax.Transparency az.OriginalCanTouch
-=ax.CanTouch az.OriginalCastShadow=ax.CastShadow az.OriginalMassless=ax.Massless
-az.OriginalRootPriority=ax.RootPriority az._realChangedSig=ax.Changed local aA=
-ensureHooksArmed()if aA then capturePhysicsSnapshot(az,ax)end az._internalWrite=
-false ah[ax]=az g._active=true sweepDeadLimbBlocked()return az end function av:
-_syncESPLocalCharacter(aw)if self._ESP and type(self._ESP.SetLocalCharacter)==
-'function'then self._ESP:SetLocalCharacter(aw)end end function av:
-_updateLocalCharacter()local aw if self._manager and type(self._manager.
-GetLocalCharacter)=='function'then aw=self._manager:GetLocalCharacter()end if
-not aw then local ax=self._customLocalChar if ax and ax.Parent then aw=ax else
-self._customLocalChar=nil aw=f and f.Character or nil end end self._localChar=aw
-if self._manager and type(self._manager.GetLocalAnchor)=='function'then self.
-_localHRP=self._manager:GetLocalAnchor()else self._localHRP=w(aw)end self:
-_syncESPLocalCharacter(aw)if aw and(self._playerCache[aw]or self._trackedTargets
-[aw]~=nil)then local ax=beginElevated()self:_onTargetRemoved(aw)endElevated(ax)
-end end function av:_getLocalPosition()local aw=self._localHRP if aw and aw.
-Parent then return aw.Position end if self._manager and type(self._manager.
-GetLocalAnchor)=='function'then aw=self._manager:GetLocalAnchor()self._localHRP=
-aw if aw and aw.Parent then return aw.Position end end local ax=self._localChar
-if ax and ax.Parent then aw=w(ax)self._localHRP=aw if aw and aw.Parent then
-return aw.Position end elseif self._customLocalChar then self._customLocalChar=
-nil self._localChar=nil end local ay=e.CurrentCamera return ay and ay.CFrame.
-Position or nil end local function rawApplyTargetsBody(aw,ax)local ay=g.
-_origNewIndex if ay then if ax.Size~=aw.TargetSize then ay(ax,'Size',aw.
-TargetSize)end if ax.Transparency~=aw.TargetTransparency then ay(ax,
-'Transparency',aw.TargetTransparency)end if ax.CanTouch~=aw.TargetCanTouch then
-ay(ax,'CanTouch',aw.TargetCanTouch)end if ax.CastShadow~=aw.TargetCastShadow
-then ay(ax,'CastShadow',aw.TargetCastShadow)end if aw.TargetMassless~=nil and ax
-.Massless~=aw.TargetMassless then ay(ax,'Massless',aw.TargetMassless)end if aw.
-TargetRootPriority~=nil and ax.RootPriority~=aw.TargetRootPriority then ay(ax,
-'RootPriority',aw.TargetRootPriority)end return end if ax.Size~=aw.TargetSize
-then ax.Size=aw.TargetSize end if ax.Transparency~=aw.TargetTransparency then ax
-.Transparency=aw.TargetTransparency end if ax.CanTouch~=aw.TargetCanTouch then
-ax.CanTouch=aw.TargetCanTouch end if ax.CastShadow~=aw.TargetCastShadow then ax.
-CastShadow=aw.TargetCastShadow end if aw.TargetMassless~=nil and ax.Massless~=aw
-.TargetMassless then ax.Massless=aw.TargetMassless end if aw.TargetRootPriority
-~=nil and ax.RootPriority~=aw.TargetRootPriority then ax.RootPriority=aw.
-TargetRootPriority end end function av:_syncLimbProperties(aw,ax,ay,az)local aA=
-self._settings local aB=self._limbSizeVec local aC=ax.Name=='HumanoidRootPart'
-applyEntryTargets(aw,aB,aC,aA)local aD,aE,aF if aA.DYNAMIC_SCALE_ENABLED then
-local aG=az or self:_getLocalPosition()if aG then aF=evalDynamicStep(aw,ax.
-Position,aG)else aF=G end aD,aE=stepToSizeAndBound(aw,aF)else aF=G aD,aE=aB,
-'max'end aw.TargetSize=aD aw._appliedSize=aD aw._scaleBound=aE aw._scaleStep=aF
-runSuppressedMultiWrite(aw,ax,rawApplyTargetsBody)if ay or not aw._watchConn
-then setupLimbWatchdog(aw,ax,aA)end end function av:_cancelESPRetry(aw)local ax=
-self._espRetryConns[aw]if ax then self._espRetryConns[aw]=nil if ax.Connected
-then ax:Disconnect()end end end function av:_enqueueESPRetry(aw)if not aw or
-self._espRetryConns[aw]then return end if not self._running or self._destroyed
-or not self._settings.ESP or not self._ESP then return end if aw.Parent~=nil
-then local ax=self._targetAnchors[aw]local ay=self._targetHumanoids[aw]if self.
-_ESP:Track(aw,ax,ay)then return end end local ax=self._runId self._espRetryConns
-[aw]=aw.AncestryChanged:Connect(function()if self._destroyed or not self.
-_running or self._runId~=ax or self._trackedTargets[aw]==nil or not self.
-_settings.ESP or not self._ESP then self:_cancelESPRetry(aw)return end if aw.
-Parent~=nil then local ay=beginElevated()local az=self._targetAnchors[aw]local
-aA=self._targetHumanoids[aw]if(not az or not az.Parent)and self._manager and
-type(self._manager.GetTargetContext)=='function'then local aB,aC=self._manager:
-GetTargetContext(aw)az=aB or az aA=aC or aA self._targetAnchors[aw]=az self.
-_targetHumanoids[aw]=aA end if self._ESP:Track(aw,az,aA)then self:
-_cancelESPRetry(aw)end endElevated(ay)end end)end function av:_attachVisuals(aw,
-ax,ay)if ax==nil and ay==nil and self._manager and type(self._manager.
-GetTargetContext)=='function'then ax,ay=self._manager:GetTargetContext(aw)end if
-ax then self._targetAnchors[aw]=ax end if ay then self._targetHumanoids[aw]=ay
-end if self._settings.ESP and self._ESP then if not self._ESP:Track(aw,ax or
-self._targetAnchors[aw],ay or self._targetHumanoids[aw])then self:
-_enqueueESPRetry(aw)end end if self._settings.CHAMS and self._CHAMS then local
-az=self._cachedChamsConfig if not az then az=self:_buildChamsConfig()self.
-_cachedChamsConfig=az end self._chamsActive=true self._CHAMS.AddHighlight(aw,
-self._chamsSourceKey,az,0,true,ax or self._targetAnchors[aw])end end function av
-:_detachVisuals(aw)self:_cancelESPRetry(aw)if self._ESP then self._ESP:Untrack(
-aw)end if self._CHAMS and self._chamsActive then self._CHAMS.RemoveHighlight(aw,
-self._chamsSourceKey)end end function av:_isLocalChar(aw)return aw==self.
-_localChar or aw==self._customLocalChar or(f and f.Character==aw)end function av
-:_markTargetActive(aw,ax,ay,az)if ay then self._targetAnchors[ax]=ay end if az
-then self._targetHumanoids[ax]=az end if self._trackedTargets[ax]==nil then self
-._trackedTargets[ax]=aw or false self:_attachVisuals(ax,ay,az)elseif aw then
-self._trackedTargets[ax]=aw end end function av:_canTrackCategory(aw)if not self
-._running or self._destroyed then return false end if aw~=nil then return self.
+_realPropSigs=nil,_disabledConns=nil,_disabledConnSet=nil,_connEmptyAt=nil}aA[ay
+]=aB local aC=self._cacheCount+1 self._cacheCount=aC self._cacheList[aC]=aB self
+._cacheIndex[ay]=aC end aB._internalWrite=true aB.Character=ay aB.Limb=az aB.
+OriginalSize=az.Size aB.OriginalTransparency=az.Transparency aB.OriginalCanTouch
+=az.CanTouch aB.OriginalCastShadow=az.CastShadow aB.OriginalMassless=az.Massless
+aB.OriginalRootPriority=az.RootPriority aB._realChangedSig=az.Changed local aC=
+ensureHooksArmed()if aC then capturePhysicsSnapshot(aB,az)end aB._internalWrite=
+false adoptPendingReenables(self._pendingReenables,az,aB)aj[az]=aB g._active=
+true sweepDeadLimbBlocked()return aB end function ax:_syncESPLocalCharacter(ay)
+if self._ESP and type(self._ESP.SetLocalCharacter)=='function'then self._ESP:
+SetLocalCharacter(ay)end end function ax:_updateLocalCharacter()local ay if self
+._manager and type(self._manager.GetLocalCharacter)=='function'then ay=self.
+_manager:GetLocalCharacter()end if not ay then local az=self._customLocalChar if
+az and az.Parent then ay=az else self._customLocalChar=nil ay=f and f.Character
+or nil end end self._localChar=ay if self._manager and type(self._manager.
+GetLocalAnchor)=='function'then self._localHRP=self._manager:GetLocalAnchor()
+else self._localHRP=w(ay)end self:_syncESPLocalCharacter(ay)if ay and(self.
+_playerCache[ay]or self._trackedTargets[ay]~=nil)then local az=beginElevated()
+self:_onTargetRemoved(ay)endElevated(az)end end function ax:_getLocalPosition()
+local ay=self._localHRP if ay and ay.Parent then return ay.Position end if self.
+_manager and type(self._manager.GetLocalAnchor)=='function'then ay=self._manager
+:GetLocalAnchor()self._localHRP=ay if ay and ay.Parent then return ay.Position
+end end local az=self._localChar if az and az.Parent then ay=w(az)self._localHRP
+=ay if ay and ay.Parent then return ay.Position end elseif self._customLocalChar
+then self._customLocalChar=nil self._localChar=nil end local aA=e.CurrentCamera
+return aA and aA.CFrame.Position or nil end local function rawApplyTargetsBody(
+ay,az)local aA=g._origNewIndex if aA then if az.Size~=ay.TargetSize then aA(az,
+'Size',ay.TargetSize)end if az.Transparency~=ay.TargetTransparency then aA(az,
+'Transparency',ay.TargetTransparency)end if az.CanTouch~=ay.TargetCanTouch then
+aA(az,'CanTouch',ay.TargetCanTouch)end if az.CastShadow~=ay.TargetCastShadow
+then aA(az,'CastShadow',ay.TargetCastShadow)end if ay.TargetMassless~=nil and az
+.Massless~=ay.TargetMassless then aA(az,'Massless',ay.TargetMassless)end if ay.
+TargetRootPriority~=nil and az.RootPriority~=ay.TargetRootPriority then aA(az,
+'RootPriority',ay.TargetRootPriority)end return end if az.Size~=ay.TargetSize
+then az.Size=ay.TargetSize end if az.Transparency~=ay.TargetTransparency then az
+.Transparency=ay.TargetTransparency end if az.CanTouch~=ay.TargetCanTouch then
+az.CanTouch=ay.TargetCanTouch end if az.CastShadow~=ay.TargetCastShadow then az.
+CastShadow=ay.TargetCastShadow end if ay.TargetMassless~=nil and az.Massless~=ay
+.TargetMassless then az.Massless=ay.TargetMassless end if ay.TargetRootPriority
+~=nil and az.RootPriority~=ay.TargetRootPriority then az.RootPriority=ay.
+TargetRootPriority end end function ax:_syncLimbProperties(ay,az,aA,aB)local aC=
+self._settings local aD=self._limbSizeVec local aE=az.Name=='HumanoidRootPart'
+applyEntryTargets(ay,aD,aE,aC)local aF,aG,aH if aC.DYNAMIC_SCALE_ENABLED then
+local aI=aB or self:_getLocalPosition()if aI then aH=evalDynamicStep(ay,az.
+Position,aI)else aH=G end aF,aG=stepToSizeAndBound(ay,aH)else aH=G aF,aG=aD,
+'max'end ay.TargetSize=aF ay._appliedSize=aF ay._scaleBound=aG ay._scaleStep=aH
+runSuppressedMultiWrite(ay,az,rawApplyTargetsBody)if aA or not ay._watchConn
+then setupLimbWatchdog(ay,az,aC)end end function ax:_cancelESPRetry(ay)local az=
+self._espRetryConns[ay]if az then self._espRetryConns[ay]=nil if az.Connected
+then az:Disconnect()end end end function ax:_enqueueESPRetry(ay)if not ay or
+self._espRetryConns[ay]then return end if not self._running or self._destroyed
+or not self._settings.ESP or not self._ESP then return end if ay.Parent~=nil
+then local az=self._targetAnchors[ay]local aA=self._targetHumanoids[ay]if self.
+_ESP:Track(ay,az,aA)then return end end local az=self._runId self._espRetryConns
+[ay]=ay.AncestryChanged:Connect(function()if self._destroyed or not self.
+_running or self._runId~=az or self._trackedTargets[ay]==nil or not self.
+_settings.ESP or not self._ESP then self:_cancelESPRetry(ay)return end if ay.
+Parent~=nil then local aA=beginElevated()local aB=self._targetAnchors[ay]local
+aC=self._targetHumanoids[ay]if(not aB or not aB.Parent)and self._manager and
+type(self._manager.GetTargetContext)=='function'then local aD,aE=self._manager:
+GetTargetContext(ay)aB=aD or aB aC=aE or aC self._targetAnchors[ay]=aB self.
+_targetHumanoids[ay]=aC end if self._ESP:Track(ay,aB,aC)then self:
+_cancelESPRetry(ay)end endElevated(aA)end end)end function ax:_attachVisuals(ay,
+az,aA)if az==nil and aA==nil and self._manager and type(self._manager.
+GetTargetContext)=='function'then az,aA=self._manager:GetTargetContext(ay)end if
+az then self._targetAnchors[ay]=az end if aA then self._targetHumanoids[ay]=aA
+end if self._settings.ESP and self._ESP then if not self._ESP:Track(ay,az or
+self._targetAnchors[ay],aA or self._targetHumanoids[ay])then self:
+_enqueueESPRetry(ay)end end if self._settings.CHAMS and self._CHAMS then local
+aB=self._cachedChamsConfig if not aB then aB=self:_buildChamsConfig()self.
+_cachedChamsConfig=aB end self._chamsActive=true self._CHAMS.AddHighlight(ay,
+self._chamsSourceKey,aB,0,true,az or self._targetAnchors[ay])end end function ax
+:_detachVisuals(ay)self:_cancelESPRetry(ay)if self._ESP then self._ESP:Untrack(
+ay)end if self._CHAMS and self._chamsActive then self._CHAMS.RemoveHighlight(ay,
+self._chamsSourceKey)end end function ax:_isLocalChar(ay)return ay==self.
+_localChar or ay==self._customLocalChar or(f and f.Character==ay)end function ax
+:_markTargetActive(ay,az,aA,aB)if aA then self._targetAnchors[az]=aA end if aB
+then self._targetHumanoids[az]=aB end if self._trackedTargets[az]==nil then self
+._trackedTargets[az]=ay or false self:_attachVisuals(az,aA,aB)elseif ay then
+self._trackedTargets[az]=ay end end function ax:_canTrackCategory(ay)if not self
+._running or self._destroyed then return false end if ay~=nil then return self.
 _settings.PLAYER_ENABLED==true end return self._settings.NPC_ENABLED==true end
-function av:_onTargetAdded(aw,ax,ay,az)if not ax or not self:_canTrackCategory(
-aw)or self:_isLocalChar(ax)then return end local aA=beginElevated()self:
-_markTargetActive(aw,ax,ay,az)endElevated(aA)end function av:_onTargetRemoved(aw
-)if not aw then return end local ax=beginElevated()self._trackedTargets[aw]=nil
-self._targetAnchors[aw]=nil self._targetHumanoids[aw]=nil self:_restoreLimb(aw)
-self:_detachVisuals(aw)endElevated(ax)end function av:_onTargetRevived(aw,ax,ay,
-az)if not ax or not self:_canTrackCategory(aw)or self:_isLocalChar(ax)then
-return end local aA=beginElevated()self:_markTargetActive(aw,ax,ay,az)
-endElevated(aA)end function av:_applyLimb(aw,ax)local ay=self:_saveEntryData(aw,
-ax)if not ay then return end self:_syncLimbProperties(ay,ax,true)self:
-_syncHeartbeat()end function av:_restoreLimb(aw,ax)local ay=self._playerCache
-local az=ay[aw]if not az then return end disconnectEntryWatchdogs(az)local aA=ax
-or az.Limb local aB=aA~=nil and aA.Parent~=nil if aB then restoreEntryRawProps(
-az,aA)end if aA then ah[aA]=nil end if az.Limb and az.Limb~=aA then if az.Limb.
-Parent~=nil then restoreEntryRawProps(az,az.Limb)end ah[az.Limb]=nil end local
-aC=detachEntrySignals(az,aB,self._pendingReenables)ay[aw]=nil local aD=self.
-_cacheIndex[aw]local aE=self._cacheCount if aD then self._cacheIndex[aw]=nil
-local aF=self._cacheList if aD~=aE then local aG=aF[aE]aF[aD]=aG self.
-_cacheIndex[aG.Character]=aD if self._cosmeticCursor>0 and aD<self.
-_cosmeticCursor and aE>=self._cosmeticCursor then self._cosmeticCursor=aD end
-end aF[aE]=nil if self._scaleCursor>aE-1 then self._scaleCursor=1 end if self.
-_cosmeticCursor>aE-1 then self._cosmeticCursor=0 end end if aE>0 then aE=aE-1
-self._cacheCount=aE end if aE<=0 then g._active=false self._cosmeticCursor=0
-disarmHooks()end if aC or aE<=0 then self:_syncHeartbeat()end
-sweepDeadLimbBlocked()table.clear(az)end function av:_applyLimbs(aw,ax,ay)if not
-ax or not ay or not self:_canTrackCategory(aw)or self:_isLocalChar(ax)then
-return end local az=beginElevated()self:_markTargetActive(aw,ax)if self.
+function ax:_onTargetAdded(ay,az,aA,aB)if not az or not self:_canTrackCategory(
+ay)or self:_isLocalChar(az)then return end local aC=beginElevated()self:
+_markTargetActive(ay,az,aA,aB)endElevated(aC)end function ax:_onTargetRemoved(ay
+)if not ay then return end local az=beginElevated()self._trackedTargets[ay]=nil
+self._targetAnchors[ay]=nil self._targetHumanoids[ay]=nil self:_restoreLimb(ay)
+self:_detachVisuals(ay)endElevated(az)end function ax:_onTargetRevived(ay,az,aA,
+aB)if not az or not self:_canTrackCategory(ay)or self:_isLocalChar(az)then
+return end local aC=beginElevated()self:_markTargetActive(ay,az,aA,aB)
+endElevated(aC)end function ax:_applyLimb(ay,az)local aA=self:_saveEntryData(ay,
+az)if not aA then return end self:_syncLimbProperties(aA,az,true)self:
+_syncHeartbeat()end function ax:_restoreLimb(ay,az)local aA=self._playerCache
+local aB=aA[ay]if not aB then return end disconnectEntryWatchdogs(aB)local aC=az
+or aB.Limb local aD=aC~=nil and aC.Parent~=nil if aD then restoreEntryRawProps(
+aB,aC)end if aC then aj[aC]=nil end if aB.Limb and aB.Limb~=aC then if aB.Limb.
+Parent~=nil then restoreEntryRawProps(aB,aB.Limb)end aj[aB.Limb]=nil end local
+aE=detachEntrySignals(aB,aD,self._pendingReenables,aC)aA[ay]=nil local aF=self.
+_cacheIndex[ay]local aG=self._cacheCount if aF then self._cacheIndex[ay]=nil
+local aH=self._cacheList if aF~=aG then local aI=aH[aG]aH[aF]=aI self.
+_cacheIndex[aI.Character]=aF if self._cosmeticCursor>0 and aF<self.
+_cosmeticCursor and aG>=self._cosmeticCursor then self._cosmeticCursor=aF end
+end aH[aG]=nil if self._scaleCursor>aG-1 then self._scaleCursor=1 end if self.
+_cosmeticCursor>aG-1 then self._cosmeticCursor=0 end end if aG>0 then aG=aG-1
+self._cacheCount=aG end if aG<=0 then g._active=false self._cosmeticCursor=0
+disarmHooks()end if aE or aG<=0 then self:_syncHeartbeat()end
+sweepDeadLimbBlocked()table.clear(aB)end function ax:_applyLimbs(ay,az,aA)if not
+az or not aA or not self:_canTrackCategory(ay)or self:_isLocalChar(az)then
+return end local aB=beginElevated()self:_markTargetActive(ay,az)if self.
 _customHitboxMode then if type(self._customHitboxSync)=='function'then pcall(
-self._customHitboxSync,self)end else self:_applyLimb(ax,ay)end endElevated(az)
-end function av:_removeLimbs(aw,ax,ay)if self._suppressOnLimbLost or not ax then
-return end local az=beginElevated()self:_restoreLimb(ax,ay)if self.
-_trackedTargets[ax]==nil or not ax.Parent then self._trackedTargets[ax]=nil self
-._targetAnchors[ax]=nil self._targetHumanoids[ax]=nil self:_detachVisuals(ax)end
-endElevated(az)end function av:_needsHeartbeat()if self._destroyed then return
+self._customHitboxSync,self)end else self:_applyLimb(az,aA)end endElevated(aB)
+end function ax:_removeLimbs(ay,az,aA)if self._suppressOnLimbLost or not az then
+return end local aB=beginElevated()self:_restoreLimb(az,aA)if self.
+_trackedTargets[az]==nil or not az.Parent then self._trackedTargets[az]=nil self
+._targetAnchors[az]=nil self._targetHumanoids[az]=nil self:_detachVisuals(az)end
+endElevated(aB)end function ax:_needsHeartbeat()if self._destroyed then return
 false end if#self._pendingReenables>0 then return true end if not self._running
 then return false end if self._dirtyESP or self._dirtyCHAMS or self.
 _dirtyCosmetic or self._cosmeticCursor>0 then return true end if self._settings.
@@ -470,176 +480,182 @@ DYNAMIC_SCALE_ENABLED and self._cacheCount>0 then return true end if self.
 _chamsActive and self._CHAMS and type(self._CHAMS.NeedsBudgetStep)=='function'
 and self._CHAMS.NeedsBudgetStep()then return true end if self._manager and type(
 self._manager.HasPendingTickWork)=='function'and self._manager:
-HasPendingTickWork()then return true end return false end function av:
-_syncHeartbeat()if self._destroyed then return end local aw=self:
-_needsHeartbeat()if aw and not self._hbActive then self._hbActive=true self.
-_conns:Connect(d.Heartbeat,function(ax)self:_onHeartbeat(ax)end,'MainHeartbeat')
-elseif not aw and self._hbActive then self._hbActive=false self._conns:
-Disconnect('MainHeartbeat')self._scaleCursor=1 end end function av:
-_stopAuxQueues()for aw,ax in self._espRetryConns do if ax and ax.Connected then
-ax:Disconnect()end end table.clear(self._espRetryConns)end function av:_syncESP(
-aw)local ax=self._settings if ax.ESP then local ay=ensureBundledModule('ESP')if
-self._destroyed then return end if not ax.ESP then if self._ESP then self._ESP:
-Destroy()self._ESP=nil end return end if ay then if not self._ESP then self._ESP
-=ay.new(self:_buildESPConfig())self:_syncESPLocalCharacter(self._localChar)if
-self._running then self._ESP:Start()for az in self._trackedTargets do if not
-self._ESP:Track(az,self._targetAnchors[az],self._targetHumanoids[az])then self:
-_enqueueESPRetry(az)end end end else self._ESP:SetOptions(self:_buildESPConfig()
-)end else ax.ESP=false end elseif self._ESP then self:_stopAuxQueues()self._ESP:
-Destroy()self._ESP=nil end end function av:_detachAllChams(aw)local ax=self.
-_CHAMS if not ax then self._chamsActive=false return end if aw and type(ax.
-SetExternalTicker)=='function'then ax.SetExternalTicker(false)end if aw and
-type(ax.SetOriginProvider)=='function'then ax.SetOriginProvider(nil)end if self.
-_chamsActive then if type(ax.RemoveSource)=='function'then ax.RemoveSource(self.
-_chamsSourceKey)else for ay in self._trackedTargets do ax.RemoveHighlight(ay,
-self._chamsSourceKey)end end end self._chamsActive=false end function av:
-_syncChams(aw)local ax=self._settings self._cachedChamsConfig=nil if ax.CHAMS
-then local ay=ensureBundledModule('CHAMS')if self._destroyed then return end if
-ax.CHAMS then if ay then self._CHAMS=ay if type(ay.SetOriginProvider)==
-'function'then ay.SetOriginProvider(self._originProviderFn)end if type(ay.
-SetExternalTicker)=='function'then ay.SetExternalTicker(true,self.
-_wakeHeartbeatFn)end local az=self:_buildChamsConfig()self._cachedChamsConfig=az
+HasPendingTickWork()then return true end return false end function ax:
+_syncHeartbeat()if self._destroyed then return end local ay=self:
+_needsHeartbeat()if ay and not self._hbActive then self._hbActive=true self.
+_conns:Connect(d.Heartbeat,function(az)self:_onHeartbeat(az)end,'MainHeartbeat')
+elseif not ay and self._hbActive then self._hbActive=false self._conns:
+Disconnect('MainHeartbeat')self._scaleCursor=1 end end function ax:
+_stopAuxQueues()for ay,az in self._espRetryConns do if az and az.Connected then
+az:Disconnect()end end table.clear(self._espRetryConns)end function ax:_syncESP(
+ay)local az=self._settings if az.ESP then local aA=ensureBundledModule('ESP')if
+self._destroyed then return end if not az.ESP then if self._ESP then self._ESP:
+Destroy()self._ESP=nil end return end if aA then if not self._ESP then self._ESP
+=aA.new(self:_buildESPConfig())self:_syncESPLocalCharacter(self._localChar)if
+self._running then self._ESP:Start()for aB in self._trackedTargets do if not
+self._ESP:Track(aB,self._targetAnchors[aB],self._targetHumanoids[aB])then self:
+_enqueueESPRetry(aB)end end end else self._ESP:SetOptions(self:_buildESPConfig()
+)end else az.ESP=false end elseif self._ESP then self:_stopAuxQueues()self._ESP:
+Destroy()self._ESP=nil end end function ax:_detachAllChams(ay)local az=self.
+_CHAMS if not az then self._chamsActive=false return end if ay and type(az.
+SetExternalTicker)=='function'then az.SetExternalTicker(false)end if ay and
+type(az.SetOriginProvider)=='function'then az.SetOriginProvider(nil)end if self.
+_chamsActive then if type(az.RemoveSource)=='function'then az.RemoveSource(self.
+_chamsSourceKey)else for aA in self._trackedTargets do az.RemoveHighlight(aA,
+self._chamsSourceKey)end end end self._chamsActive=false end function ax:
+_syncChams(ay)local az=self._settings self._cachedChamsConfig=nil if az.CHAMS
+then local aA=ensureBundledModule('CHAMS')if self._destroyed then return end if
+az.CHAMS then if aA then self._CHAMS=aA if type(aA.SetOriginProvider)==
+'function'then aA.SetOriginProvider(self._originProviderFn)end if type(aA.
+SetExternalTicker)=='function'then aA.SetExternalTicker(true,self.
+_wakeHeartbeatFn)end local aB=self:_buildChamsConfig()self._cachedChamsConfig=aB
 if self._running and next(self._trackedTargets)~=nil then self._chamsActive=true
-for aA in self._trackedTargets do if not ay.UpdateHighlight(aA,self.
-_chamsSourceKey,az)then ay.AddHighlight(aA,self._chamsSourceKey,az,0,true,self.
-_targetAnchors[aA])end end if type(ay.StepBudget)=='function'then ay.StepBudget(
-self:_getLocalPosition(),true)end self:_syncHeartbeat()end return else ax.CHAMS=
-false end end end self:_detachAllChams(true)self:_syncHeartbeat()end function av
-:_restoreAllCachedLimbs()local aw=self._cacheList for ax=self._cacheCount,1,-1
-do local ay=aw[ax]if ay and ay.Character then self:_restoreLimb(ay.Character,ay.
-Limb)end end table.clear(self._playerCache)table.clear(aw)table.clear(self.
-_cacheIndex)self._cacheCount=0 table.clear(ah)g._active=false disarmHooks()end
-function av:_teardownAllTargets()self:_restoreAllCachedLimbs()self:
+for aC in self._trackedTargets do if not aA.UpdateHighlight(aC,self.
+_chamsSourceKey,aB)then aA.AddHighlight(aC,self._chamsSourceKey,aB,0,true,self.
+_targetAnchors[aC])end end if type(aA.StepBudget)=='function'then aA.StepBudget(
+self:_getLocalPosition(),true)end self:_syncHeartbeat()end return else az.CHAMS=
+false end end end self:_detachAllChams(true)self:_syncHeartbeat()end function ax
+:_restoreAllCachedLimbs()local ay=self._cacheList for az=self._cacheCount,1,-1
+do local aA=ay[az]if aA and aA.Character then self:_restoreLimb(aA.Character,aA.
+Limb)end end table.clear(self._playerCache)table.clear(ay)table.clear(self.
+_cacheIndex)self._cacheCount=0 table.clear(aj)g._active=false disarmHooks()end
+function ax:_teardownAllTargets()self:_restoreAllCachedLimbs()self:
 _stopAuxQueues()if self._ESP then if type(self._ESP.ClearCharacters)=='function'
-then self._ESP:ClearCharacters()else for aw in self._trackedTargets do self._ESP
-:Untrack(aw)end end end self:_detachAllChams(false)table.clear(self.
+then self._ESP:ClearCharacters()else for ay in self._trackedTargets do self._ESP
+:Untrack(ay)end end end self:_detachAllChams(false)table.clear(self.
 _trackedTargets)table.clear(self._targetAnchors)table.clear(self.
-_targetHumanoids)end function av:_scheduleDirtyWork()if not self._running or
+_targetHumanoids)end function ax:_scheduleDirtyWork()if not self._running or
 self._destroyed then return end if self._dirtyFlushAt==0 then self._dirtyFlushAt
-=os.clock()+J end self:_syncHeartbeat()end function av:_flushDirtyFlags()self.
+=os.clock()+J end self:_syncHeartbeat()end function ax:_flushDirtyFlags()self.
 _dirtyFlushAt=0 if self._dirtyESP then self._dirtyESP=false if self._settings.
 ESP and not g.ESP then task.spawn(function()if not self._running or self.
-_destroyed then return end local aw=beginElevated()pcall(self._syncESP,self)
-endElevated(aw)self:_syncHeartbeat()end)else local aw=beginElevated()pcall(self.
-_syncESP,self)endElevated(aw)end end if self._dirtyCHAMS then self._dirtyCHAMS=
+_destroyed then return end local ay=beginElevated()pcall(self._syncESP,self)
+endElevated(ay)self:_syncHeartbeat()end)else local ay=beginElevated()pcall(self.
+_syncESP,self)endElevated(ay)end end if self._dirtyCHAMS then self._dirtyCHAMS=
 false if self._settings.CHAMS and not g.CHAMS then task.spawn(function()if not
-self._running or self._destroyed then return end local aw=beginElevated()pcall(
-self._syncChams,self)endElevated(aw)self:_syncHeartbeat()end)else local aw=
-beginElevated()pcall(self._syncChams,self)endElevated(aw)end end if self.
+self._running or self._destroyed then return end local ay=beginElevated()pcall(
+self._syncChams,self)endElevated(ay)self:_syncHeartbeat()end)else local ay=
+beginElevated()pcall(self._syncChams,self)endElevated(ay)end end if self.
 _dirtyCosmetic then self._dirtyCosmetic=false if self._cacheCount>0 then self.
-_cosmeticCursor=1 else self._cosmeticCursor=0 end end end function av:
-_stepCosmeticSlice()local aw=self._cacheCount local ax=self._cosmeticCursor if
-ax<=0 or aw==0 or ax>aw then self._cosmeticCursor=0 return end local ay=self.
-_cacheList local az=self._settings.DYNAMIC_SCALE_ENABLED local aA=az and self:
-_getLocalPosition()or nil local aB=math.min(ax+D-1,aw)local aC=beginElevated()
-for aD=ax,aB do local aE=ay[aD]if aE then local aF=aE.Limb if aF and aF.Parent
-then self:_syncLimbProperties(aE,aF,false,aA)end end end endElevated(aC)if aB>=
-self._cacheCount then self._cosmeticCursor=0 else self._cosmeticCursor=aB+1 end
-end function av:_drainPendingReenables(aw)local ax=self._pendingReenables local
-ay=#ax if ay==0 then return end local az=false local aA local aB=1 while aB<=ay
-do local aC=ax[aB]if aw>=aC.dueAt then ax[aB]=ax[ay]ax[ay]=nil ay=ay-1 if not az
-then az=true aA=beginElevated()end local aD=aC.conns for aE=1,#aD do pcall(aD[aE
-].Enable,aD[aE])end else aB=aB+1 end end if az then endElevated(aA)end end
-function av:_onHeartbeat(aw)local ax=os.clock()self:_drainPendingReenables(ax)if
-not self._running or self._destroyed then self:_syncHeartbeat()return end if
-self._dirtyFlushAt>0 and ax>=self._dirtyFlushAt then self:_flushDirtyFlags()end
-if self._cosmeticCursor>0 then self:_stepCosmeticSlice()end if self._settings.
-DYNAMIC_SCALE_ENABLED and self._cacheCount>0 then self:_stepDynamicScale(aw)end
+_cosmeticCursor=1 else self._cosmeticCursor=0 end end end function ax:
+_stepCosmeticSlice()local ay=self._cacheCount local az=self._cosmeticCursor if
+az<=0 or ay==0 or az>ay then self._cosmeticCursor=0 return end local aA=self.
+_cacheList local aB=self._settings.DYNAMIC_SCALE_ENABLED local aC=aB and self:
+_getLocalPosition()or nil local aD=math.min(az+D-1,ay)local aE=beginElevated()
+for aF=az,aD do local aG=aA[aF]if aG then local aH=aG.Limb if aH and aH.Parent
+then self:_syncLimbProperties(aG,aH,false,aC)end end end endElevated(aE)if aD>=
+self._cacheCount then self._cosmeticCursor=0 else self._cosmeticCursor=aD+1 end
+end function ax:_drainPendingReenables(ay)local az=self._pendingReenables local
+aA=#az if aA==0 then return end local aB=false local aC local aD=1 while aD<=aA
+do local aE=az[aD]local aF=aE.limb if aF and aj[aF]then local aG=aj[aF]az[aD]=az
+[aA]az[aA]=nil aA=aA-1 if type(aG)=='table'then local aH=aG._disabledConns if
+not aH then aH={}aG._disabledConns=aH end local aI=aG._disabledConnSet if not aI
+then aI=setmetatable({},{__mode='k'})aG._disabledConnSet=aI end local aJ=aE.
+conns for aK=1,#aJ do local aL=aJ[aK]if not aI[aL]then aI[aL]=true aH[#aH+1]=aL
+end end end else aE.framesLeft=(aE.framesLeft or 1)-1 if aE.framesLeft<=0 and ay
+>=aE.dueAt then az[aD]=az[aA]az[aA]=nil aA=aA-1 if not aB then aB=true aC=
+beginElevated()end local aG=aE.conns for aH=1,#aG do pcall(aG[aH].Enable,aG[aH])
+end else aD=aD+1 end end end if aB then endElevated(aC)end end function ax:
+_onHeartbeat(ay)local az=os.clock()self:_drainPendingReenables(az)if not self.
+_running or self._destroyed then self:_syncHeartbeat()return end if self.
+_dirtyFlushAt>0 and az>=self._dirtyFlushAt then self:_flushDirtyFlags()end if
+self._cosmeticCursor>0 then self:_stepCosmeticSlice()end if self._settings.
+DYNAMIC_SCALE_ENABLED and self._cacheCount>0 then self:_stepDynamicScale(ay)end
 if self._chamsActive and self._CHAMS and type(self._CHAMS.NeedsBudgetStep)==
-'function'and self._CHAMS.NeedsBudgetStep()and ax>=self._nextChamsBudgetAt then
-self._nextChamsBudgetAt=ax+0.15 self._CHAMS.StepBudget(self:_getLocalPosition(),
+'function'and self._CHAMS.NeedsBudgetStep()and az>=self._nextChamsBudgetAt then
+self._nextChamsBudgetAt=az+0.15 self._CHAMS.StepBudget(self:_getLocalPosition(),
 false)end if self._manager and type(self._manager.HasPendingTickWork)==
-'function'and self._manager:HasPendingTickWork()and ax>=self._nextManagerStepAt
-then self._nextManagerStepAt=ax+0.25 local ay=beginElevated()self._manager:Step(
-ax)endElevated(ay)end self:_syncHeartbeat()end function av:_initGameScript(aw)
-local ax=game.GameId local ay=ad[ax]if not ay or self._gameScriptFetched or self
+'function'and self._manager:HasPendingTickWork()and az>=self._nextManagerStepAt
+then self._nextManagerStepAt=az+0.25 local aA=beginElevated()self._manager:Step(
+az)endElevated(aA)end self:_syncHeartbeat()end function ax:_initGameScript(ay)
+local az=game.GameId local aA=af[az]if not aA or self._gameScriptFetched or self
 ._fetchingGameScript then return end self._fetchingGameScript=true task.spawn(
-function()local az=beginElevated()local aA=ensureGameScriptFn(ax,aw)local aB=
-false if type(aA)=='function'and not self._destroyed then aB=pcall(aA,self)end
-endElevated(az)self._fetchingGameScript=false if aB then self._gameScriptFetched
+function()local aB=beginElevated()local aC=ensureGameScriptFn(az,ay)local aD=
+false if type(aC)=='function'and not self._destroyed then aD=pcall(aC,self)end
+endElevated(aB)self._fetchingGameScript=false if aD then self._gameScriptFetched
 =true if self._destroyed then if type(self._customDestroy)=='function'then
 pcall(self._customDestroy,self)end return end if self._running and self.
 _customSetup and not self._runningCustomSetup then self._runningCustomSetup=true
-local aC=beginElevated()pcall(self._customSetup,self)endElevated(aC)self.
+local aE=beginElevated()pcall(self._customSetup,self)endElevated(aE)self.
 _runningCustomSetup=false end elseif self._destroyed and type(self.
 _customDestroy)=='function'then pcall(self._customDestroy,self)end end)end
-function av:_runGameScriptIfNeeded()local aw=game.GameId local ax=ad[aw]if not
-ax then return end if self._customSetup then if self._runningCustomSetup or not
-self._running or self._destroyed then return end local ay=self._runId task.
-spawn(function()if not self._running or self._destroyed or self._runId~=ay or
-self._runningCustomSetup then return end self._runningCustomSetup=true local az=
-beginElevated()pcall(self._customSetup,self)endElevated(az)self.
-_runningCustomSetup=false end)return end self:_initGameScript()end function av:
-_syncAllSizeWatchdogs(aw)local ax=self._cacheList for ay=1,self._cacheCount do
-local az=ax[ay]if az then local aA=az.Limb if aA and aA.Parent then
-syncSizeWatchdog(az,aA,aw)end end end end function av:_stepDynamicScale(aw)if
-not self._running or self._destroyed then return end local ax=self._cacheCount
-if ax==0 then return end local ay=self._cacheList local az=self._dynamicInterval
-self._nextDynamicUpdate=self._nextDynamicUpdate+aw local aA=self._scaleCursor
-local aB if aA==1 then if self._nextDynamicUpdate<az then return end self.
-_nextDynamicUpdate=az>0 and(self._nextDynamicUpdate%az)or 0 aB=self:
-_getLocalPosition()if not aB then return end else aB=self:_getLocalPosition()if
-not aB then self._scaleCursor=1 return end end local aC=math.min(aA+E-1,ax)local
-aD=false local aE local aF=0 local aG=aC for aH=aA,aC do local aI=ay[aH]local aJ
-=aI and aI.Limb if aJ and aJ.Parent and aI._maxDistSq then local aK=aI.
-_scaleStep local aL=evalDynamicStep(aI,aJ.Position,aB)if aL~=aK then local aM,aN
-=stepToSizeAndBound(aI,aL)if aM then if not aD then aD=true aE=beginElevated()
-end writeLimbSize(aI,aJ,aM,aN,aL)aF=aF+1 if aF>=F then aG=aH break end end end
-end end if aD then endElevated(aE)end self._scaleCursor=aG>=ax and 1 or(aG+1)end
-function av:_resolveTargetLabel(aw)local ax=self._trackedTargets[aw]if ax~=nil
-then if ax~=false and typeof(ax)=='Instance'then return ax.Name end return aw.
+function ax:_runGameScriptIfNeeded()local ay=game.GameId local az=af[ay]if not
+az then return end if self._customSetup then if self._runningCustomSetup or not
+self._running or self._destroyed then return end local aA=self._runId task.
+spawn(function()if not self._running or self._destroyed or self._runId~=aA or
+self._runningCustomSetup then return end self._runningCustomSetup=true local aB=
+beginElevated()pcall(self._customSetup,self)endElevated(aB)self.
+_runningCustomSetup=false end)return end self:_initGameScript()end function ax:
+_syncAllSizeWatchdogs(ay)local az=self._cacheList for aA=1,self._cacheCount do
+local aB=az[aA]if aB then local aC=aB.Limb if aC and aC.Parent then
+syncSizeWatchdog(aB,aC,ay)end end end end function ax:_stepDynamicScale(ay)if
+not self._running or self._destroyed then return end local az=self._cacheCount
+if az==0 then return end local aA=self._cacheList local aB=self._dynamicInterval
+self._nextDynamicUpdate=self._nextDynamicUpdate+ay local aC=self._scaleCursor
+local aD if aC==1 then if self._nextDynamicUpdate<aB then return end self.
+_nextDynamicUpdate=aB>0 and(self._nextDynamicUpdate%aB)or 0 aD=self:
+_getLocalPosition()if not aD then return end else aD=self:_getLocalPosition()if
+not aD then self._scaleCursor=1 return end end local aE=math.min(aC+E-1,az)local
+aF=false local aG local aH=0 local aI=aE for aJ=aC,aE do local aK=aA[aJ]local aL
+=aK and aK.Limb if aL and aL.Parent and aK._maxDistSq then local aM=aK.
+_scaleStep local aN=evalDynamicStep(aK,aL.Position,aD)if aN~=aM then local aO,aP
+=stepToSizeAndBound(aK,aN)if aO then if not aF then aF=true aG=beginElevated()
+end writeLimbSize(aK,aL,aO,aP,aN)aH=aH+1 if aH>=F then aI=aJ break end end end
+end end if aF then endElevated(aG)end self._scaleCursor=aI>=az and 1 or(aI+1)end
+function ax:_resolveTargetLabel(ay)local az=self._trackedTargets[ay]if az~=nil
+then if az~=false and typeof(az)=='Instance'then return az.Name end return ay.
 Name end if self._manager and type(self._manager.GetPlayerFromCharacter)==
-'function'then local ay=self._manager:GetPlayerFromCharacter(aw)if ay and
-typeof(ay)=='Instance'then return ay.Name end end return aw.Name end
-local function syncTogglesInto(aw,ax,ay)local az=type(ay)=='table'aw.Box=az and(
-ax.ESP_BOX and ay.Box)or false aw.Box3D=az and(ax.ESP_BOX3D and ay.Box3D)or
-false aw.Tracer=az and(ax.ESP_TRACER and ay.Tracer)or false aw.Skeleton=az and(
-ax.ESP_SKELETON and ay.Skeleton)or false aw.Health=az and(ax.ESP_HEALTH and ay.
-Health)or false aw.Label=az and(ax.ESP_LABEL and ay.Label)or false end function
-av:_buildESPConfig()local aw=self._settings local ax=self._espConfigCache if not
-ax then ax={AutoUntrackMissing=false,LOD={},Flags={Near={},Medium={},Far={}}}
-self._espConfigCache=ax end ax.Color=aw.ESP_COLOR ax.Box3DColor=aw.
-ESP_BOX3D_COLOR ax.HealthColor=aw.ESP_HEALTH_COLOR ax.EmptyColor=aw.
-ESP_EMPTY_COLOR ax.SkeletonColor=aw.ESP_SKELETON_COLOR ax.TextColor=aw.
-ESP_TEXT_COLOR ax.TextSize=aw.ESP_TEXT_SIZE ax.ShowDistance=aw.ESP_DISTANCE ax.
-UseOffscreenPoint=aw.ESP_OFFSCREEN_POINT ax.OffscreenMaxDistance=aw.
-ESP_OFFSCREEN_MAX_DISTANCE ax.FilterLocalCharacter=aw.ESP_FILTER_LOCAL ax.
-TextResolver=aw.ESP_TEXT_RESOLVER or self._defaultTextResolver ax.CanDraw=aw.
-ESP_CAN_DRAW ax.HealthResolver=aw.ESP_HEALTH_RESOLVER ax.SkeletonResolver=aw.
-ESP_SKELETON_RESOLVER ax.BBoxResolver=aw.ESP_BBOX_RESOLVER ax.RootResolver=aw.
-ESP_ROOT_RESOLVER ax.LimbBoundsResolver=aw.ESP_LIMB_BOUNDS_RESOLVER ax.
-TracerOrigin=aw.ESP_TRACER_ORIGIN local ay=ax.LOD ay.MaxDistance=aw.
-ESP_MAX_DISTANCE ay.NearDistance=aw.ESP_NEAR_DISTANCE ay.MediumDistance=aw.
-ESP_MEDIUM_DISTANCE ay.OcclusionEnabled=aw.ESP_OCCLUSION ay.OcclusionFrequency=
-aw.ESP_OCCLUSION_FREQUENCY syncTogglesInto(ax.Flags.Near,aw,aw.ESP_NEAR_FLAGS)
-syncTogglesInto(ax.Flags.Medium,aw,aw.ESP_MEDIUM_FLAGS)syncTogglesInto(ax.Flags.
-Far,aw,aw.ESP_FAR_FLAGS)return ax end function av:_buildChamsConfig()local aw=
-self._settings return{FillColor=aw.CHAMS_FILL_COLOR,OutlineColor=aw.
-CHAMS_OUTLINE_COLOR,FillTransparency=aw.CHAMS_FILL_TRANSPARENCY,
-OutlineTransparency=aw.CHAMS_OUTLINE_TRANSPARENCY,DepthMode=aw.
+'function'then local aA=self._manager:GetPlayerFromCharacter(ay)if aA and
+typeof(aA)=='Instance'then return aA.Name end end return ay.Name end
+local function syncTogglesInto(ay,az,aA)local aB=type(aA)=='table'ay.Box=aB and(
+az.ESP_BOX and aA.Box)or false ay.Box3D=aB and(az.ESP_BOX3D and aA.Box3D)or
+false ay.Tracer=aB and(az.ESP_TRACER and aA.Tracer)or false ay.Skeleton=aB and(
+az.ESP_SKELETON and aA.Skeleton)or false ay.Health=aB and(az.ESP_HEALTH and aA.
+Health)or false ay.Label=aB and(az.ESP_LABEL and aA.Label)or false end function
+ax:_buildESPConfig()local ay=self._settings local az=self._espConfigCache if not
+az then az={AutoUntrackMissing=false,LOD={},Flags={Near={},Medium={},Far={}}}
+self._espConfigCache=az end az.Color=ay.ESP_COLOR az.Box3DColor=ay.
+ESP_BOX3D_COLOR az.HealthColor=ay.ESP_HEALTH_COLOR az.EmptyColor=ay.
+ESP_EMPTY_COLOR az.SkeletonColor=ay.ESP_SKELETON_COLOR az.TextColor=ay.
+ESP_TEXT_COLOR az.TextSize=ay.ESP_TEXT_SIZE az.ShowDistance=ay.ESP_DISTANCE az.
+UseOffscreenPoint=ay.ESP_OFFSCREEN_POINT az.OffscreenMaxDistance=ay.
+ESP_OFFSCREEN_MAX_DISTANCE az.FilterLocalCharacter=ay.ESP_FILTER_LOCAL az.
+TextResolver=ay.ESP_TEXT_RESOLVER or self._defaultTextResolver az.CanDraw=ay.
+ESP_CAN_DRAW az.HealthResolver=ay.ESP_HEALTH_RESOLVER az.SkeletonResolver=ay.
+ESP_SKELETON_RESOLVER az.BBoxResolver=ay.ESP_BBOX_RESOLVER az.RootResolver=ay.
+ESP_ROOT_RESOLVER az.LimbBoundsResolver=ay.ESP_LIMB_BOUNDS_RESOLVER az.
+TracerOrigin=ay.ESP_TRACER_ORIGIN local aA=az.LOD aA.MaxDistance=ay.
+ESP_MAX_DISTANCE aA.NearDistance=ay.ESP_NEAR_DISTANCE aA.MediumDistance=ay.
+ESP_MEDIUM_DISTANCE aA.OcclusionEnabled=ay.ESP_OCCLUSION aA.OcclusionFrequency=
+ay.ESP_OCCLUSION_FREQUENCY syncTogglesInto(az.Flags.Near,ay,ay.ESP_NEAR_FLAGS)
+syncTogglesInto(az.Flags.Medium,ay,ay.ESP_MEDIUM_FLAGS)syncTogglesInto(az.Flags.
+Far,ay,ay.ESP_FAR_FLAGS)return az end function ax:_buildChamsConfig()local ay=
+self._settings return{FillColor=ay.CHAMS_FILL_COLOR,OutlineColor=ay.
+CHAMS_OUTLINE_COLOR,FillTransparency=ay.CHAMS_FILL_TRANSPARENCY,
+OutlineTransparency=ay.CHAMS_OUTLINE_TRANSPARENCY,DepthMode=ay.
 CHAMS_ALWAYS_ON_TOP and Enum.HighlightDepthMode.AlwaysOnTop or Enum.
-HighlightDepthMode.Occluded}end function av:_buildManagerConfig()local aw=self.
-_settings local ax={ON_CHARACTER_ADDED=function(ax,ay,az,aA)self:_onTargetAdded(
-ax,ay,az,aA)end,ON_CHARACTER_REMOVING=function(ax,ay)self:_onTargetRemoved(ay)
-end,ON_NPC_ADDED=function(ax,ay,az)self:_onTargetAdded(nil,ax,ay,az)end,
-ON_NPC_REMOVING=function(ax)self:_onTargetRemoved(ax)end,ON_LIMB_READY=function(
-ax,ay,az)self:_applyLimbs(ax,ay,az)end,ON_LIMB_LOST=function(ax,ay,az)self:
-_removeLimbs(ax,ay,az)end,ON_TARGET_REVIVED=function(ax,ay,az,aA)self:
-_onTargetRevived(ax,ay,az,aA)end}for ay,az in ae do if az.manager then ax[az.
-manager]=aw[ay]end end return ax end function av:_syncDirectoriesFromManager()
-local aw=self._manager:GetDirectories()if type(aw)=='table'then self._settings.
-NPC_DIRECTORIES=table.clone(aw)end end function av.new(aw)local ax=
-beginElevated()local ay=(g._createEpoch or 0)+1 g._createEpoch=ay
-terminateExisting()local az=mergeSettings(aw)local aA=prefetchRemoteModules()if
-ax==nil then ax=beginElevated()end if g._createEpoch~=ay then endElevated(ax)
-return false end local aB=ensureBundledModule('MANAGER')if g._createEpoch~=ay or
-not aB or not aB.Manager then endElevated(ax)return false end terminateExisting(
-)local aC={}g.playerCache=aC g.targetLimbName=az.TARGET_LIMB local aD local aE=
-setmetatable({_settings=az,_limbSizeVec=resolveSizeVector(az.LIMB_SIZE),
-_dynamicInterval=resolveUpdateInterval(az.DYNAMIC_SCALE_UPDATE_RATE),
-_playerCache=aC,_trackedTargets={},_targetAnchors={},_targetHumanoids={},
-_cacheCount=0,_cacheList={},_cacheIndex={},_manager=nil,_managerModule=aB,_conns
-=aB.ConnectionManager.new(),_ESP=nil,_espConfigCache=nil,_CHAMS=nil,_chamsActive
+HighlightDepthMode.Occluded}end function ax:_buildManagerConfig()local ay=self.
+_settings local az={ON_CHARACTER_ADDED=function(az,aA,aB,aC)self:_onTargetAdded(
+az,aA,aB,aC)end,ON_CHARACTER_REMOVING=function(az,aA)self:_onTargetRemoved(aA)
+end,ON_NPC_ADDED=function(az,aA,aB)self:_onTargetAdded(nil,az,aA,aB)end,
+ON_NPC_REMOVING=function(az)self:_onTargetRemoved(az)end,ON_LIMB_READY=function(
+az,aA,aB)self:_applyLimbs(az,aA,aB)end,ON_LIMB_LOST=function(az,aA,aB)self:
+_removeLimbs(az,aA,aB)end,ON_TARGET_REVIVED=function(az,aA,aB,aC)self:
+_onTargetRevived(az,aA,aB,aC)end}for aA,aB in ag do if aB.manager then az[aB.
+manager]=ay[aA]end end return az end function ax:_syncDirectoriesFromManager()
+local ay=self._manager:GetDirectories()if type(ay)=='table'then self._settings.
+NPC_DIRECTORIES=table.clone(ay)end end function ax.new(ay)local az=
+beginElevated()local aA=(g._createEpoch or 0)+1 g._createEpoch=aA
+terminateExisting()local aB=mergeSettings(ay)local aC=prefetchRemoteModules()if
+az==nil then az=beginElevated()end if g._createEpoch~=aA then endElevated(az)
+return false end local aD=ensureBundledModule('MANAGER')if g._createEpoch~=aA or
+not aD or not aD.Manager then endElevated(az)return false end terminateExisting(
+)local aE={}g.playerCache=aE g.targetLimbName=aB.TARGET_LIMB local aF local aG=
+setmetatable({_settings=aB,_limbSizeVec=resolveSizeVector(aB.LIMB_SIZE),
+_dynamicInterval=resolveUpdateInterval(aB.DYNAMIC_SCALE_UPDATE_RATE),
+_playerCache=aE,_trackedTargets={},_targetAnchors={},_targetHumanoids={},
+_cacheCount=0,_cacheList={},_cacheIndex={},_manager=nil,_managerModule=aD,_conns
+=aD.ConnectionManager.new(),_ESP=nil,_espConfigCache=nil,_CHAMS=nil,_chamsActive
 =false,_cachedChamsConfig=nil,_originProviderFn=nil,_running=false,_destroyed=
 false,_runId=0,_dirtyCosmetic=false,_dirtyESP=false,_dirtyCHAMS=false,
 _suppressOnLimbLost=false,_dirtyFlushAt=0,_cosmeticCursor=0,_nextChamsBudgetAt=0
@@ -649,54 +665,54 @@ _customSetup=nil,_customCleanup=nil,_customDestroy=nil,_customHitboxMode=false,
 _customHitboxSync=nil,_nextDynamicUpdate=0,_scaleCursor=1,_espRetryConns={},
 _customLocalChar=nil,_sampleChar=nil,_fallbackRefBindable=nil,
 ReferenceCharacterChanged=nil,_localChar=nil,_localHRP=nil,_chamsSourceKey=
-nextChamsSourceKey(),_defaultTextResolver=nil,_terminateFn=nil},av)aE.
-_defaultTextResolver=function(aF)return aE:_resolveTargetLabel(aF)end aE.
-_originProviderFn=function()return aE:_getLocalPosition()end aE._wakeHeartbeatFn
-=function()aE:_syncHeartbeat()end local aF=aB.Manager.new(aE:
-_buildManagerConfig())aE._manager=aF if type(aF.SetExternalPoller)=='function'
-then aF:SetExternalPoller(true,aE._wakeHeartbeatFn)end local aG=function()aE:
-Destroy()end aE._terminateFn=aG g.terminate=aG if type(aF.
-OnReferenceCharacterChanged)=='function'then aE.ReferenceCharacterChanged=aF.
-ReferenceCharacterChanged aE._conns:Connect(aF.ReferenceCharacterChanged,
-function()aE:_updateLocalCharacter()end,'MgrRef')else aD=Instance.new(
-'BindableEvent')aE._fallbackRefBindable=aD aE.ReferenceCharacterChanged=aD.Event
-end aE:_updateLocalCharacter()aE:_initGameScript(aA)if aE._settings.ESP or aE.
-_settings.CHAMS then task.spawn(function()task.wait()if aE._destroyed or g.
-_createEpoch~=ay then return end local aH=beginElevated()if aE._settings.ESP
-then aE:_syncESP(aA)end if not aE._destroyed and g._createEpoch==ay and aE.
-_settings.CHAMS then task.wait()if not aE._destroyed and g._createEpoch==ay then
-aE:_syncChams(aA)end end endElevated(aH)end)end endElevated(ax)return aE end
-function av:IsRunning()return self._running and not self._destroyed end function
-av:SetLocalCharacter(aw)if self._destroyed then return end if aw~=nil and(
-typeof(aw)~='Instance'or not aw.Parent)then aw=nil end self._customLocalChar=aw
+nextChamsSourceKey(),_defaultTextResolver=nil,_terminateFn=nil},ax)aG.
+_defaultTextResolver=function(aH)return aG:_resolveTargetLabel(aH)end aG.
+_originProviderFn=function()return aG:_getLocalPosition()end aG._wakeHeartbeatFn
+=function()aG:_syncHeartbeat()end local aH=aD.Manager.new(aG:
+_buildManagerConfig())aG._manager=aH if type(aH.SetExternalPoller)=='function'
+then aH:SetExternalPoller(true,aG._wakeHeartbeatFn)end local aI=function()aG:
+Destroy()end aG._terminateFn=aI g.terminate=aI if type(aH.
+OnReferenceCharacterChanged)=='function'then aG.ReferenceCharacterChanged=aH.
+ReferenceCharacterChanged aG._conns:Connect(aH.ReferenceCharacterChanged,
+function()aG:_updateLocalCharacter()end,'MgrRef')else aF=Instance.new(
+'BindableEvent')aG._fallbackRefBindable=aF aG.ReferenceCharacterChanged=aF.Event
+end aG:_updateLocalCharacter()aG:_initGameScript(aC)if aG._settings.ESP or aG.
+_settings.CHAMS then task.spawn(function()task.wait()if aG._destroyed or g.
+_createEpoch~=aA then return end local aJ=beginElevated()if aG._settings.ESP
+then aG:_syncESP(aC)end if not aG._destroyed and g._createEpoch==aA and aG.
+_settings.CHAMS then task.wait()if not aG._destroyed and g._createEpoch==aA then
+aG:_syncChams(aC)end end endElevated(aJ)end)end endElevated(az)return aG end
+function ax:IsRunning()return self._running and not self._destroyed end function
+ax:SetLocalCharacter(ay)if self._destroyed then return end if ay~=nil and(
+typeof(ay)~='Instance'or not ay.Parent)then ay=nil end self._customLocalChar=ay
 if self._manager and type(self._manager.SetLocalCharacter)=='function'then local
-ax=beginElevated()self._manager:SetLocalCharacter(aw)endElevated(ax)end self:
-_updateLocalCharacter()if self._fallbackRefBindable and aw then self.
-_fallbackRefBindable:Fire(aw)end end function av:GetLocalCharacter()if self.
-_destroyed then return nil end local aw=self._localChar if aw and aw.Parent then
-return aw end self:_updateLocalCharacter()return self._localChar end function av
-:SetSampleCharacter(aw)if self._destroyed then return end if aw~=nil and(typeof(
-aw)~='Instance'or not aw.Parent)then aw=nil end self._sampleChar=aw if self.
-_manager and type(self._manager.SetSampleCharacter)=='function'then local ax=
-beginElevated()self._manager:SetSampleCharacter(aw)endElevated(ax)elseif self.
-_fallbackRefBindable and not self._localChar and aw then self.
-_fallbackRefBindable:Fire(aw)end end function av:GetReferenceCharacter()if self.
+az=beginElevated()self._manager:SetLocalCharacter(ay)endElevated(az)end self:
+_updateLocalCharacter()if self._fallbackRefBindable and ay then self.
+_fallbackRefBindable:Fire(ay)end end function ax:GetLocalCharacter()if self.
+_destroyed then return nil end local ay=self._localChar if ay and ay.Parent then
+return ay end self:_updateLocalCharacter()return self._localChar end function ax
+:SetSampleCharacter(ay)if self._destroyed then return end if ay~=nil and(typeof(
+ay)~='Instance'or not ay.Parent)then ay=nil end self._sampleChar=ay if self.
+_manager and type(self._manager.SetSampleCharacter)=='function'then local az=
+beginElevated()self._manager:SetSampleCharacter(ay)endElevated(az)elseif self.
+_fallbackRefBindable and not self._localChar and ay then self.
+_fallbackRefBindable:Fire(ay)end end function ax:GetReferenceCharacter()if self.
 _destroyed then return nil end if self._manager and type(self._manager.
-GetReferenceCharacter)=='function'then local aw=self._manager:
-GetReferenceCharacter()if aw and aw.Parent then return aw end end local aw=self:
-GetLocalCharacter()if aw and aw.Parent then return aw end if self._sampleChar
-and self._sampleChar.Parent then return self._sampleChar end for ax in self.
-_trackedTargets do if ax and ax.Parent then return ax end end return nil end
-function av:OnReferenceCharacterChanged(aw)if self._destroyed or type(aw)~=
+GetReferenceCharacter)=='function'then local ay=self._manager:
+GetReferenceCharacter()if ay and ay.Parent then return ay end end local ay=self:
+GetLocalCharacter()if ay and ay.Parent then return ay end if self._sampleChar
+and self._sampleChar.Parent then return self._sampleChar end for az in self.
+_trackedTargets do if az and az.Parent then return az end end return nil end
+function ax:OnReferenceCharacterChanged(ay)if self._destroyed or type(ay)~=
 'function'then return nil end if self._manager and type(self._manager.
 OnReferenceCharacterChanged)=='function'then return self._manager:
-OnReferenceCharacterChanged(aw)end if self._fallbackRefBindable then return self
-._fallbackRefBindable.Event:Connect(aw)end return nil end function av:Start()if
-self._destroyed or self._running then return end local aw=beginElevated()self.
+OnReferenceCharacterChanged(ay)end if self._fallbackRefBindable then return self
+._fallbackRefBindable.Event:Connect(ay)end return nil end function ax:Start()if
+self._destroyed or self._running then return end local ay=beginElevated()self.
 _running=true self._runId=self._runId+1 self._dirtyCosmetic=false self:
 _updateLocalCharacter()if self._dirtyESP then self._dirtyESP=false self:
 _syncESP()end if self._dirtyCHAMS then self._dirtyCHAMS=false self:_syncChams()
-end if not self._running or self._destroyed then endElevated(aw)return end self.
+end if not self._running or self._destroyed then endElevated(ay)return end self.
 _manager:Start()if self._ESP and self._settings.ESP then self._ESP:Start()end
 self._nextDynamicUpdate=self._dynamicInterval if self._settings.CHAMS and self.
 _CHAMS and type(self._CHAMS.SetOriginProvider)=='function'then self._CHAMS.
@@ -704,9 +720,9 @@ SetOriginProvider(self._originProviderFn)end if self._settings.CHAMS and self.
 _CHAMS and type(self._CHAMS.SetExternalTicker)=='function'then self._CHAMS.
 SetExternalTicker(true,self._wakeHeartbeatFn)end self:_runGameScriptIfNeeded()if
 self._dirtyCosmetic or self._dirtyESP or self._dirtyCHAMS then self:
-_scheduleDirtyWork()else self:_syncHeartbeat()end endElevated(aw)end function av
+_scheduleDirtyWork()else self:_syncHeartbeat()end endElevated(ay)end function ax
 :Stop()if self._destroyed or not self._running then return end self._running=
-false self._runId=self._runId+1 local aw=beginElevated()if type(self.
+false self._runId=self._runId+1 local ay=beginElevated()if type(self.
 _customCleanup)=='function'then pcall(self._customCleanup,self)end self.
 _dirtyFlushAt=0 self._cosmeticCursor=0 self._scaleCursor=1 self:_stopAuxQueues()
 self._suppressOnLimbLost=true self._manager:Stop()self._suppressOnLimbLost=false
@@ -714,80 +730,80 @@ if self._ESP then self._ESP:Stop()end self:_teardownAllTargets()if self._CHAMS
 then if type(self._CHAMS.SetExternalTicker)=='function'then self._CHAMS.
 SetExternalTicker(false)end if type(self._CHAMS.SetOriginProvider)=='function'
 then self._CHAMS.SetOriginProvider(nil)end end self:_syncHeartbeat()endElevated(
-aw)end function av:Toggle(aw)if self._destroyed then return end if type(aw)==
-'boolean'then if aw then self:Start()else self:Stop()end else if self._running
-then self:Stop()else self:Start()end end end function av:SetDynamicScale(aw,ax)
-if self._destroyed then return end local ay=beginElevated()aw=not not aw local
-az=self._settings local aA=az.DYNAMIC_SCALE_ENABLED az.DYNAMIC_SCALE_ENABLED=aw
-if ax~=nil then az.DYNAMIC_SCALE_RANGE_MULT=tonumber(ax)or az.
+ay)end function ax:Toggle(ay)if self._destroyed then return end if type(ay)==
+'boolean'then if ay then self:Start()else self:Stop()end else if self._running
+then self:Stop()else self:Start()end end end function ax:SetDynamicScale(ay,az)
+if self._destroyed then return end local aA=beginElevated()ay=not not ay local
+aB=self._settings local aC=aB.DYNAMIC_SCALE_ENABLED aB.DYNAMIC_SCALE_ENABLED=ay
+if az~=nil then aB.DYNAMIC_SCALE_RANGE_MULT=tonumber(az)or aB.
 DYNAMIC_SCALE_RANGE_MULT end self._scaleCursor=1 self._nextDynamicUpdate=self.
-_dynamicInterval if aw then local aB=az.DYNAMIC_SCALE_RANGE_MULT or 1 local aC=
-self._cacheList for aD=1,self._cacheCount do recalcEntryDistFields(aC[aD],aB)end
-else local aB=self._cacheList for aC=1,self._cacheCount do local aD=aB[aC]local
-aE=aD.Limb local aF=aD.BaseTargetSize if aE and aE.Parent and aF then
-writeLimbSize(aD,aE,aF,'max',G)end aD._maxDistSq=nil aD._minDistSq=nil aD.
-_rangeInvSq=nil aD._scaleStep=nil end end if aw~=aA then self:
-_syncAllSizeWatchdogs(aw)end self:_syncHeartbeat()endElevated(ay)end function av
+_dynamicInterval if ay then local aD=aB.DYNAMIC_SCALE_RANGE_MULT or 1 local aE=
+self._cacheList for aF=1,self._cacheCount do recalcEntryDistFields(aE[aF],aD)end
+else local aD=self._cacheList for aE=1,self._cacheCount do local aF=aD[aE]local
+aG=aF.Limb local aH=aF.BaseTargetSize if aG and aG.Parent and aH then
+writeLimbSize(aF,aG,aH,'max',G)end aF._maxDistSq=nil aF._minDistSq=nil aF.
+_rangeInvSq=nil aF._scaleStep=nil end end if ay~=aC then self:
+_syncAllSizeWatchdogs(ay)end self:_syncHeartbeat()endElevated(aA)end function ax
 :_syncCustomHitboxState()if not self._customHitboxMode then return end if type(
 self._customHitboxSync)=='function'then pcall(self._customHitboxSync,self)end if
 self._ESP and type(self._ESP._resetBoundsCache)=='function'then self._ESP:
-_resetBoundsCache()end end function av:Set(aw,ax)if self._destroyed then return
-end local ay=ae[aw]if not ay then return end local az=self._settings if aw==
-'DYNAMIC_SCALE_ENABLED'then local aA=not not ax if az.DYNAMIC_SCALE_ENABLED==aA
-then return end self:SetDynamicScale(aA)return end if aw=='LIMB_SIZE'then local
-aA=resolveSizeVector(ax)az[aw]=ax if aA==self._limbSizeVec then return end self.
-_limbSizeVec=aA if self._customHitboxMode then local aB=beginElevated()self:
-_syncCustomHitboxState()endElevated(aB)return end self._dirtyCosmetic=true self:
-_scheduleDirtyWork()return end if T[aw]and type(ax)=='number'then ax=math.clamp(
-ax,0,1)end if ay.merge then if type(ax)~='table'then return end if type(az[aw])
-~='table'then az[aw]={}end local aA=false for aB,aC in ax do if az[aw][aB]~=aC
-then az[aw][aB]=aC aA=true end end if not aA then return end elseif type(ax)==
-'table'then if tablesShallowEqual(az[aw],ax)then return end az[aw]=t(ax)else if
-az[aw]==ax then return end az[aw]=ax end local aA=ay.kind if aA=='manager'then
-local aB=beginElevated()if aw=='TARGET_LIMB'then g.targetLimbName=ax if self.
+_resetBoundsCache()end end function ax:Set(ay,az)if self._destroyed then return
+end local aA=ag[ay]if not aA then return end local aB=self._settings if ay==
+'DYNAMIC_SCALE_ENABLED'then local aC=not not az if aB.DYNAMIC_SCALE_ENABLED==aC
+then return end self:SetDynamicScale(aC)return end if ay=='LIMB_SIZE'then local
+aC=resolveSizeVector(az)aB[ay]=az if aC==self._limbSizeVec then return end self.
+_limbSizeVec=aC if self._customHitboxMode then local aD=beginElevated()self:
+_syncCustomHitboxState()endElevated(aD)return end self._dirtyCosmetic=true self:
+_scheduleDirtyWork()return end if V[ay]and type(az)=='number'then az=math.clamp(
+az,0,1)end if aA.merge then if type(az)~='table'then return end if type(aB[ay])
+~='table'then aB[ay]={}end local aC=false for aD,aE in az do if aB[ay][aD]~=aE
+then aB[ay][aD]=aE aC=true end end if not aC then return end elseif type(az)==
+'table'then if tablesShallowEqual(aB[ay],az)then return end aB[ay]=t(az)else if
+aB[ay]==az then return end aB[ay]=az end local aC=aA.kind if aC=='manager'then
+local aD=beginElevated()if ay=='TARGET_LIMB'then g.targetLimbName=az if self.
 _running and self._cacheCount>0 then self:_restoreAllCachedLimbs()end self:
-_syncCustomHitboxState()end self._manager:Set(ay.manager,az[aw])if aw==
-'PLAYER_ENABLED'then self:_syncCustomHitboxState()end if(aw=='PLAYER_ENABLED'or
-aw=='NPC_ENABLED')and not az[aw]then local aC=(aw=='PLAYER_ENABLED')local aD for
-aE,aF in self._trackedTargets do local aG=(aF~=false)if aG==aC then if not aD
-then aD={}end aD[#aD+1]=aE end end if aD then for aE=1,#aD do self:
-_onTargetRemoved(aD[aE])end end end endElevated(aB)return elseif aA=='dynamic'
-then if aw=='DYNAMIC_SCALE_RANGE_MULT'then local aB=tonumber(ax)or 1 az[aw]=aB
-if az.DYNAMIC_SCALE_ENABLED then local aC=self._cacheList for aD=1,self.
-_cacheCount do recalcEntryDistFields(aC[aD],aB)end self._nextDynamicUpdate=self.
-_dynamicInterval end elseif aw=='DYNAMIC_SCALE_UPDATE_RATE'then self.
-_dynamicInterval=resolveUpdateInterval(ax)end return elseif aA=='esp'then local
-aB=U[aw]if aB and self._ESP and az.ESP then self._ESP:Set(aB,az[aw])return end
-self._dirtyESP=true elseif aA=='chams'then self._dirtyCHAMS=true else self.
-_dirtyCosmetic=true end self:_scheduleDirtyWork()end function av:Get(aw)local ax
-=self._settings[aw]return type(ax)=='table'and t(ax)or ax end function av:
-_callManager(aw,...)if self._destroyed or not self._manager then return nil end
-local ax=self._manager[aw]if type(ax)~='function'then return nil end local ay=
-beginElevated()local az=ax(self._manager,...)endElevated(ay)return az end
-function av:AddDirectory(aw)self:_callManager('AddDirectory',aw)if not self.
-_destroyed then local ax=beginElevated()self:_syncDirectoriesFromManager()
-endElevated(ax)end end function av:RemoveDirectory(aw)self:_callManager(
-'RemoveDirectory',aw)if not self._destroyed then local ax=beginElevated()self:
-_syncDirectoriesFromManager()endElevated(ax)end end function av:GetDirectories()
-local aw=self:_callManager('GetDirectories')return type(aw)=='table'and table.
-clone(aw)or{}end function av:RegisterPlayerCharacter(aw,ax)self:_callManager(
-'RegisterPlayerCharacter',aw,ax)end function av:UnregisterPlayerCharacter(aw,ax)
-self:_callManager('UnregisterPlayerCharacter',aw,ax)end function av:
-SetTargetDead(aw,ax)self:_callManager('SetTargetDead',aw,ax)end function av:
-ReevaluateNPC(aw)self:_callManager('ReevaluateNPC',aw)end function av:
+_syncCustomHitboxState()end self._manager:Set(aA.manager,aB[ay])if ay==
+'PLAYER_ENABLED'then self:_syncCustomHitboxState()end if(ay=='PLAYER_ENABLED'or
+ay=='NPC_ENABLED')and not aB[ay]then local aE=(ay=='PLAYER_ENABLED')local aF for
+aG,aH in self._trackedTargets do local aI=(aH~=false)if aI==aE then if not aF
+then aF={}end aF[#aF+1]=aG end end if aF then for aG=1,#aF do self:
+_onTargetRemoved(aF[aG])end end end endElevated(aD)return elseif aC=='dynamic'
+then if ay=='DYNAMIC_SCALE_RANGE_MULT'then local aD=tonumber(az)or 1 aB[ay]=aD
+if aB.DYNAMIC_SCALE_ENABLED then local aE=self._cacheList for aF=1,self.
+_cacheCount do recalcEntryDistFields(aE[aF],aD)end self._nextDynamicUpdate=self.
+_dynamicInterval end elseif ay=='DYNAMIC_SCALE_UPDATE_RATE'then self.
+_dynamicInterval=resolveUpdateInterval(az)end return elseif aC=='esp'then local
+aD=W[ay]if aD and self._ESP and aB.ESP then self._ESP:Set(aD,aB[ay])return end
+self._dirtyESP=true elseif aC=='chams'then self._dirtyCHAMS=true else self.
+_dirtyCosmetic=true end self:_scheduleDirtyWork()end function ax:Get(ay)local az
+=self._settings[ay]return type(az)=='table'and t(az)or az end function ax:
+_callManager(ay,...)if self._destroyed or not self._manager then return nil end
+local az=self._manager[ay]if type(az)~='function'then return nil end local aA=
+beginElevated()local aB=az(self._manager,...)endElevated(aA)return aB end
+function ax:AddDirectory(ay)self:_callManager('AddDirectory',ay)if not self.
+_destroyed then local az=beginElevated()self:_syncDirectoriesFromManager()
+endElevated(az)end end function ax:RemoveDirectory(ay)self:_callManager(
+'RemoveDirectory',ay)if not self._destroyed then local az=beginElevated()self:
+_syncDirectoriesFromManager()endElevated(az)end end function ax:GetDirectories()
+local ay=self:_callManager('GetDirectories')return type(ay)=='table'and table.
+clone(ay)or{}end function ax:RegisterPlayerCharacter(ay,az)self:_callManager(
+'RegisterPlayerCharacter',ay,az)end function ax:UnregisterPlayerCharacter(ay,az)
+self:_callManager('UnregisterPlayerCharacter',ay,az)end function ax:
+SetTargetDead(ay,az)self:_callManager('SetTargetDead',ay,az)end function ax:
+ReevaluateNPC(ay)self:_callManager('ReevaluateNPC',ay)end function ax:
 ReevaluatePlayerFilters()self:_callManager('ReevaluatePlayerFilters')end
-function av:NewConnectionManager()local aw=self._managerModule return aw and aw.
-ConnectionManager.new()or nil end function av:NormalizeDirectoryPath(aw)local ax
-=self._managerModule return ax and ax.NormalizeDirectoryPath(aw)or tostring(aw
-or'')end function av:IsLiveInstance(aw)local ax=self._managerModule if ax and ax
-.IsLiveInstance then return ax.IsLiveInstance(aw)end return typeof(aw)==
-'Instance'and aw.Parent~=nil and aw:IsDescendantOf(game)end function av:Destroy(
-)if self._destroyed then return end self:Stop()self._destroyed=true local aw=
+function ax:NewConnectionManager()local ay=self._managerModule return ay and ay.
+ConnectionManager.new()or nil end function ax:NormalizeDirectoryPath(ay)local az
+=self._managerModule return az and az.NormalizeDirectoryPath(ay)or tostring(ay
+or'')end function ax:IsLiveInstance(ay)local az=self._managerModule if az and az
+.IsLiveInstance then return az.IsLiveInstance(ay)end return typeof(ay)==
+'Instance'and ay.Parent~=nil and ay:IsDescendantOf(game)end function ax:Destroy(
+)if self._destroyed then return end self:Stop()self._destroyed=true local ay=
 beginElevated()if type(self._customDestroy)=='function'then pcall(self.
 _customDestroy,self)end if self._conns then self._conns:Destroy()end self.
-_hbActive=false if#self._pendingReenables>0 then local ax=table.clone(self.
+_hbActive=false if#self._pendingReenables>0 then local az=table.clone(self.
 _pendingReenables)table.clear(self._pendingReenables)if task.delay then task.
-delay(0.05,flushReenableBatches,ax)else flushReenableBatches(ax)end end if self.
+delay(O,flushReenableBatches,az)else flushReenableBatches(az)end end if self.
 _fallbackRefBindable then self._fallbackRefBindable:Destroy()self.
 _fallbackRefBindable=nil end self.ReferenceCharacterChanged=nil self:
 _detachAllChams(true)self._cachedChamsConfig=nil self._CHAMS=nil if self._ESP
@@ -796,9 +812,9 @@ _manager.SetExternalPoller)=='function'then self._manager:SetExternalPoller(
 false)end if type(self._manager.Destroy)=='function'then self._manager:Destroy()
 end self._manager=nil end if g.playerCache==self._playerCache then g.playerCache
 =nil g.targetLimbName=nil end if g.terminate==self._terminateFn then g.terminate
-=nil end endElevated(aw)end if g._lpWaitConn and g._lpWaitConn.Connected then g.
-_lpWaitConn:Disconnect()end g._lpWaitConn=nil if not f then local aw aw=c:
+=nil end endElevated(ay)end if g._lpWaitConn and g._lpWaitConn.Connected then g.
+_lpWaitConn:Disconnect()end g._lpWaitConn=nil if not f then local ay ay=c:
 GetPropertyChangedSignal('LocalPlayer'):Connect(function()f=c.LocalPlayer if f
-and aw then aw:Disconnect()if g._lpWaitConn==aw then g._lpWaitConn=nil end aw=
-nil end end)g._lpWaitConn=aw end return setmetatable(av,{__call=function(aw,ax)
-return av.new(ax)end})
+and ay then ay:Disconnect()if g._lpWaitConn==ay then g._lpWaitConn=nil end ay=
+nil end end)g._lpWaitConn=ay end return setmetatable(ax,{__call=function(ay,az)
+return ax.new(az)end})
