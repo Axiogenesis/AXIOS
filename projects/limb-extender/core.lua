@@ -27,6 +27,9 @@ limbData.chamsIdCounter        = limbData.chamsIdCounter        or 0
 limbData._hooksV2Installed     = limbData._hooksV2Installed     or false
 limbData._hooksArmed           = limbData._hooksArmed           or limbData._hooksV2Installed or false
 limbData._hookBackend          = limbData._hookBackend          or nil
+limbData._raycastHooksArmed    = limbData._raycastHooksArmed    or false
+limbData._raycastHookBackend   = limbData._raycastHookBackend   or nil
+limbData._raycastOverrides     = limbData._raycastOverrides     or setmetatable({}, { __mode = "k" })
 limbData._getPropSigHandler    = nil
 limbData._active               = limbData._active               or false
 
@@ -922,7 +925,97 @@ local _strByte      = string.byte
 local _strFind      = string.find
 local _strSub       = string.sub
 local _firstByte    = spoofFirstByte
-local MAX_NEG_CACHE = 256
+local MAX_NEG_CACHE       = 256
+local RAYCAST_CLAMP_INSET = 0.995
+local RAYCAST_OBB_EPS     = 1e-3
+
+local raycastOverrides = limbData._raycastOverrides
+local RAYCAST_SPOOF_KEYS = {
+	Position = "Position",
+	position = "Position",
+	Distance = "Distance",
+	distance = "Distance",
+	Normal   = "Normal",
+	normal   = "Normal",
+}
+
+local resolveRaycastOverride = hideStackFn(function(res, origRaycastIdx, origGameIdx)
+	local inst = origRaycastIdx(res, "Instance")
+	if not inst then
+		return false
+	end
+	local data = limbBlocked[inst]
+	if not data then
+		return false
+	end
+	local origSize = data.OriginalSize
+	if not origSize then
+		return false
+	end
+	local cf = origGameIdx(inst, "CFrame")
+	if not cf then
+		return false
+	end
+	local rawPos = origRaycastIdx(res, "Position")
+	if not rawPos then
+		return false
+	end
+
+	local localHit = cf:PointToObjectSpace(rawPos)
+	local rawHx = origSize.X * 0.5
+	local rawHy = origSize.Y * 0.5
+	local rawHz = origSize.Z * 0.5
+
+	local lx, ly, lz = localHit.X, localHit.Y, localHit.Z
+	if math.abs(lx) <= (rawHx + RAYCAST_OBB_EPS)
+		and math.abs(ly) <= (rawHy + RAYCAST_OBB_EPS)
+		and math.abs(lz) <= (rawHz + RAYCAST_OBB_EPS) then
+		return false
+	end
+
+	local hx = rawHx * RAYCAST_CLAMP_INSET
+	local hy = rawHy * RAYCAST_CLAMP_INSET
+	local hz = rawHz * RAYCAST_CLAMP_INSET
+	local cx = math.clamp(lx, -hx, hx)
+	local cy = math.clamp(ly, -hy, hy)
+	local cz = math.clamp(lz, -hz, hz)
+	local clampedWorld = cf:PointToWorldSpace(Vector3.new(cx, cy, cz))
+
+	local rawNormal = origRaycastIdx(res, "Normal")
+	local rawDist   = origRaycastIdx(res, "Distance")
+
+	local ax = rawHx > 0 and (math.abs(lx) / rawHx) or 0
+	local ay = rawHy > 0 and (math.abs(ly) / rawHy) or 0
+	local az = rawHz > 0 and (math.abs(lz) / rawHz) or 0
+	local localNormal
+	if ax >= ay and ax >= az then
+		localNormal = Vector3.new(lx >= 0 and 1 or -1, 0, 0)
+	elseif ay >= ax and ay >= az then
+		localNormal = Vector3.new(0, ly >= 0 and 1 or -1, 0)
+	else
+		localNormal = Vector3.new(0, 0, lz >= 0 and 1 or -1)
+	end
+	local clampedNormal = cf:VectorToWorldSpace(localNormal)
+	if clampedNormal.Magnitude > 1e-4 then
+		clampedNormal = clampedNormal.Unit
+	else
+		clampedNormal = rawNormal
+	end
+
+	local newDist = rawDist
+	if type(rawDist) == "number" and rawNormal then
+		local delta = -(clampedWorld - rawPos):Dot(rawNormal)
+		if delta > 0 then
+			newDist = rawDist + delta
+		end
+	end
+
+	return {
+		Position = clampedWorld,
+		Normal   = clampedNormal,
+		Distance = newDist,
+	}
+end)
 
 local handleIndexSlow = hideStackFn(function(data, key, tag, rawIdx)
 	if tag == READ_SPECIAL_COM then
@@ -994,10 +1087,13 @@ end)
 
 local NATIVE_HOOK_FACTORY_SRC = [[--!native
 --!optimize 2
-return function(activeLimbBlocked, activeSpoofRead, activeSpoofWrite, checkcallerFn, indexSlow, newIndexSlow, specialComTag)
-	local originalIndex, originalNewIndex
+return function(activeLimbBlocked, activeSpoofRead, activeSpoofWrite, checkcallerFn, indexSlow, newIndexSlow, specialComTag, activeRaycastOverrides, activeRaycastKeys, resolveRaycastFn)
+	local originalIndex, originalNewIndex, originalRaycastIndex
 	local function setOriginals(oi, oni)
 		originalIndex, originalNewIndex = oi, oni
+	end
+	local function setRaycastOriginal(orci)
+		originalRaycastIndex = orci
 	end
 
 	local function rawIndexHook(...)
@@ -1043,13 +1139,32 @@ return function(activeLimbBlocked, activeSpoofRead, activeSpoofWrite, checkcalle
 		return originalNewIndex(...)
 	end
 
-	return rawIndexHook, rawNewIndexHook, setOriginals
+	local function rawRaycastIndexHook(...)
+		local self, key = ...
+		local field = activeRaycastKeys[key]
+		if field and not checkcallerFn() then
+			local ov = activeRaycastOverrides[self]
+			if ov == nil then
+				ov = resolveRaycastFn(self, originalRaycastIndex, originalIndex)
+				activeRaycastOverrides[self] = ov
+			end
+			if ov ~= false then
+				return ov[field]
+			end
+		end
+		return originalRaycastIndex(...)
+	end
+
+	return rawIndexHook, rawNewIndexHook, rawRaycastIndexHook, setOriginals, setRaycastOriginal
 end]]
 
-local function fallbackHookFactory(activeLimbBlocked, activeSpoofRead, activeSpoofWrite, checkcallerFn, indexSlow, newIndexSlow, specialComTag)
-	local originalIndex, originalNewIndex
+local function fallbackHookFactory(activeLimbBlocked, activeSpoofRead, activeSpoofWrite, checkcallerFn, indexSlow, newIndexSlow, specialComTag, activeRaycastOverrides, activeRaycastKeys, resolveRaycastFn)
+	local originalIndex, originalNewIndex, originalRaycastIndex
 	local function setOriginals(oi, oni)
 		originalIndex, originalNewIndex = oi, oni
+	end
+	local function setRaycastOriginal(orci)
+		originalRaycastIndex = orci
 	end
 
 	local function rawIndexHook(...)
@@ -1095,12 +1210,30 @@ local function fallbackHookFactory(activeLimbBlocked, activeSpoofRead, activeSpo
 		return originalNewIndex(...)
 	end
 
-	return rawIndexHook, rawNewIndexHook, setOriginals
+	local function rawRaycastIndexHook(...)
+		local self, key = ...
+		local field = activeRaycastKeys[key]
+		if field and not checkcallerFn() then
+			local ov = activeRaycastOverrides[self]
+			if ov == nil then
+				ov = resolveRaycastFn(self, originalRaycastIndex, originalIndex)
+				activeRaycastOverrides[self] = ov
+			end
+			if ov ~= false then
+				return ov[field]
+			end
+		end
+		return originalRaycastIndex(...)
+	end
+
+	return rawIndexHook, rawNewIndexHook, rawRaycastIndexHook, setOriginals, setRaycastOriginal
 end
 
 local function getOrCreateHookClosures()
-	if limbData._idxClosure and limbData._newIdxClosure and limbData._setHookOriginals then
-		return limbData._idxClosure, limbData._newIdxClosure, limbData._setHookOriginals
+	if limbData._idxClosure and limbData._newIdxClosure and limbData._rcIdxClosure
+		and limbData._setHookOriginals and limbData._setRaycastOriginal then
+		return limbData._idxClosure, limbData._newIdxClosure, limbData._rcIdxClosure,
+			limbData._setHookOriginals, limbData._setRaycastOriginal
 	end
 	local factory = nil
 	if hasLoadstring then
@@ -1115,30 +1248,121 @@ local function getOrCreateHookClosures()
 	if not factory then
 		factory = fallbackHookFactory
 	end
-	local rawIdx, rawNewIdx, setOriginals = factory(
+	local rawIdx, rawNewIdx, rawRcIdx, setOriginals, setRaycastOriginal = factory(
 		limbBlocked,
 		spoofReadKeys,
 		spoofWriteKeys,
 		_checkcaller,
 		handleIndexSlow,
 		handleNewIndexSlow,
-		READ_SPECIAL_COM
+		READ_SPECIAL_COM,
+		raycastOverrides,
+		RAYCAST_SPOOF_KEYS,
+		resolveRaycastOverride
 	)
-	limbData._idxClosure       = hideStackFn(rawIdx)
-	limbData._newIdxClosure    = hideStackFn(rawNewIdx)
-	limbData._setHookOriginals = setOriginals
-	return limbData._idxClosure, limbData._newIdxClosure, limbData._setHookOriginals
+	limbData._idxClosure         = hideStackFn(rawIdx)
+	limbData._newIdxClosure      = hideStackFn(rawNewIdx)
+	limbData._rcIdxClosure       = hideStackFn(rawRcIdx)
+	limbData._setHookOriginals   = setOriginals
+	limbData._setRaycastOriginal = setRaycastOriginal
+	return limbData._idxClosure, limbData._newIdxClosure, limbData._rcIdxClosure,
+		limbData._setHookOriginals, limbData._setRaycastOriginal
 end
 
-local function ensureHooksArmed()
+local function sampleRaycastResult(hintLimb)
+	if hintLimb and hintLimb.Parent then
+		local okPos, pos = pcall(function() return hintLimb.Position end)
+		local okSz, sz   = pcall(function() return hintLimb.Size end)
+		if okPos and okSz and typeof(pos) == "Vector3" and typeof(sz) == "Vector3" then
+			local params = RaycastParams.new()
+			params.FilterType = Enum.RaycastFilterType.Include
+			params.FilterDescendantsInstances = { hintLimb }
+			params.IgnoreWater = true
+			local ext = math.max(sz.X, sz.Y, sz.Z) + 4
+			local okRes, res = pcall(Workspace.Raycast, Workspace, pos + Vector3.new(0, ext, 0), Vector3.new(0, -ext * 2, 0), params)
+			if okRes and res then
+				return res
+			end
+		end
+	end
+	local cam = Workspace.CurrentCamera
+	if cam then
+		local okRes, res = pcall(Workspace.Raycast, Workspace, cam.CFrame.Position, Vector3.new(0, -2000, 0))
+		if okRes and res then
+			return res
+		end
+	end
+	local okRes, res = pcall(Workspace.Raycast, Workspace, Vector3.new(0, 500, 0), Vector3.new(0, -2000, 0))
+	if okRes and res then
+		return res
+	end
+	return nil
+end
+
+local function ensureRaycastHookArmed(hintLimb)
+	if limbData._raycastHooksArmed then
+		return true
+	end
+	if not hasCheckcaller or not limbData._hooksArmed then
+		return false
+	end
+
+	local sample = sampleRaycastResult(hintLimb)
+	if not sample then
+		return false
+	end
+
+	local _, _, rcIdxClosure, _, setRaycastOriginal = getOrCreateHookClosures()
+	local origRcIdx = nil
+	local rcHooked  = false
+	local rcBackend = nil
+
+	if hasHookmetamethod then
+		local okRc, orig = pcall(hookmetamethod, sample, "__index", rcIdxClosure)
+		if okRc and orig then
+			origRcIdx = orig
+			rcHooked  = true
+			rcBackend = "hookmetamethod"
+		end
+	end
+
+	if not rcHooked and hasGetrawmetatable and hasSetreadonly then
+		local okMt, mt = pcall(getrawmetatable, sample)
+		if okMt and type(mt) == "table" and mt.__index then
+			local okW = pcall(setreadonly, mt, false)
+			if okW then
+				origRcIdx  = mt.__index
+				mt.__index = rcIdxClosure
+				pcall(setreadonly, mt, true)
+				rcHooked  = true
+				rcBackend = "rawmt"
+			end
+		end
+	end
+
+	if rcHooked and origRcIdx then
+		setRaycastOriginal(origRcIdx)
+		limbData._origRaycastIndex   = origRcIdx
+		limbData._raycastHookBackend = rcBackend
+		limbData._raycastSample      = sample
+		limbData._raycastHooksArmed  = true
+		return true
+	end
+	return false
+end
+
+local function ensureHooksArmed(hintLimb)
 	if limbData._hooksArmed then
+		if not limbData._raycastHooksArmed then
+			ensureRaycastHookArmed(hintLimb)
+		end
 		return true
 	end
 	if not hasCheckcaller then
 		return false
 	end
 
-	local idxClosure, newIdxClosure, setOriginals = getOrCreateHookClosures()
+	local idxClosure, newIdxClosure, _, setOriginals = getOrCreateHookClosures()
 	local originalIndex, originalNewIndex
 	local indexHooked    = false
 	local newIndexHooked = false
@@ -1185,12 +1409,47 @@ local function ensureHooksArmed()
 		limbData._hooksV2DynamicCOM = true
 		spoofReadKeys.AssemblyCenterOfMass = READ_SPECIAL_COM
 		spoofReadKeys.assemblyCenterOfMass = READ_SPECIAL_COM
+		ensureRaycastHookArmed(hintLimb)
 		return true
 	end
 	return false
 end
 
+local function disarmRaycastHook()
+	if not limbData._raycastHooksArmed then
+		return
+	end
+	local origRcIdx = limbData._origRaycastIndex
+	local rcBackend = limbData._raycastHookBackend
+	local sample    = limbData._raycastSample
+	local restored  = false
+
+	if origRcIdx and sample then
+		if rcBackend == "hookmetamethod" and hasHookmetamethod then
+			local ok = pcall(hookmetamethod, sample, "__index", origRcIdx)
+			restored = ok
+		elseif rcBackend == "rawmt" and hasGetrawmetatable and hasSetreadonly then
+			local okMt, mt = pcall(getrawmetatable, sample)
+			if okMt and type(mt) == "table" then
+				pcall(setreadonly, mt, false)
+				mt.__index = origRcIdx
+				pcall(setreadonly, mt, true)
+				restored = true
+			end
+		end
+	end
+
+	table.clear(raycastOverrides)
+	if restored then
+		limbData._raycastHooksArmed  = false
+		limbData._origRaycastIndex   = nil
+		limbData._raycastHookBackend = nil
+		limbData._raycastSample      = nil
+	end
+end
+
 local function disarmHooks()
+	disarmRaycastHook()
 	if not limbData._hooksArmed then
 		return
 	end
@@ -1440,7 +1699,7 @@ function LimbExtender:_saveEntryData(char, limb)
 	entry.OriginalRootPriority = limb.RootPriority
 	entry._realChangedSig      = limb.Changed
 
-	local hooksReady = ensureHooksArmed()
+	local hooksReady = ensureHooksArmed(limb)
 	if hooksReady then
 		capturePhysicsSnapshot(entry, limb)
 	end
