@@ -33,9 +33,9 @@ FilterLocalCharacter=true,AutoUntrackMissing=true,LOD=D,Flags=E,SkeletonMaps=F,
 CanDraw=nil,HealthResolver=nil,SkeletonResolver=nil,BBoxResolver=nil,
 RootResolver=nil,LimbBoundsResolver=nil,TracerOrigin=nil,MaxInitPerFrame=10,
 MaxOcclusionChecksPerFrame=15,TracerOnOffscreen=false,TextResolver=function(G)
-return G.Name end}local H=g.CloneDeep local I=g.ResolveCharacterRoot
-local function mergeDeep(J,K)for L,M in K do if type(M)=='table'and type(J[L])==
-'table'then mergeDeep(J[L],M)else J[L]=M end end return J end local function
+return G.Name end}local H=g.CloneDeep local I=g.ResolveCharacterRoot local 
+function mergeDeep(J,K)for L,M in K do if type(M)=='table'and type(J[L])==
+'table'then mergeDeep(J[L],M)else J[L]=M end end return J end local function 
 computeUnextendedBBoxSize(J,K)for L=1,#B do local M=J:FindFirstChild(B[L])if M
 and M:IsA('BasePart')then return m end end local L=getLimbBlockedMap()if not L
 then local M,N=J:GetBoundingBox()if N and N.Magnitude>0.1 and N.Magnitude<60
@@ -55,10 +55,10 @@ local aa=Vector3.new(math.clamp(S-P,0.5,40),math.clamp(T-Q,0.5,40),math.clamp(U-
 R,0.5,40))if aa.Magnitude>0.1 and aa.Magnitude<60 then return aa end end return
 m end local aa={Line='Line',HealthBg='Line',HealthFill='Line',Text='Text',
 BoxOutline='Square',BoxInline='Square',Triangle='Triangle',ArrowOutline=
-'Triangle'}local function setDrawingZIndex(ab,ac)ab.ZIndex=ac end local function
+'Triangle'}local function setDrawingZIndex(ab,ac)ab.ZIndex=ac end local function 
 setDrawingFont(ab,ac)ab.Font=ac end local function removeDrawingRaw(ab)ab:
-Remove()end local function destroyDrawingRaw(ab)ab:Destroy()end local function
-setZIndexSafe(ab,ac)pcall(setDrawingZIndex,ab,ac)end local function
+Remove()end local function destroyDrawingRaw(ab)ab:Destroy()end local function 
+setZIndexSafe(ab,ac)pcall(setDrawingZIndex,ab,ac)end local function 
 createDrawingSlot(ab)local ac=aa[ab]or ab local J,K=pcall(Drawing.new,ac)if not
 J or not K then return nil end local L if ab=='Text'then K.Center=true K.Outline
 =true pcall(setDrawingFont,K,C)setZIndexSafe(K,u)elseif ab=='Line'then K.
@@ -112,7 +112,7 @@ boxInline)end local function hide3DBox(J)local K=J.box3DLines local L=J.
 box3DUsed if K and L>0 then for M=1,L do hideSlot(K[M])end end J.box3DUsed=0 end
 local function hideArrow(J)hideSlot(J.arrowOutline)hideSlot(J.arrowFill)end
 local function hideSkeleton(J)local K=J.skelLines local L=J.skelUsed if K and L>
-0 then for M=1,L do hideSlot(K[M])end end J.skelUsed=0 end local function
+0 then for M=1,L do hideSlot(K[M])end end J.skelUsed=0 end local function 
 hideTargetDraw(J)if not J or not J.visible then return end J.visible=false
 hide2DBox(J)hide3DBox(J)hideSlot(J.tracer)hideSlot(J.healthBg)hideSlot(J.
 healthFill)hideSlot(J.label)hideSlot(J.distLabel)hideArrow(J)hideSkeleton(J)end
@@ -271,14 +271,14 @@ then return 0,0,ai,false end local aj=ae/ai local ak=_+vector.dot(ah,V)*aj local
 al=ad-vector.dot(ah,W)*aj local am=ak>=0 and ak<=Y and al>=0 and al<=Z return ak
 ,al,ai,am end local function computeScreenDirection(ag)local ah=ag-U local ai=
 vector.dot(ah,V)local aj=-vector.dot(ah,W)local ak=math.sqrt(ai*ai+aj*aj)if ak==
-0 then return _,ad,0,-1 end local al=1/ak return _,ad,ai*al,aj*al end
-local function compute2DBoxBounds(ag,ah,ai,aj,ak)if not ak or aj<=0 then return
-false,0,0,0,0 end local al=ai*(ag.Y*0.5)local am,an,ao=projectVec(ah+al)local ap
-,aq,ar=projectVec(ah-al)if ao<=0 or ar<=0 then return false,0,0,0,0 end local as
-=math.abs(an-aq)local at=(ag.X*0.5)*ae/aj if as<at then as=at end local au=(am+
-ap)*0.5 local av=(an+aq)*0.5 local aw,ax=as*0.325,as*0.5 local ay=(au-aw)//1
-local az=(av-ax)//1 local aA=(au+aw)//1 local aB=(av+ax)//1 if aA<ay+2 then aA=
-ay+2 end if aB<az+2 then aB=az+2 end return true,ay,az,aA,aB end local function
+0 then return _,ad,0,-1 end local al=1/ak return _,ad,ai*al,aj*al end local 
+function compute2DBoxBounds(ag,ah,ai,aj,ak)if not ak or aj<=0 then return false,
+0,0,0,0 end local al=ai*(ag.Y*0.5)local am,an,ao=projectVec(ah+al)local ap,aq,ar
+=projectVec(ah-al)if ao<=0 or ar<=0 then return false,0,0,0,0 end local as=math.
+abs(an-aq)local at=(ag.X*0.5)*ae/aj if as<at then as=at end local au=(am+ap)*0.5
+local av=(an+aq)*0.5 local aw,ax=as*0.325,as*0.5 local ay=(au-aw)//1 local az=(
+av-ax)//1 local aA=(au+aw)//1 local aB=(av+ax)//1 if aA<ay+2 then aA=ay+2 end if
+aB<az+2 then aB=az+2 end return true,ay,az,aA,aB end local function 
 compute3DBoxScalarCorners(ag,ah,ai,aj,ak)local al=ah*(ak.X*0.5)local am=ai*(ak.Y
 *0.5)local an=aj*(ak.Z*0.5)local ao=false for ap=1,8 do local aq=h[ap]local ar,
 as,at,au=projectVec(ag+al*aq[1]+am*aq[2]+an*aq[3])local av=au and at>0 L[ap]=ar
@@ -344,7 +344,7 @@ ai)end if(ao and(ao.x2~=ap or ao.y2~=aq))or(an.x2~=ap or an.y2~=aq)then as=
 Vector2.new(ap,aq)end if ao then setSlotSquare(ao,ah,ai,ar,ap,aq,as,nil)end
 setSlotSquare(an,ah,ai,ar,ap,aq,as,al)end function af:_draw3DBoxFast(ag,ah,ai,aj
 ,ak)local al=self._pool local am=ag.box3DLines if not am then am={}ag.box3DLines
-=am end local an=N for ao=1,8 do an[ao]=false end local ao=0 local function
+=am end local an=N for ao=1,8 do an[ao]=false end local ao=0 local function 
 pushEdge(ap,aq)ao=ao+1 local ar=am[ao]if not ar then ar=al:Acquire('Line')if not
 ar then ao=ao-1 return end am[ao]=ar end setSlotLineCached(ar,ah[ap],ai[ap],an,
 ap,ah[aq],ai[aq],aq,ak)end for ap=1,4 do local aq=ap==4 and 1 or ap+1 local ar=

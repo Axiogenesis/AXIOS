@@ -15,13 +15,13 @@ return true end return l:IsDescendantOf(game)end local function isParented(l)
 return l~=nil and l.Parent~=nil end local l=i.ResolveCharacterRoot local m=i.
 IsEmptyList local function normalizeNPCDetectionMode(n)if n=='Smart'or n=='All'
 then return n end return'Humanoid'end local function hasBasePartChild(n,o)local
-p=n:FindFirstChild(o)return p~=nil and p:IsA('BasePart')end local function
+p=n:FindFirstChild(o)return p~=nil and p:IsA('BasePart')end local function 
 hasHealthMarker(n)if type(n:GetAttribute('Health'))=='number'or type(n:
 GetAttribute('HP'))=='number'or type(n:GetAttribute('MaxHealth'))=='number'then
 return true end local o=n:FindFirstChild('Health')or n:FindFirstChild('HP')
-return o~=nil and(o.ClassName=='NumberValue'or o.ClassName=='IntValue')end
-local function matchesHeuristicNPC(n,o,p)local q=hasBasePartChild(n,'Head')local
-r=hasBasePartChild(n,'HumanoidRootPart')if q and(r or hasBasePartChild(n,
+return o~=nil and(o.ClassName=='NumberValue'or o.ClassName=='IntValue')end local 
+function matchesHeuristicNPC(n,o,p)local q=hasBasePartChild(n,'Head')local r=
+hasBasePartChild(n,'HumanoidRootPart')if q and(r or hasBasePartChild(n,
 'UpperTorso')or hasBasePartChild(n,'Torso')or hasBasePartChild(n,'LowerTorso'))
 then return true end if r and(hasBasePartChild(n,'UpperTorso')or
 hasBasePartChild(n,'Torso'))then return true end if n:FindFirstChildOfClass(
@@ -46,7 +46,7 @@ ON_LIMB_LOST=nil,ON_TARGET_REVIVED=nil,NPC_SPAWN_WAIT_TIMEOUT=5,
 GET_PLAYER_FROM_CHARACTER=nil,CUSTOM_CHARACTER_SYSTEM=false,TEAM_MODE='none',
 CUSTOM_TEAM_RESOLVER=nil,TEAM_WHITELIST=nil,TEAM_BLACKLIST=nil,PLAYER_WHITELIST=
 nil,PLAYER_BLACKLIST=nil}local p={TEAM_WHITELIST=true,TEAM_BLACKLIST=true,
-PLAYER_WHITELIST=true,PLAYER_BLACKLIST=true,NPC_DIRECTORIES=true}local function
+PLAYER_WHITELIST=true,PLAYER_BLACKLIST=true,NPC_DIRECTORIES=true}local function 
 normalizeDirectoryPath(q)q=tostring(q or'')q=string.gsub(q,'^%s+','')q=string.
 gsub(q,'%s+$','')q=string.gsub(q,'^game:GetService%(%s*[\'"]([^\'"]+)[\'"]%s*%)'
 ,'%1')q=string.gsub(q,'^game%.','')if string.lower(string.sub(q,1,9))==
@@ -55,7 +55,7 @@ then q='Workspace'..string.sub(q,10)end end q=string.gsub(q,
 ':%s*WaitForChild%(%s*[\'"]([^\'"]+)[\'"]%s*%)','.%1')q=string.gsub(q,
 ':%s*FindFirstChild%(%s*[\'"]([^\'"]+)[\'"]%s*%)','.%1')q=string.gsub(q,
 '%[%s*[\'"]([^\'"]+)[\'"]%s*%]','.%1')q=string.gsub(q,'%.+','.')q=string.gsub(q,
-'^%.','')q=string.gsub(q,'%.$','')return q end local function
+'^%.','')q=string.gsub(q,'%.$','')return q end local function 
 sanitizeDirectoryList(q)if type(q)~='table'then return{}end local r={}local s={}
 for t=1,#q do local u=q[t]if type(u)=='string'then local v=
 normalizeDirectoryPath(u)if v~=''and not s[v]then s[v]=true r[#r+1]=v end elseif
@@ -78,22 +78,22 @@ local function compileTeamList(q)if type(q)~='table'or#q==0 then return nil end
 local r,s={},{}for t=1,#q do local u=q[t]if type(u)=='string'then r[u]=true
 elseif typeof(u)=='Instance'and u.ClassName=='Team'then s[u]=true end end return
 {byName=r,byInst=s}end local function matchCompiledPlayer(q,r)return q.byInst[r]
-==true or q.byId[r.UserId]==true or q.byName[r.Name]==true end local function
+==true or q.byId[r.UserId]==true or q.byName[r.Name]==true end local function 
 matchCompiledTeam(q,r)if r==nil then return false end if typeof(r)=='Instance'
 then return q.byInst[r]==true or q.byName[r.Name]==true end return q.byInst[r]==
 true or q.byName[tostring(r)]==true end local function getPlayerFromCharacter(q,
 r)local s=q.GET_PLAYER_FROM_CHARACTER if s then local t,u=pcall(s,r)if t and u~=
-nil then return u end return nil end return b:GetPlayerFromCharacter(r)end
-local function parseLimbPath(q)if type(q)~='string'or q==''then return nil end
-local r={}local s={}local t={}for u in string.gmatch(q,'[^%.]+')do local v=
-string.match(u,'^%s*(.-)%s*$')if v~=''then local w=#r+1 r[w]=v s[w]='Step'..w t[
-w]='Int'..w end end if#r==0 then return nil end return{segs=r,stepKeys=s,intKeys
-=t}end local function splitNormalizedRoot(q)if type(q)~='string'or q==''then
-return nil,nil,true end local r=normalizeDirectoryPath(q)if r==''then return nil
-,nil,true end local s=string.split(r,'.')if#s==0 then return nil,nil,true end
-local t=s[1]local u=string.lower(t)local v if u=='game'then v=game elseif u==
+nil then return u end return nil end return b:GetPlayerFromCharacter(r)end local 
+function parseLimbPath(q)if type(q)~='string'or q==''then return nil end local r
+={}local s={}local t={}for u in string.gmatch(q,'[^%.]+')do local v=string.
+match(u,'^%s*(.-)%s*$')if v~=''then local w=#r+1 r[w]=v s[w]='Step'..w t[w]=
+'Int'..w end end if#r==0 then return nil end return{segs=r,stepKeys=s,intKeys=t}
+end local function splitNormalizedRoot(q)if type(q)~='string'or q==''then return
+nil,nil,true end local r=normalizeDirectoryPath(q)if r==''then return nil,nil,
+true end local s=string.split(r,'.')if#s==0 then return nil,nil,true end local t
+=s[1]local u=string.lower(t)local v if u=='game'then v=game elseif u==
 'workspace'then v=c else local w,x=pcall(game.GetService,game,t)if not w or not
-x then return nil,nil,true end v=a(x)end return v,s,false end local function
+x then return nil,nil,true end v=a(x)end return v,s,false end local function 
 resolvePathImmediate(q)local r,s=splitNormalizedRoot(q)if not r then return nil
 end for t=2,#s do local u=s[t]if u~=''then r=r:FindFirstChild(u)if not r then
 return nil end end end return r end local q={}local function disconnectList(r)if
@@ -562,7 +562,7 @@ self._stringWatchTokens[u]=A if#y==0 then if isLiveInstance(v)then self:
 _activateAndWatchStringDir(u,v,z,A)end return end local B={}self.
 _stringWatchConns[u]=B local function isStillValid()return self._running and
 self._npcConnsStarted and not self._destroyed and self._generation==z and self.
-_stringWatchTokens[u]==A and self:_hasStringDir(u)end local C local function
+_stringWatchTokens[u]==A and self:_hasStringDir(u)end local C local function 
 advance(D,E)if not isStillValid()then self:_clearStringDirWatch(u)return end if
 E==#y then self:_clearStringDirWatch(u)if isLiveInstance(D)then self:
 _activateAndWatchStringDir(u,D,z,A)else self:_bindStringDirectoryAsync(u)end

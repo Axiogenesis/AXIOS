@@ -1,9 +1,9 @@
-local a='ui'local b={util={p='dist/chunks/util.lua',h='429844ab'},http={p=
+local a='ui'local b={util={p='dist/chunks/util.lua',h='2306eef7'},http={p=
 'dist/chunks/http.lua',h='05d1baed'},icons={p='dist/chunks/icons.lua',h=
-'99728af0'},manager={p='dist/chunks/manager.lua',h='9c3b5ca0'},esp={p=
-'dist/chunks/esp.lua',h='f6614a53'},chams={p='dist/chunks/chams.lua',h=
-'d5645c1b'},core={p='dist/chunks/core.lua',h='78155df4'},ui={p=
-'dist/chunks/ui.lua',h='e3fc1b66'}}local c=type(getgenv)=='function'and getgenv(
+'4ee2b960'},manager={p='dist/chunks/manager.lua',h='999ae463'},esp={p=
+'dist/chunks/esp.lua',h='292347a7'},chams={p='dist/chunks/chams.lua',h=
+'0d120665'},core={p='dist/chunks/core.lua',h='2be4aa8c'},ui={p=
+'dist/chunks/ui.lua',h='e473059d'}}local c=type(getgenv)=='function'and getgenv(
 )or _G local d=c.AXIOS_DEBUG==true local function trace(e)if d then print(
 '[AXIOS] '..e)end end local e=(type(c.AXIOS_BASE_URL)=='string'and c.
 AXIOS_BASE_URL~='')and c.AXIOS_BASE_URL or
@@ -12,7 +12,7 @@ sub(-1)~='/'then e=e..'/'end local f=type(loadstring)=='function'local g=(
 function()local g,h=pcall(function()return game.HttpGet end)return(g and type(h)
 =='function')and h or nil end)()local h=(function()local h={request,http_request
 ,type(http)=='table'and http.request or nil}for i=1,#h do if type(h[i])==
-'function'then return h[i]end end return nil end)()local i local function
+'function'then return h[i]end end return nil end)()local i local function 
 callGameHttpGet(j)return game:HttpGet(j)end local function tryHttpMode(j,k)if j
 =='namecall'then local l,m=pcall(callGameHttpGet,k)if l and type(m)=='string'and
 m~=''then return m end elseif j=='cached'and g then local l,m=pcall(g,game,k)if
@@ -31,18 +31,18 @@ listfiles)=='function'and listfiles or nil local p=type(delfile)=='function'and
 delfile or nil local q=j~=nil and k~=nil and l~=nil local r='AXIOS'local s=
 'AXIOS/cache'local t=false local function ensureCacheDir()if t or not q then
 return end if m and n then local u,v=pcall(m,r)if u and not v then pcall(n,r)end
-local w,x=pcall(m,s)if w and not x then pcall(n,s)end end t=true end
-local function cacheFileName(u,v)return u..'_'..v..'.lua'end local function
+local w,x=pcall(m,s)if w and not x then pcall(n,s)end end t=true end local 
+function cacheFileName(u,v)return u..'_'..v..'.lua'end local function 
 pruneOldChunk(u,v)if not(o and p)then return end local w,x=pcall(o,s)if not(w
 and type(x)=='table')then return end local y=u..'_'for z=1,#x do local A=x[z]if
 type(A)=='string'then local B=A:match('[^/\\]+$')if B and B~=v and B:sub(1,#y)==
-y and B:sub(-4)=='.lua'then pcall(p,A)end end end end local function
+y and B:sub(-4)=='.lua'then pcall(p,A)end end end end local function 
 compilePaced(u,v)if not f or type(v)~='string'or v==''then return nil end trace(
 'compile '..u..' ('..tostring(#v)..'B)')task.wait()local w,x=pcall(loadstring,v)
 return(w and type(x)=='function')and x or nil end local u=3 local v={}local w={}
 local function fetchRaw(x,y)local z=e..y.p local A for B=1,u do trace(
 'http-get '..x..' #'..tostring(B))A=httpGet(z)if type(A)=='string'and A~=''then
-return A end if B<u then task.wait(0.25*B)end end return nil end local function
+return A end if B<u then task.wait(0.25*B)end end return nil end local function 
 loadStaleDiskFn(x,y)if not(q and o)then return nil end local z,A=pcall(o,s)if
 not(z and type(A)=='table')then return nil end local B=x..'_'for C=#A,1,-1 do
 local D=A[C]if type(D)=='string'then local E=D:match('[^/\\]+$')if E and E~=y

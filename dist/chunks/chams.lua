@@ -19,7 +19,7 @@ local O=Instance.new('ScreenGui')O.Name='_ChamsContainer'O.ResetOnSpawn=false O.
 IgnoreGuiInset=true O.Parent=M return O end)if O and P and P.Parent==M then
 return P end return M end local function sameInstance(L,M)if L==M then return
 true end if L==nil or M==nil then return false end if c then local N,O=pcall(c,L
-,M)if N then return O==true end end return false end local function
+,M)if N then return O==true end end return false end local function 
 isRenderableCoreContainer(L)if typeof(L)~='Instance'then return false end if
 sameInstance(L,e)then return true end local M,N=pcall(L.IsDescendantOf,L,e)
 return M and N==true end local function getHighlightContainer()if p then if
@@ -33,21 +33,21 @@ pcall(function()L.Parent=M end)if N and didParentTo(L,M)then return true end if
 not sameInstance(M,e)then local O=pcall(function()L.Parent=e end)if O and
 didParentTo(L,e)then p=e return true end end local O=
 getOrCreatePlayerGuiContainer()if O then local P=pcall(function()L.Parent=O end)
-if P and didParentTo(L,O)then return true end end return false end
-local function rawSetHighlightProp(L,M,N)if L[M]~=N then L[M]=N end end
-local function setHighlightPropCached(L,M,N,O)if M[N]==O then return end if o[N]
-then L[N]=O M[N]=O else local P=pcall(rawSetHighlightProp,L,N,O)if P then M[N]=O
-end end end local function applyMergedProperties(L,M)local N=v[L]if not N then N
-={}v[L]=N end local O=h.Defaults for P=1,4 do local Q=n[P]local R=(M and M[Q]~=
-nil)and M[Q]or O[Q]setHighlightPropCached(L,N,Q,R)end if type(M)=='table'then
-for P,Q in M do if O[P]==nil then setHighlightPropCached(L,N,P,Q)end end end end
-local function applyPartialProperties(L,M)if type(M)~='table'then return end
-local N=v[L]if not N then N={}v[L]=N end for O,P in M do setHighlightPropCached(
-L,N,O,P)end end local function nextOrder()w=w+1 return w end local function
-parkHighlightRaw(L)L.Enabled=false L.Adornee=nil L.Parent=nil end local function
+if P and didParentTo(L,O)then return true end end return false end local 
+function rawSetHighlightProp(L,M,N)if L[M]~=N then L[M]=N end end local function 
+setHighlightPropCached(L,M,N,O)if M[N]==O then return end if o[N]then L[N]=O M[N
+]=O else local P=pcall(rawSetHighlightProp,L,N,O)if P then M[N]=O end end end
+local function applyMergedProperties(L,M)local N=v[L]if not N then N={}v[L]=N
+end local O=h.Defaults for P=1,4 do local Q=n[P]local R=(M and M[Q]~=nil)and M[Q
+]or O[Q]setHighlightPropCached(L,N,Q,R)end if type(M)=='table'then for P,Q in M
+do if O[P]==nil then setHighlightPropCached(L,N,P,Q)end end end end local 
+function applyPartialProperties(L,M)if type(M)~='table'then return end local N=v
+[L]if not N then N={}v[L]=N end for O,P in M do setHighlightPropCached(L,N,O,P)
+end end local function nextOrder()w=w+1 return w end local function 
+parkHighlightRaw(L)L.Enabled=false L.Adornee=nil L.Parent=nil end local function 
 destroyHighlightRaw(L)L.Enabled=false L.Adornee=nil L.Parent=nil L:Destroy()end
 local function drainHighlightPool()for L=K,1,-1 do local M=J[L]J[L]=nil if M
-then v[M]=nil pcall(destroyHighlightRaw,M)end end K=0 end local function
+then v[M]=nil pcall(destroyHighlightRaw,M)end end K=0 end local function 
 acquireHighlight(L,M)local N local O while K>0 do local P=J[K]J[K]=nil K=K-1 if
 P then local Q=pcall(function()P.Enabled=false P.Adornee=nil end)if Q and
 parentHighlightSafe(P)then N=P O=v[N]if not O then O={}v[N]=O end O.Enabled=
@@ -61,14 +61,14 @@ y>0 then y=y-1 end if K<j then local M=pcall(parkHighlightRaw,L)if M then local
 N=v[L]if N then N.Enabled=false N.Adornee=nil end K=K+1 J[K]=L return end end v[
 L]=nil pcall(destroyHighlightRaw,L)end local function getBestSource(L)local M
 local N for O,P in L do if not M or P.priority>M.priority or(P.priority==M.
-priority and P.order>M.order)then M=P N=O end end return M,N end local function
+priority and P.order>M.order)then M=P N=O end end return M,N end local function 
 resolveModelRootPos(L,M)local N=M.cachedRoot if N and N.Parent~=nil and(N.Parent
 ==L or N:IsDescendantOf(L))then return N.Position end N=d.ResolveCharacterRoot(L
 ,false)if N then M.cachedRoot=N return N.Position end M.cachedRoot=nil local O=L
 :GetPivot()return O and O.Position or nil end local function addEntryToList(L)if
-L._idx then return end s=s+1 r[s]=L L._idx=s end local function
+L._idx then return end s=s+1 r[s]=L L._idx=s end local function 
 removeEntryFromList(L)local M=L._idx if not M then return end L._idx=nil if M~=s
-then local N=r[s]r[M]=N N._idx=M end r[s]=nil s=s-1 end local function
+then local N=r[s]r[M]=N N._idx=M end r[s]=nil s=s-1 end local function 
 setInBudget(L,M)if M then if not L.inBudget then L.inBudget=true u=u+1 t[u]=L L.
 _budgetIdx=u end else if L.inBudget then L.inBudget=false local N=L._budgetIdx
 if N then L._budgetIdx=nil if N~=u then local O=t[u]t[N]=O O._budgetIdx=N end t[
@@ -92,7 +92,7 @@ partConn if R then M.partConn=nil if R.Connected then R:Disconnect()end end if q
 Adornee=nil P.Adornee=L end)if S then S.Adornee=L end end end end)end end else
 local P=v[O]if not P then P={}v[O]=P end setHighlightPropCached(O,P,'Adornee',L)
 if M.appliedSource~=N then applyMergedProperties(O,N.props)M.appliedSource=N end
-setHighlightPropCached(O,P,'Enabled',true)end end local function
+setHighlightPropCached(O,P,'Enabled',true)end end local function 
 stopBudgetTicker()z=nil end local function ensureBudgetTicker()if A then if B
 then B()end return end if z then return end local L={}z=L task.spawn(function()
 while z==L and x>i do task.wait(k)if z~=L or x<=i then break end h.StepBudget(
@@ -107,7 +107,7 @@ if x<=i and y<i then setInBudget(M,true)else setInBudget(M,false)
 ensureBudgetTicker()end elseif P and not R then if x>0 then x=x-1 end
 setInBudget(M,false)end syncCharacterHighlightInstance(L,M)if P and not R then
 if x<=i then promoteAllWithinCap()elseif Q then h.StepBudget(nil,false)end
-elseif not P and R and x>i then h.StepBudget(nil,false)end end local function
+elseif not P and R and x>i then h.StepBudget(nil,false)end end local function 
 watchCharacter(L,M)local N={}if L.Destroying then N[#N+1]=L.Destroying:Connect(
 function()h.RemoveAllHighlights(L)end)end if not M then N[#N+1]=L.
 AncestryChanged:Connect(function()if not L.Parent or not L:IsDescendantOf(g)then

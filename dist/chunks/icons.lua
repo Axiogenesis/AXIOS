@@ -11,11 +11,11 @@ n=2.5 local o={}local p=m local q={}local r=false local s=false local t={}local
 u={}local v=false local function isSupported()return b~=nil and c~=nil and d~=
 nil end local function ensureCacheDir()if r then return true end if e and f then
 local w,x=pcall(e,j)if w and not x then pcall(f,j)end local y,z=pcall(e,k)if y
-and not z then pcall(f,k)end end r=true return true end local function
+and not z then pcall(f,k)end end r=true return true end local function 
 pruneStaleCache()if s or not(g and h)then return end s=true local w,x=pcall(g,k)
 if not(w and type(x)=='table')then return end local y=l..'_'for z=1,#x do local
 A=x[z]if type(A)=='string'then local B=A:match('[^/\\]+$')if B and B:sub(-4)==
-'.png'and B:sub(1,#y)~=y then pcall(h,A)end end end end local function
+'.png'and B:sub(1,#y)~=y then pcall(h,A)end end end end local function 
 getCachePath(w)return k..'/'..l..'_'..w..'.png'end local function isValidPng(w)
 return type(w)=='string'and#w>24 and w:sub(1,8)==i end function o.IsSupported()
 return isSupported()end function o.SetBaseUrl(w)if type(w)=='string'and w~=''
