@@ -54,6 +54,7 @@ local hasGetPropSig               = okSig and type(rawGetPropChangedSig) == "fun
 local hasCheckcaller              = type(checkcaller) == "function"
 local hasGetconnections           = type(getconnections) == "function"
 local hasHookmetamethod           = type(hookmetamethod) == "function"
+local hasNewcclosure              = type(newcclosure) == "function"
 local hasGetrawmetatable          = type(getrawmetatable) == "function"
 local hasSetreadonly              = type(setreadonly) == "function"
 
@@ -1229,10 +1230,22 @@ local function fallbackHookFactory(activeLimbBlocked, activeSpoofRead, activeSpo
 	return rawIndexHook, rawNewIndexHook, rawRaycastIndexHook, setOriginals, setRaycastOriginal
 end
 
+local function wrapHookClosure(fn)
+	if hasNewcclosure then
+		local ok, wrapped = pcall(newcclosure, fn)
+		if ok and type(wrapped) == "function" then
+			return hideStackFn(wrapped)
+		end
+	end
+	return fn
+end
+
 local function getOrCreateHookClosures()
 	if limbData._idxClosure and limbData._newIdxClosure and limbData._rcIdxClosure
+		and limbData._idxCClosure and limbData._newIdxCClosure and limbData._rcIdxCClosure
 		and limbData._setHookOriginals and limbData._setRaycastOriginal then
 		return limbData._idxClosure, limbData._newIdxClosure, limbData._rcIdxClosure,
+			limbData._idxCClosure, limbData._newIdxCClosure, limbData._rcIdxCClosure,
 			limbData._setHookOriginals, limbData._setRaycastOriginal
 	end
 	local factory = nil
@@ -1260,12 +1273,19 @@ local function getOrCreateHookClosures()
 		RAYCAST_SPOOF_KEYS,
 		resolveRaycastOverride
 	)
-	limbData._idxClosure         = hideStackFn(rawIdx)
-	limbData._newIdxClosure      = hideStackFn(rawNewIdx)
-	limbData._rcIdxClosure       = hideStackFn(rawRcIdx)
+	local idxHidden    = hideStackFn(rawIdx)
+	local newIdxHidden = hideStackFn(rawNewIdx)
+	local rcIdxHidden  = hideStackFn(rawRcIdx)
+	limbData._idxClosure         = idxHidden
+	limbData._newIdxClosure      = newIdxHidden
+	limbData._rcIdxClosure       = rcIdxHidden
+	limbData._idxCClosure        = wrapHookClosure(idxHidden)
+	limbData._newIdxCClosure     = wrapHookClosure(newIdxHidden)
+	limbData._rcIdxCClosure      = wrapHookClosure(rcIdxHidden)
 	limbData._setHookOriginals   = setOriginals
 	limbData._setRaycastOriginal = setRaycastOriginal
 	return limbData._idxClosure, limbData._newIdxClosure, limbData._rcIdxClosure,
+		limbData._idxCClosure, limbData._newIdxCClosure, limbData._rcIdxCClosure,
 		limbData._setHookOriginals, limbData._setRaycastOriginal
 end
 
@@ -1312,13 +1332,13 @@ local function ensureRaycastHookArmed(hintLimb)
 		return false
 	end
 
-	local _, _, rcIdxClosure, _, setRaycastOriginal = getOrCreateHookClosures()
+	local _, _, rcIdxClosure, _, _, rcIdxCClosure, _, setRaycastOriginal = getOrCreateHookClosures()
 	local origRcIdx = nil
 	local rcHooked  = false
 	local rcBackend = nil
 
 	if hasHookmetamethod then
-		local okRc, orig = pcall(hookmetamethod, sample, "__index", rcIdxClosure)
+		local okRc, orig = pcall(hookmetamethod, sample, "__index", rcIdxCClosure)
 		if okRc and orig then
 			origRcIdx = orig
 			rcHooked  = true
@@ -1362,18 +1382,18 @@ local function ensureHooksArmed(hintLimb)
 		return false
 	end
 
-	local idxClosure, newIdxClosure, _, setOriginals = getOrCreateHookClosures()
+	local idxClosure, newIdxClosure, _, idxCClosure, newIdxCClosure, _, setOriginals = getOrCreateHookClosures()
 	local originalIndex, originalNewIndex
 	local indexHooked    = false
 	local newIndexHooked = false
 	local backend        = nil
 
 	if hasHookmetamethod then
-		local okIdx, origIdx = pcall(hookmetamethod, game, "__index", idxClosure)
+		local okIdx, origIdx = pcall(hookmetamethod, game, "__index", idxCClosure)
 		if okIdx and origIdx then
 			originalIndex = origIdx
 			indexHooked   = true
-			local okNew, origNew = pcall(hookmetamethod, game, "__newindex", newIdxClosure)
+			local okNew, origNew = pcall(hookmetamethod, game, "__newindex", newIdxCClosure)
 			if okNew and origNew then
 				originalNewIndex = origNew
 				newIndexHooked   = true
